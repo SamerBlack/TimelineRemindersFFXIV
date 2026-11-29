@@ -1,0 +1,23 @@
+[
+  {
+    "Author": "SamerBlack",
+    "Name": "Timeline Reminders",
+    "InternalName": "TimelineReminders",
+    "AssemblyVersion": "0.1.0.0",
+    "TestingAssemblyVersion": "0.1.0.0",
+    "Punchline": "Plan your mitigation on a timeline and get reminded when to press it.",
+    "Description": "Build a mitigation plan for each fight and job on a visual timeline, then get on-screen reminders (with countdown, sound and glow) when it's time to press each button.\nSupports fight phases with automatic triggers, cooldown and ability-rank checks, a fight recorder, and importing phase timings and boss abilities from FFLogs.",
+    "ApplicableVersion": "any",
+    "RepoUrl": "https://github.com/SamerBlack/TimelineRemindersFFXIV",
+    "Tags": [ "mitigation", "timeline", "raid", "reminder", "ultimate", "savage" ],
+    "DalamudApiLevel": 15,
+    "LoadPriority": 0,
+    "IsHide": false,
+    "IsTestingExclusive": false,
+    "AcceptsFeedback": true,
+    "LastUpdate": 1795926661,
+    "DownloadLinkInstall": "https://raw.githubusercontent.com/SamerBlack/TimelineRemindersFFXIV/master/dist/latest.zip",
+    "DownloadLinkUpdate": "https://raw.githubusercontent.com/SamerBlack/TimelineRemindersFFXIV/master/dist/latest.zip",
+    "DownloadLinkTesting": "https://raw.githubusercontent.com/SamerBlack/TimelineRemindersFFXIV/master/dist/latest.zip"
+  }
+]

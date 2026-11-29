@@ -12,6 +12,13 @@ A Dalamud plugin for FINAL FANTASY XIV that lets you plan your mitigation on a t
 * **Fight recorder**: optionally record enemy appearances, casts and HP during pulls, then pick phase triggers from what actually happened.
 * **FFLogs import**: with your own free FFLogs API key, import phase names and lengths, suggested triggers and boss abilities (raidwides, tankbusters) from a log link, and line your mitigation up with them.
 
+## Installing
+
+1. In game, type `/xlsettings` and open the **Experimental** tab.
+2. Under **Custom Plugin Repositories**, paste this link, tick **Enabled**, and click Save:
+   `https://raw.githubusercontent.com/SamerBlack/TimelineRemindersFFXIV/master/repo.json`
+3. Type `/xlplugins`, search for **Timeline Reminders**, and install it.
+
 ## Commands
 
 * `/tr` opens the main window.
