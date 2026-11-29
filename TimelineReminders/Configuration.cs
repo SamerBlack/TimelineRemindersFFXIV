@@ -195,6 +195,16 @@ public class Configuration : IPluginConfiguration
     public string FflogsClientId { get; set; } = string.Empty;
     public string FflogsClientSecret { get; set; } = string.Empty;
 
+    // How the reminder overlay looks
+    public float OverlayTextScale { get; set; } = 1f;        // 1 = normal size
+    public int OverlayIconSize { get; set; } = 32;           // pixels (before UI scaling)
+    public bool OverlayShowIcons { get; set; } = true;
+    public int OverlayMaxShown { get; set; } = 5;            // 1 = only the next reminder
+    public bool OverlayHorizontal { get; set; }              // false = list, true = side by side
+    public float OverlayBackground { get; set; } = 0.6f;     // 0 = invisible, 1 = solid
+    public bool OverlayShowClock { get; set; } = true;
+    public bool OverlayHideWhenEmpty { get; set; }
+
     // Boss-ability rows on the timeline
     public bool BossRowsCollapsed { get; set; } = true;   // folded away until opened
     public bool ShowAllBossAbilities { get; set; }     // false = only abilities that did damage

@@ -149,6 +149,7 @@ public class ConfigWindow : Window, IDisposable
 
     private void DrawConfigTab(float scale)
     {
+        ImGui.TextDisabled("Window");
         var movable = configuration.IsConfigWindowMovable;
         if (ImGui.Checkbox("Movable window", ref movable))
         {
@@ -156,11 +157,12 @@ public class ConfigWindow : Window, IDisposable
             dirty = true;
         }
 
-        var unlocked = plugin.OverlayUnlocked;
-        if (ImGui.Checkbox("Unlock overlay (drag it where you want it)", ref unlocked))
-            plugin.OverlayUnlocked = unlocked;
+        ImGui.Spacing();
+        ImGui.Separator();
+        DrawOverlaySettings(scale);
 
         ImGui.Spacing();
+        ImGui.Separator();
         ImGui.TextDisabled("Defaults for reminders that don't set their own");
 
         var duration = configuration.DefaultDurationSeconds;
@@ -183,6 +185,123 @@ public class ConfigWindow : Window, IDisposable
         if (ImGui.IsItemHovered())
             ImGui.SetTooltip("How many seconds the reminder stays on screen after it's time to press, before it disappears");
     }
+
+    // How the reminder overlay looks. "Show sample reminders" puts made-up reminders on screen,
+    // so every change can be seen right away.
+    private void DrawOverlaySettings(float scale)
+    {
+        ImGui.TextDisabled("Overlay");
+
+        var unlocked = plugin.OverlayUnlocked;
+        if (ImGui.Checkbox("Unlock overlay (drag it where you want it)", ref unlocked))
+            plugin.OverlayUnlocked = unlocked;
+
+        var samples = plugin.OverlaySamples;
+        if (ImGui.Checkbox("Show sample reminders", ref samples))
+            plugin.OverlaySamples = samples;
+        if (ImGui.IsItemHovered())
+            ImGui.SetTooltip("Puts three made-up reminders on screen so you can see each change below.\n" +
+                             "Turns off when this window closes.");
+
+        var labelWidth = 150 * scale;
+
+        void Label(string text)
+        {
+            ImGui.AlignTextToFramePadding();
+            ImGui.Text(text);
+            ImGui.SameLine(labelWidth);
+            ImGui.SetNextItemWidth(200 * scale);
+        }
+
+        var textSize = (int)Math.Round(configuration.OverlayTextScale * 100);
+        Label("Text size");
+        if (ImGui.SliderInt("##overlayText", ref textSize, 50, 300, "%d%%"))
+        {
+            configuration.OverlayTextScale = textSize / 100f;
+            dirty = true;
+        }
+
+        var showIcons = configuration.OverlayShowIcons;
+        if (ImGui.Checkbox("Show ability icons", ref showIcons))
+        {
+            configuration.OverlayShowIcons = showIcons;
+            dirty = true;
+        }
+        if (configuration.OverlayShowIcons)
+        {
+            var iconSize = configuration.OverlayIconSize;
+            Label("Icon size");
+            if (ImGui.SliderInt("##overlayIcon", ref iconSize, 16, 96, "%d px"))
+            {
+                configuration.OverlayIconSize = iconSize;
+                dirty = true;
+            }
+        }
+
+        var maxShown = configuration.OverlayMaxShown;
+        Label("Reminders at once");
+        if (ImGui.SliderInt("##overlayMax", ref maxShown, 1, 10))
+        {
+            configuration.OverlayMaxShown = maxShown;
+            dirty = true;
+        }
+        if (ImGui.IsItemHovered())
+            ImGui.SetTooltip("1 = only the next reminder. Soonest reminders are shown first.");
+
+        Label("Layout");
+        var horizontal = configuration.OverlayHorizontal;
+        if (ImGui.RadioButton("List", !horizontal))
+        {
+            configuration.OverlayHorizontal = false;
+            dirty = true;
+        }
+        ImGui.SameLine();
+        if (ImGui.RadioButton("Side by side", horizontal))
+        {
+            configuration.OverlayHorizontal = true;
+            dirty = true;
+        }
+
+        var background = (int)Math.Round(configuration.OverlayBackground * 100);
+        Label("Background");
+        if (ImGui.SliderInt("##overlayBg", ref background, 0, 100, "%d%%"))
+        {
+            configuration.OverlayBackground = background / 100f;
+            dirty = true;
+        }
+        if (ImGui.IsItemHovered())
+            ImGui.SetTooltip("0% = no background, 100% = solid");
+
+        var clock = configuration.OverlayShowClock;
+        if (ImGui.Checkbox("Show the fight clock", ref clock))
+        {
+            configuration.OverlayShowClock = clock;
+            dirty = true;
+        }
+
+        var hide = configuration.OverlayHideWhenEmpty;
+        if (ImGui.Checkbox("Hide the overlay when nothing is coming up", ref hide))
+        {
+            configuration.OverlayHideWhenEmpty = hide;
+            dirty = true;
+        }
+
+        if (ImGui.SmallButton("Reset overlay look"))
+        {
+            configuration.OverlayTextScale = 1f;
+            configuration.OverlayIconSize = 32;
+            configuration.OverlayShowIcons = true;
+            configuration.OverlayMaxShown = 5;
+            configuration.OverlayHorizontal = false;
+            configuration.OverlayBackground = 0.6f;
+            configuration.OverlayShowClock = true;
+            configuration.OverlayHideWhenEmpty = false;
+            dirty = true;
+        }
+    }
+
+    // Closing the window also clears the sample reminders
+    public override void OnClose() => plugin.OverlaySamples = false;
 
     private void DrawPresetSelector(float scale)
     {

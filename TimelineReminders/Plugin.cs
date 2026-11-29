@@ -40,6 +40,9 @@ public sealed class Plugin : IDalamudPlugin
     // While true the overlay always shows and can be dragged. Not saved, so it starts locked.
     public bool OverlayUnlocked { get; set; }
 
+    // While true the overlay shows sample reminders, for tuning its look. Not saved.
+    public bool OverlaySamples { get; set; }
+
     public readonly WindowSystem WindowSystem = new("TimelineReminders");
     private ConfigWindow ConfigWindow { get; init; }
     private ReminderWindow ReminderWindow { get; init; }

@@ -260,16 +260,22 @@ public class ReminderEditorWindow : Window, IDisposable
         var t = (ImGui.GetTime() - previewStart) % loop;
         var remaining = warning - t;
 
+        // Same look as the overlay (text size, icon size)
+        var style = OverlayStyle.From(config, scale);
+        var contentHeight = Math.Max(style.ShowIcon ? style.IconSize : 0,
+            ImGui.GetTextLineHeight() * config.OverlayTextScale);
+
         using (ImRaii.PushColor(ImGuiCol.ChildBg, new Vector4(0f, 0f, 0f, 0.45f)))
-        using (var child = ImRaii.Child("##preview", new Vector2(-1, 64 * scale), true))
+        using (var child = ImRaii.Child("##preview", new Vector2(-1, contentHeight + 28 * scale), true))
         {
             if (child.Success)
             {
+                ImGui.SetWindowFontScale(config.OverlayTextScale);
                 ImGui.SetCursorPosY(ImGui.GetCursorPosY() + 6 * scale);
                 if (remaining < -linger)
                     ImGui.TextDisabled("(hidden)");
                 else
-                    ReminderWindow.DrawEntry(draft, remaining, scale, Planning.LevelFor(preset!).Level);
+                    ReminderWindow.DrawEntry(draft, remaining, scale, Planning.LevelFor(preset!).Level, style);
             }
         }
         ImGui.TextDisabled("Preview: loops through the warning, NOW!, then the linger");
