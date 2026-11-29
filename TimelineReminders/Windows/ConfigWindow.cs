@@ -4,6 +4,7 @@ using System.Linq;
 using System.Numerics;
 using System.Threading.Tasks;
 using Dalamud.Bindings.ImGui;
+using Dalamud.Game.ClientState.Conditions;
 using Dalamud.Interface.Textures;
 using Dalamud.Interface.Utility;
 using Dalamud.Interface.Utility.Raii;
@@ -25,11 +26,11 @@ public class ConfigWindow : Window, IDisposable
     private bool confirmDelete;
 
     // New preset popup
-    private List<(uint TerritoryId, string Name, bool HighEnd)>? duties;
     private List<(uint Id, string Abbr)>? jobs;
     private string dutySearch = string.Empty;
     private bool showAllDuties;
     private uint newTerritoryId;
+    private uint newDutyId;
     private string newFightName = string.Empty;
     private uint newJobId;
 
@@ -77,11 +78,33 @@ public class ConfigWindow : Window, IDisposable
     }
 
     private Preset? SelectedPreset =>
-        selected >= 0 && selected < configuration.Presets.Count ? configuration.Presets[selected] : null;
+        selected >= 0 && selected < configuration.Presets.Count && IsVisible(configuration.Presets[selected])
+            ? configuration.Presets[selected]
+            : null;
+
+    // Inside a duty only that duty's presets are listed; outside one, every preset is
+    private static bool InInstance => Plugin.Condition[ConditionFlag.BoundByDuty];
+
+    private static bool IsVisible(Preset p) => !InInstance || Duty.IsHere(p);
+
+    // If the selected preset is hidden (e.g. you just entered a duty), switch to one that is shown
+    private void KeepSelectionVisible()
+    {
+        if (selected >= 0 && selected < configuration.Presets.Count && IsVisible(configuration.Presets[selected]))
+            return;
+
+        var first = configuration.Presets.FindIndex(IsVisible);
+        if (first >= 0)
+        {
+            selected = first;
+            confirmDelete = false;
+        }
+    }
 
     public override void Draw()
     {
         var scale = ImGuiHelpers.GlobalScale;
+        KeepSelectionVisible();
 
         using (var tabs = ImRaii.TabBar("##mainTabs"))
         {
@@ -141,7 +164,9 @@ public class ConfigWindow : Window, IDisposable
         }
         else
         {
-            ImGui.TextDisabled("No preset selected. Click New preset to create one.");
+            ImGui.TextDisabled(InInstance
+                ? "No presets for this duty yet. Click New preset to create one."
+                : "No preset selected. Click New preset to create one.");
         }
 
         DrawNewPresetPopup(scale);
@@ -305,9 +330,9 @@ public class ConfigWindow : Window, IDisposable
 
     private void DrawPresetSelector(float scale)
     {
-        var preview = selected >= 0 && selected < configuration.Presets.Count
-            ? PresetLabel(configuration.Presets[selected])
-            : "No presets";
+        var preview = SelectedPreset is { } current
+            ? PresetLabel(current)
+            : InInstance ? "No presets for this duty" : "No presets";
 
         ImGui.SetNextItemWidth(340 * scale);
         using (var combo = ImRaii.Combo("##presetCombo", preview))
@@ -316,6 +341,9 @@ public class ConfigWindow : Window, IDisposable
             {
                 for (var i = 0; i < configuration.Presets.Count; i++)
                 {
+                    if (!IsVisible(configuration.Presets[i]))
+                        continue;
+
                     if (ImGui.Selectable($"{PresetLabel(configuration.Presets[i])}##preset{i}", i == selected))
                     {
                         selected = i;
@@ -325,12 +353,23 @@ public class ConfigWindow : Window, IDisposable
             }
         }
 
+        if (InInstance)
+        {
+            ImGui.SameLine();
+            ImGui.TextDisabled("(?)");
+            if (ImGui.IsItemHovered())
+                ImGui.SetTooltip("You're in a duty, so only this duty's presets are listed.\nLeave the duty to see all of them.");
+        }
+
         ImGui.SameLine();
         if (ImGui.Button("New preset"))
         {
             dutySearch = string.Empty;
             newTerritoryId = 0;
+            newDutyId = 0;
             newFightName = string.Empty;
+            if (InInstance)
+                PickCurrentZone(); // in a duty, a new preset is for this duty by default
             newJobId = Plugin.PlayerState.IsLoaded && Plugin.PlayerState.ClassJob.IsValid
                 ? Plugin.PlayerState.ClassJob.RowId
                 : 0;
@@ -341,6 +380,8 @@ public class ConfigWindow : Window, IDisposable
     private void DrawPresetEditor(Preset preset, float scale)
     {
         // (The timeline offset is now set per phase, on the Timeline tab.)
+
+        DrawDutyChoice(preset, scale);
 
         // Which level this plan is for: decides which abilities and ranks are offered
         var (planLevel, planReason) = Planning.LevelFor(preset);
@@ -400,6 +441,41 @@ public class ConfigWindow : Window, IDisposable
                 confirmDelete = true;
             }
         }
+    }
+
+    // An older preset whose zone is shared by several duties (e.g. Normal and Savage) doesn't know
+    // which one it's for yet; let the player pick, so each difficulty can have its own plan
+    private void DrawDutyChoice(Preset preset, float scale)
+    {
+        if (preset.TerritoryId == 0 || preset.DutyId != 0)
+            return;
+
+        var choices = Duty.All.Where(d => d.TerritoryId == preset.TerritoryId).ToList();
+        if (choices.Count < 2)
+            return;
+
+        ImGui.TextColored(new Vector4(1f, 0.8f, 0.3f, 1f), "Which duty is this plan for?");
+        ImGui.SameLine();
+        ImGui.SetNextItemWidth(320 * scale);
+        using (var combo = ImRaii.Combo("##dutyChoice", "Any duty in this zone"))
+        {
+            if (combo.Success)
+            {
+                foreach (var d in choices)
+                {
+                    if (ImGui.Selectable($"{d.Name}##dutyChoice{d.DutyId}"))
+                    {
+                        preset.DutyId = d.DutyId;
+                        preset.FightName = d.Name;
+                        dirty = true;
+                    }
+                }
+            }
+        }
+        ImGui.SameLine();
+        ImGui.TextDisabled("(?)");
+        if (ImGui.IsItemHovered())
+            ImGui.SetTooltip("These duties share the same zone. Until you pick one,\nthis plan is used in all of them.");
     }
 
     // The table of reminders, for typing exact numbers
@@ -559,24 +635,18 @@ public class ConfigWindow : Window, IDisposable
                 if (ImGui.Selectable("Any zone (for testing)", newFightName == "Any zone (testing)"))
                 {
                     newTerritoryId = 0;
+                    newDutyId = 0;
                     newFightName = "Any zone (testing)";
                 }
 
                 if (ImGui.Selectable("Use the zone I'm standing in now"))
-                {
-                    var territory = Plugin.ClientState.TerritoryType;
-                    var sheet = Plugin.DataManager.GetExcelSheet<TerritoryType>();
-                    newTerritoryId = territory;
-                    newFightName = sheet.TryGetRow(territory, out var row)
-                        ? row.PlaceName.Value.Name.ToString()
-                        : $"Zone {territory}";
-                }
+                    PickCurrentZone();
 
                 ImGui.Separator();
 
                 var rowIndex = 0;
                 var shown = 0;
-                foreach (var (territoryId, name, highEnd) in GetDuties())
+                foreach (var (dutyId, territoryId, name, highEnd) in Duty.All)
                 {
                     rowIndex++;
                     if (!showAllDuties && !highEnd)
@@ -585,10 +655,10 @@ public class ConfigWindow : Window, IDisposable
                         !name.Contains(dutySearch, StringComparison.OrdinalIgnoreCase))
                         continue;
 
-                    if (ImGui.Selectable($"{name}##duty{rowIndex}",
-                            newTerritoryId == territoryId && newFightName == name))
+                    if (ImGui.Selectable($"{name}##duty{rowIndex}", newDutyId == dutyId))
                     {
                         newTerritoryId = territoryId;
+                        newDutyId = dutyId;
                         newFightName = name;
                     }
 
@@ -622,7 +692,7 @@ public class ConfigWindow : Window, IDisposable
             if (ImGui.Button("Create"))
             {
                 var existing = configuration.Presets.FindIndex(p =>
-                    p.TerritoryId == newTerritoryId && p.JobId == newJobId);
+                    p.TerritoryId == newTerritoryId && p.DutyId == newDutyId && p.JobId == newJobId);
 
                 if (existing >= 0)
                 {
@@ -633,6 +703,7 @@ public class ConfigWindow : Window, IDisposable
                     configuration.Presets.Add(new Preset
                     {
                         TerritoryId = newTerritoryId,
+                        DutyId = newDutyId,
                         JobId = newJobId,
                         FightName = newFightName
                     });
@@ -650,25 +721,25 @@ public class ConfigWindow : Window, IDisposable
             ImGui.CloseCurrentPopup();
     }
 
-    private List<(uint TerritoryId, string Name, bool HighEnd)> GetDuties()
+    // Fill the new-preset fight with the zone the player is in (the duty's name if it is one)
+    private void PickCurrentZone()
     {
-        if (duties != null)
-            return duties;
+        var territory = Plugin.ClientState.TerritoryType;
+        newTerritoryId = territory;
 
-        var list = new List<(uint TerritoryId, string Name, bool HighEnd)>();
-        var sheet = Plugin.DataManager.GetExcelSheet<ContentFinderCondition>();
-        foreach (var row in sheet)
+        // In a duty: use the duty's own name (e.g. "... (Savage)"), not the zone's
+        newDutyId = Duty.CurrentId;
+        if (Duty.NameOf(newDutyId) is { } dutyName)
         {
-            var name = row.Name.ToString();
-            if (string.IsNullOrEmpty(name) || row.TerritoryType.RowId == 0)
-                continue;
-
-            name = char.ToUpper(name[0]) + name[1..];
-            list.Add((row.TerritoryType.RowId, name, row.HighEndDuty));
+            newFightName = dutyName;
+            return;
         }
+        newDutyId = 0;
 
-        duties = list.OrderBy(d => d.Name).ToList();
-        return duties;
+        var sheet = Plugin.DataManager.GetExcelSheet<TerritoryType>();
+        newFightName = sheet.TryGetRow(territory, out var row)
+            ? row.PlaceName.Value.Name.ToString()
+            : $"Zone {territory}";
     }
 
     private List<(uint Id, string Abbr)> GetJobs()

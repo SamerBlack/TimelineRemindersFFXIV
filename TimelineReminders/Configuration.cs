@@ -93,6 +93,9 @@ public class BossCast
     public int PlayersHit { get; set; }          // 0 = didn't hit anyone (or unknown)
     public double BiggestHit { get; set; }       // largest unmitigated hit on one player
 
+    // Added from one of your own recordings (damage isn't known, so it's always shown)
+    public bool FromRecording { get; set; }
+
     public double HitSeconds => TimeSeconds + CastSeconds;
 }
 
@@ -123,6 +126,10 @@ public class Preset
 {
     // Territory (zone) ID of the fight. 0 = any zone (for testing)
     public uint TerritoryId { get; set; }
+
+    // The duty (ContentFinderCondition row), so Normal and Savage can have separate plans
+    // even when they share a zone. 0 = any duty in that zone (older presets).
+    public uint DutyId { get; set; }
 
     // ClassJob row ID. 0 = any job
     public uint JobId { get; set; }

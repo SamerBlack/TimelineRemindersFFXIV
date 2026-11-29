@@ -346,7 +346,7 @@ public class TimelineView
         return preset.BossCasts
             .Select(c => (Phase: Math.Max(0, phases.FindIndex(p => p.Id == c.PhaseId)), Cast: c))
             .Where(c => c.Phase < layout.Visible.Length && layout.Visible[c.Phase])
-            .Where(c => showAll || c.Cast.PlayersHit > 0)
+            .Where(c => showAll || c.Cast.PlayersHit > 0 || c.Cast.FromRecording)
             .GroupBy(c => c.Cast.Name)
             .Select(g => new BossRow(g.Key, g.First().Cast.ActionId,
                 g.OrderBy(c => c.Phase).ThenBy(c => c.Cast.TimeSeconds).ToList()))
@@ -420,6 +420,7 @@ public class TimelineView
     // What kind of hit it was, for colors and tooltips
     private static (Vector4 Color, string Kind) BossHitKind(BossCast cast) => cast.PlayersHit switch
     {
+        0 when cast.FromRecording => (BossNoDamage, "From your recording (damage not known)"),
         0 => (BossNoDamage, "No damage recorded"),
         <= 2 => (BossTankbuster, $"Tankbuster or targeted (hit {cast.PlayersHit})"),
         >= 6 => (BossRaidwide, $"Raidwide (hit {cast.PlayersHit} players)"),
@@ -438,7 +439,8 @@ public class TimelineView
         var snapped = seconds;
         foreach (var cast in preset.BossCasts)
         {
-            if (cast.PhaseId != phaseId || (cast.PlayersHit == 0 && !plugin.Configuration.ShowAllBossAbilities))
+            if (cast.PhaseId != phaseId ||
+                (cast.PlayersHit == 0 && !cast.FromRecording && !plugin.Configuration.ShowAllBossAbilities))
                 continue;
             var distance = Math.Abs(cast.HitSeconds - seconds);
             if (distance * pps <= 8 * scale && distance < best)

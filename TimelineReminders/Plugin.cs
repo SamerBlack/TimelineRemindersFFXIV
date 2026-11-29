@@ -82,6 +82,19 @@ public sealed class Plugin : IDalamudPlugin
             // Names imported before the fix came in as "P1: Fatebreaker"; the "P1:" is added on display already
             foreach (var phase in preset.EnsurePhases())
                 phase.Name = Phase.CleanName(phase.Name);
+
+            // Presets made before duties were tracked: if only one duty uses the zone, it's that one,
+            // and it gets the duty's name instead of the zone's. (Zones shared by several duties,
+            // like Normal and Savage, stay as "any duty here" until you pick the duty yourself.)
+            if (preset.TerritoryId != 0 && preset.DutyId == 0)
+            {
+                var duty = Duty.OnlyDutyIn(preset.TerritoryId);
+                if (Duty.NameOf(duty) is { } name)
+                {
+                    preset.DutyId = duty;
+                    preset.FightName = name;
+                }
+            }
         }
         Configuration.Save();
 
@@ -315,20 +328,23 @@ public sealed class Plugin : IDalamudPlugin
         if (!PlayerState.IsLoaded || !PlayerState.ClassJob.IsValid)
             return null;
 
-        var territory = ClientState.TerritoryType;
         var job = PlayerState.ClassJob.RowId;
+        var duty = Duty.CurrentId;
 
         Preset? best = null;
         var bestScore = -1;
         foreach (var p in Configuration.Presets)
         {
-            var zoneExact = p.TerritoryId == territory;
+            // Same zone and same duty (so Savage and Normal plans stay apart)
+            var zoneExact = Duty.IsHere(p);
             if (p.TerritoryId != 0 && !zoneExact) continue;
 
             var jobExact = p.JobId == job;
             if (p.JobId != 0 && !jobExact) continue;
 
-            var score = (zoneExact ? 2 : 0) + (jobExact ? 1 : 0);
+            // A preset made for this exact duty beats an older one that only knows the zone
+            var dutyExact = zoneExact && p.DutyId != 0 && p.DutyId == duty;
+            var score = (dutyExact ? 4 : 0) + (zoneExact ? 2 : 0) + (jobExact ? 1 : 0);
             if (score > bestScore)
             {
                 best = p;

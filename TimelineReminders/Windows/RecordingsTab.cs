@@ -72,9 +72,14 @@ public class RecordingsTab
         if (target != null)
         {
             var phases = target.EnsurePhases();
-            ImGui.TextDisabled(targetPhase is { } p && p < phases.Count
-                ? $"Pick an event to start P{p + 1} ({phases[p].Name}) of \"{target.FightName}\"."
-                : $"Pick an event, then choose which phase of \"{target.FightName}\" it should start.");
+            if (phases.Count < 2)
+                ImGui.TextColored(new Vector4(1f, 0.8f, 0.3f, 1f),
+                    $"\"{target.FightName}\" has only Phase 1, which always starts on the pull. " +
+                    "Add a phase on the Timeline tab to use these events as its trigger.");
+            else
+                ImGui.TextDisabled(targetPhase is { } p && p < phases.Count
+                    ? $"Pick an event to start P{p + 1} ({phases[p].Name}) of \"{target.FightName}\"."
+                    : $"Pick an event, then choose which phase of \"{target.FightName}\" it should start.");
         }
         else
         {
@@ -191,6 +196,24 @@ public class RecordingsTab
         ImGui.SameLine();
         ImGui.Checkbox("HP", ref showHp);
 
+        // New fights: put every boss cast of this pull on the timeline in one go
+        using (ImRaii.Disabled(target == null))
+        {
+            ImGui.SameLine(0, 20 * ImGuiHelpers.GlobalScale);
+            if (ImGui.SmallButton("Add all casts to timeline"))
+            {
+                var added = recording.Events.Count(e => e.Kind == TriggerKind.EnemyCasts && AddToTimeline(recording, e, save: false));
+                plugin.Configuration.Save();
+                lastAction = added == 0
+                    ? "Every cast of this pull is already on the timeline."
+                    : $"Added {added} boss cast(s) to \"{target!.FightName}\". Open the Timeline tab and expand Boss abilities to see them.";
+            }
+        }
+        if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
+            ImGui.SetTooltip(target == null
+                ? "Pick a preset on the Timeline tab first."
+                : "Adds every \"started casting\" event of this pull as a boss ability marker.\nOnes already on the timeline are skipped.");
+
         using var child = ImRaii.Child("##events", new Vector2(-1, -1), false);
         if (!child.Success)
             return;
@@ -201,7 +224,7 @@ public class RecordingsTab
 
         ImGui.TableSetupColumn("Time", ImGuiTableColumnFlags.WidthFixed, 60 * scale);
         ImGui.TableSetupColumn("What happened", ImGuiTableColumnFlags.WidthStretch);
-        ImGui.TableSetupColumn("##use", ImGuiTableColumnFlags.WidthFixed, 110 * scale);
+        ImGui.TableSetupColumn("##use", ImGuiTableColumnFlags.WidthFixed, 210 * scale);
         ImGui.TableSetupScrollFreeze(0, 1);
         ImGui.TableHeadersRow();
 
@@ -241,8 +264,41 @@ public class RecordingsTab
                 }
             }
 
+            if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
+                ImGui.SetTooltip(target == null
+                    ? "Pick a preset on the Timeline tab first."
+                    : target.EnsurePhases().Count < 2
+                        ? "This preset has only Phase 1 (starts on the pull).\nAdd a phase on the Timeline tab, then use this event to start it."
+                        : "Make this event start one of the preset's phases.");
+
             if (menuEvent == e)
                 DrawUseForMenu(e);
+
+            // Boss casts can become markers in the timeline's "Boss abilities" rows
+            if (e.Kind == TriggerKind.EnemyCasts)
+            {
+                ImGui.SameLine();
+                var onTimeline = target != null && FindOnTimeline(recording, e) != null;
+                using (ImRaii.Disabled(target == null))
+                {
+                    if (onTimeline)
+                    {
+                        if (ImGui.SmallButton("On timeline (remove)"))
+                            RemoveFromTimeline(recording, e);
+                    }
+                    else if (ImGui.SmallButton("Add to timeline"))
+                    {
+                        AddToTimeline(recording, e, save: true);
+                        lastAction = $"Added {e.ActionName} to \"{target!.FightName}\"'s boss abilities.";
+                    }
+                }
+                if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
+                    ImGui.SetTooltip(target == null
+                        ? "Pick a preset on the Timeline tab first."
+                        : onTimeline
+                            ? "Already a boss ability marker on the timeline. Click to remove it."
+                            : "Add this cast as a boss ability marker on the timeline.");
+            }
         }
     }
 
@@ -283,6 +339,83 @@ public class RecordingsTab
 
         plugin.Configuration.Save();
         lastAction = $"P{phaseIndex + 1} ({phases[phaseIndex].Name}) now starts when: {e.Text}";
+    }
+
+    // Where an event lands on the preset's timeline: which phase, and the time on that phase's clock.
+    // The recording marks when each phase started ("— Phase 2 (...) started —"); without marks it's all Phase 1.
+    private (int Phase, double Seconds) TimelinePosition(Recording recording, RecordedEvent e)
+    {
+        var phases = target!.EnsurePhases();
+        var phase = 0;
+        var phaseStart = 0.0;
+        foreach (var mark in recording.Events)
+        {
+            if (mark.Time > e.Time)
+                break;
+            if (mark.Kind != TriggerKind.Manual)
+                continue;
+            var match = System.Text.RegularExpressions.Regex.Match(mark.Text, @"Phase (\d+)");
+            if (match.Success && int.TryParse(match.Groups[1].Value, out var number) && number >= 1)
+            {
+                phase = number - 1;
+                phaseStart = mark.Time;
+            }
+        }
+
+        // A phase the preset doesn't have (yet): count from the pull in Phase 1 instead
+        if (phase >= phases.Count)
+        {
+            phase = 0;
+            phaseStart = 0;
+        }
+
+        // The timeline shows each phase's clock plus its offset
+        var seconds = Math.Max(0, e.Time - phaseStart + phases[phase].OffsetSeconds);
+        return (phase, Math.Round(seconds, 1));
+    }
+
+    private BossCast? FindOnTimeline(Recording recording, RecordedEvent e)
+    {
+        var (phase, seconds) = TimelinePosition(recording, e);
+        var phaseId = target!.EnsurePhases()[phase].Id;
+        return target.BossCasts.FirstOrDefault(c =>
+            c.PhaseId == phaseId &&
+            (c.ActionId == e.ActionId || string.Equals(c.Name, e.ActionName, StringComparison.OrdinalIgnoreCase)) &&
+            Math.Abs(c.TimeSeconds - seconds) < 1.5);
+    }
+
+    // Adds a recorded cast as a boss ability marker; false if it was already there
+    private bool AddToTimeline(Recording recording, RecordedEvent e, bool save)
+    {
+        if (target == null || FindOnTimeline(recording, e) != null)
+            return false;
+
+        var (phase, seconds) = TimelinePosition(recording, e);
+        var castSeconds = Plugin.DataManager.GetExcelSheet<Lumina.Excel.Sheets.Action>()
+            .TryGetRow(e.ActionId, out var action) ? action.Cast100ms / 10.0 : 0;
+
+        target.BossCasts.Add(new BossCast
+        {
+            PhaseId = target.EnsurePhases()[phase].Id,
+            TimeSeconds = seconds,
+            CastSeconds = castSeconds,
+            ActionId = e.ActionId,
+            Name = e.ActionName.Length > 0 ? e.ActionName : $"Action {e.ActionId}",
+            FromRecording = true,
+        });
+
+        if (save)
+            plugin.Configuration.Save();
+        return true;
+    }
+
+    private void RemoveFromTimeline(Recording recording, RecordedEvent e)
+    {
+        if (target == null || FindOnTimeline(recording, e) is not { } cast)
+            return;
+        target.BossCasts.Remove(cast);
+        plugin.Configuration.Save();
+        lastAction = $"Removed {cast.Name} from the timeline.";
     }
 
     private bool Shown(RecordedEvent e) => e.Kind switch

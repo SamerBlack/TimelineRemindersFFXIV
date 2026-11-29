@@ -91,7 +91,7 @@ public static class Planning
         if (preset.LevelOverride is { } chosen)
             return (chosen, "set by you");
 
-        var sync = DutyLevelSync(preset.TerritoryId);
+        var sync = preset.DutyId != 0 ? DutyIdLevelSync(preset.DutyId) : DutyLevelSync(preset.TerritoryId);
         if (sync > 0)
             return (sync, "this duty syncs you to it");
 
@@ -135,5 +135,15 @@ public static class Planning
 
         SyncByTerritory[territoryId] = sync;
         return sync;
+    }
+
+    // The level one specific duty syncs you to (0 = no sync)
+    private static int DutyIdLevelSync(uint dutyId)
+    {
+        if (!Plugin.DataManager.GetExcelSheet<ContentFinderCondition>().TryGetRow(dutyId, out var row))
+            return 0;
+
+        var sync = (int)row.ClassJobLevelSync;
+        return sync >= AbilityRanks.MaxLevel ? 0 : sync;
     }
 }
