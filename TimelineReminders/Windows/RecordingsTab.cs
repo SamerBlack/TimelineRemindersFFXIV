@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using Dalamud.Bindings.ImGui;
@@ -278,7 +279,8 @@ public class RecordingsTab
             if (e.Kind == TriggerKind.EnemyCasts)
             {
                 ImGui.SameLine();
-                var onTimeline = target != null && FindOnTimeline(recording, e) != null;
+                var onCast = target != null ? FindOnTimeline(recording, e) : null;
+                var onTimeline = onCast != null;
                 using (ImRaii.Disabled(target == null))
                 {
                     if (onTimeline)
@@ -301,7 +303,7 @@ public class RecordingsTab
 
                 // The cast that wiped you when time ran out
                 ImGui.SameLine();
-                var isEnrage = target != null && FindOnTimeline(recording, e) is { IsEnrage: true };
+                var isEnrage = onCast is { IsEnrage: true };
                 using (ImRaii.Disabled(target == null))
                 using (ImRaii.PushColor(ImGuiCol.Button, new Vector4(0.6f, 0.1f, 0.1f, 1f), isEnrage))
                 {
@@ -365,18 +367,12 @@ public class RecordingsTab
         var phases = target!.EnsurePhases();
         var phase = 0;
         var phaseStart = 0.0;
-        foreach (var mark in recording.Events)
+        foreach (var (time, index) in PhaseMarks(recording))
         {
-            if (mark.Time > e.Time)
+            if (time > e.Time)
                 break;
-            if (mark.Kind != TriggerKind.Manual)
-                continue;
-            var match = System.Text.RegularExpressions.Regex.Match(mark.Text, @"Phase (\d+)");
-            if (match.Success && int.TryParse(match.Groups[1].Value, out var number) && number >= 1)
-            {
-                phase = number - 1;
-                phaseStart = mark.Time;
-            }
+            phase = index;
+            phaseStart = time;
         }
 
         // A phase the preset doesn't have (yet): count from the pull in Phase 1 instead
@@ -389,6 +385,28 @@ public class RecordingsTab
         // The timeline shows each phase's clock plus its offset
         var seconds = Math.Max(0, e.Time - phaseStart + phases[phase].OffsetSeconds);
         return (phase, Math.Round(seconds, 1));
+    }
+
+    // When each phase started in a recording, worked out once per recording (not every frame)
+    private Recording? marksFor;
+    private List<(double Time, int Phase)> marks = new();
+
+    private List<(double Time, int Phase)> PhaseMarks(Recording recording)
+    {
+        if (marksFor == recording)
+            return marks;
+
+        marks = new List<(double, int)>();
+        foreach (var mark in recording.Events)
+        {
+            if (mark.Kind != TriggerKind.Manual)
+                continue;
+            var match = System.Text.RegularExpressions.Regex.Match(mark.Text, @"Phase (\d+)");
+            if (match.Success && int.TryParse(match.Groups[1].Value, out var number) && number >= 1)
+                marks.Add((mark.Time, number - 1));
+        }
+        marksFor = recording;
+        return marks;
     }
 
     private BossCast? FindOnTimeline(Recording recording, RecordedEvent e)

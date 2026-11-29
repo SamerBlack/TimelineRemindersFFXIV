@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Lumina.Excel.Sheets;
 using LAction = Lumina.Excel.Sheets.Action;
 
@@ -84,14 +85,12 @@ public static class AbilityRanks
 // Which level a preset is planned for
 public static class Planning
 {
-    private static readonly Dictionary<uint, int> SyncByTerritory = new();
-
     public static (int Level, string Reason) LevelFor(Preset preset)
     {
         if (preset.LevelOverride is { } chosen)
             return (chosen, "set by you");
 
-        var sync = preset.DutyId != 0 ? DutyIdLevelSync(preset.DutyId) : DutyLevelSync(preset.TerritoryId);
+        var sync = preset.DutyId != 0 ? LevelSync(preset.DutyId) : ZoneLevelSync(preset.TerritoryId);
         if (sync > 0)
             return (sync, "this duty syncs you to it");
 
@@ -111,39 +110,27 @@ public static class Planning
         return (AbilityRanks.MaxLevel, "max level");
     }
 
-    // The level a duty syncs you to (0 = no sync)
-    private static int DutyLevelSync(uint territoryId)
+    // The level a duty syncs you to (0 = no sync, or synced to the level cap, which changes nothing)
+    private static int LevelSync(uint dutyId)
     {
-        if (territoryId == 0)
-            return 0;
-        if (SyncByTerritory.TryGetValue(territoryId, out var cached))
-            return cached;
-
-        var sync = 0;
-        foreach (var row in Plugin.DataManager.GetExcelSheet<ContentFinderCondition>())
-        {
-            if (row.TerritoryType.RowId == territoryId && row.ClassJobLevelSync > 0)
-            {
-                sync = row.ClassJobLevelSync;
-                break;
-            }
-        }
-
-        // Duties synced to the level cap don't change anything
-        if (sync >= AbilityRanks.MaxLevel)
-            sync = 0;
-
-        SyncByTerritory[territoryId] = sync;
-        return sync;
-    }
-
-    // The level one specific duty syncs you to (0 = no sync)
-    private static int DutyIdLevelSync(uint dutyId)
-    {
-        if (!Plugin.DataManager.GetExcelSheet<ContentFinderCondition>().TryGetRow(dutyId, out var row))
+        if (dutyId == 0 || !Plugin.DataManager.GetExcelSheet<ContentFinderCondition>().TryGetRow(dutyId, out var row))
             return 0;
 
         var sync = (int)row.ClassJobLevelSync;
         return sync >= AbilityRanks.MaxLevel ? 0 : sync;
     }
+
+    // Older presets only know their zone: use the first duty there that syncs you
+    // (cached: it's asked every frame)
+    private static int ZoneLevelSync(uint territoryId)
+    {
+        if (territoryId == 0)
+            return 0;
+        if (!SyncByZone.TryGetValue(territoryId, out var sync))
+            SyncByZone[territoryId] = sync = Duty.All.Where(d => d.TerritoryId == territoryId)
+                .Select(d => LevelSync(d.DutyId)).FirstOrDefault(s => s > 0);
+        return sync;
+    }
+
+    private static readonly Dictionary<uint, int> SyncByZone = new();
 }

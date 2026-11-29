@@ -53,36 +53,11 @@ public sealed class Plugin : IDalamudPlugin
 
     public Plugin()
     {
-        // First start under the new name: bring over the settings saved under the old "SamplePlugin" name
-        Configuration = PluginInterface.GetPluginConfig() as Configuration
-                        ?? OldSettings.TryLoad()
-                        ?? new Configuration();
+        Configuration = PluginInterface.GetPluginConfig() as Configuration ?? new Configuration();
         Config = Configuration;
 
-        // Move reminders from the old single list into a starter preset
-        if (Configuration.Entries.Count > 0 && Configuration.Presets.Count == 0)
-        {
-            Configuration.Presets.Add(new Preset
-            {
-                TerritoryId = 0,
-                JobId = 0,
-                FightName = "Any zone (testing)",
-                Entries = new List<MitigationEntry>(Configuration.Entries)
-            });
-            Configuration.Entries.Clear();
-            Configuration.Save();
-        }
-
-        MigrateToVersion1();
-        MigrateToVersion2();
-
-        // Every preset gets at least "Phase 1" (older presets: their timeline offset moves into it)
         foreach (var preset in Configuration.Presets)
         {
-            // Names imported before the fix came in as "P1: Fatebreaker"; the "P1:" is added on display already
-            foreach (var phase in preset.EnsurePhases())
-                phase.Name = Phase.CleanName(phase.Name);
-
             // Presets made before duties were tracked: if only one duty uses the zone, it's that one,
             // and it gets the duty's name instead of the zone's. (Zones shared by several duties,
             // like Normal and Savage, stay as "any duty here" until you pick the duty yourself.)
@@ -266,59 +241,6 @@ public sealed class Plugin : IDalamudPlugin
                 ConfigWindow.Toggle();
                 break;
         }
-    }
-
-    // Version 0 -> 1: "seconds of warning" becomes Duration, and notes move into the custom text
-    private void MigrateToVersion1()
-    {
-        if (Configuration.Version >= 1)
-            return;
-
-        var actions = DataManager.GetExcelSheet<Lumina.Excel.Sheets.Action>();
-        Configuration.DefaultDurationSeconds = Configuration.LeadTimeSeconds;
-
-        foreach (var preset in Configuration.Presets)
-        {
-            foreach (var entry in preset.Entries)
-            {
-                entry.DurationSeconds ??= entry.LeadTimeSeconds;
-                entry.LeadTimeSeconds = null;
-
-                if (!string.IsNullOrWhiteSpace(entry.Note) && string.IsNullOrEmpty(entry.Text))
-                {
-                    var name = actions.TryGetRow(entry.ActionId, out var row) ? row.Name.ToString() : "";
-                    entry.Text = string.IsNullOrEmpty(name) ? entry.Note : $"{name} ({entry.Note})";
-                }
-                entry.Note = string.Empty;
-            }
-        }
-
-        Configuration.Version = 1;
-        Configuration.Save();
-    }
-
-    // Version 1 -> 2: boss abilities start folded away
-    private void MigrateToVersion2()
-    {
-        if (Configuration.Version >= 2)
-            return;
-
-        Configuration.BossRowsCollapsed = true;
-
-        // Triggers made by an import before imports were tracked: imports set them by name only
-        // (no enemy ID), which picking an enemy yourself never does. Mark those as from the import,
-        // so the next import can replace them (e.g. the "fragment of fate" guess).
-        foreach (var preset in Configuration.Presets.Where(p => p.FflogsSource.Length > 0))
-        {
-            foreach (var phase in preset.EnsurePhases())
-            {
-                if (phase.Trigger.Kind == TriggerKind.EnemyAppears && phase.Trigger.EnemyNameId == 0)
-                    phase.Trigger.FromImport = true;
-            }
-        }
-
-        Configuration.Version = 2;
-        Configuration.Save();
     }
 
     // Picks the preset that matches the current zone and job.

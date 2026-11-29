@@ -43,10 +43,6 @@ public class MitigationEntry
     // The phase this reminder belongs to. TimeSeconds counts from that phase's start.
     // Empty (or a deleted phase) = the first phase.
     public Guid PhaseId { get; set; }
-
-    // Old fields, only read once when moving to the new settings (Configuration.Version 0 -> 1)
-    public string Note { get; set; } = string.Empty;
-    public int? LeadTimeSeconds { get; set; }
 }
 
 public enum TriggerKind
@@ -142,27 +138,16 @@ public class Preset
 
     public string FightName { get; set; } = string.Empty;
 
-    // Old: shifted the whole timeline. Now each phase has its own offset (moved there automatically).
-    public double TimeOffsetSeconds { get; set; }
-
     public List<MitigationEntry> Entries { get; set; } = new();
 
-    // Phases in order. Use EnsurePhases() rather than this directly: it's empty in older saves.
+    // Phases in order. Use EnsurePhases() rather than this directly: it's empty in a brand-new preset.
     public List<Phase> Phases { get; set; } = new();
 
     // Makes sure there is at least "Phase 1" (started by the pull) and returns the phases
     public List<Phase> EnsurePhases()
     {
         if (Phases.Count == 0)
-        {
-            Phases.Add(new Phase
-            {
-                Name = "Phase 1",
-                Trigger = new PhaseTrigger { Kind = TriggerKind.Pull },
-                OffsetSeconds = TimeOffsetSeconds,
-            });
-            TimeOffsetSeconds = 0;
-        }
+            Phases.Add(new Phase { Name = "Phase 1", Trigger = new PhaseTrigger { Kind = TriggerKind.Pull } });
         return Phases;
     }
 
@@ -191,12 +176,10 @@ public class Preset
 [Serializable]
 public class Configuration : IPluginConfiguration
 {
-    public const int CurrentVersion = 2;
-
-    public int Version { get; set; } = 0;
+    // The settings format (required by Dalamud). Bump it if the saved format ever changes.
+    public int Version { get; set; } = 2;
 
     public bool IsConfigWindowMovable { get; set; } = true;
-    public bool SomePropertyToBeSavedAndWithADefault { get; set; } = true;
 
     public List<Preset> Presets { get; set; } = new();
 
@@ -251,10 +234,6 @@ public class Configuration : IPluginConfiguration
     // How long the timeline view of a phase is: at least 2:00, and 30 seconds past the phase
     public double TimelineLength(Preset preset, int phaseIndex) =>
         Math.Max(120, Math.Max(PhaseLength(preset, phaseIndex), EndOf(preset, phaseIndex) + 30));
-
-    // Old fields, only read once when moving to the new settings
-    public int LeadTimeSeconds { get; set; } = 5;
-    public List<MitigationEntry> Entries { get; set; } = new();
 
     public void Save()
     {

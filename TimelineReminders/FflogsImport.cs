@@ -4,7 +4,6 @@ using System.Linq;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
-using LAction = Lumina.Excel.Sheets.Action;
 
 namespace TimelineReminders;
 
@@ -438,13 +437,10 @@ public static class FflogsImport
     }
 
     // The ability name in the player's own game language when possible
-    private static string AbilityName(uint id, Dictionary<uint, string> fromLog)
-    {
-        var sheet = Plugin.DataManager.GetExcelSheet<LAction>();
-        if (sheet.TryGetRow(id, out var row) && row.Name.ToString() is { Length: > 0 } local)
-            return local;
-        return fromLog.TryGetValue(id, out var name) ? name : $"Ability {id}";
-    }
+    private static string AbilityName(uint id, Dictionary<uint, string> fromLog) =>
+        Windows.GameData.ActionName(id) is { Length: > 0 } local ? local
+        : fromLog.TryGetValue(id, out var name) ? name
+        : $"Ability {id}";
 
     private static double Num(JsonElement e, string name) =>
         e.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.Number ? v.GetDouble() : 0;

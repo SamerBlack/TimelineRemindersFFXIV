@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using Dalamud.Game.ClientState.Objects.Enums;
 using Dalamud.Game.ClientState.Objects.Types;
-using LAction = Lumina.Excel.Sheets.Action;
 
 namespace TimelineReminders;
 
@@ -232,11 +231,7 @@ public class TriggerWatcher
         (trigger.EnemyNameId != 0 && s.NameId == trigger.EnemyNameId) ||
         (trigger.EnemyName.Length > 0 && NameComparer.Equals(s.Name, trigger.EnemyName));
 
-    private static string ActionName(uint id)
-    {
-        var sheet = Plugin.DataManager.GetExcelSheet<LAction>();
-        return sheet.TryGetRow(id, out var row) ? row.Name.ToString() : $"ability {id}";
-    }
+    private static string ActionName(uint id) => Windows.GameData.ActionName(id) ?? $"ability {id}";
 
     public static string Ordinal(int n) => n switch
     {
