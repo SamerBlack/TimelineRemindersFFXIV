@@ -284,7 +284,10 @@ public class TimelineView
             if (phase.Trigger.FromImport)
                 ImGui.TextDisabled("This trigger was suggested by an FFLogs import. Change it and imports will leave it alone.");
             if (ImGui.SmallButton("Pick from a recording..."))
-                plugin.Recordings.Open(preset, shownPhase);
+            {
+                plugin.Recordings.AimAt(preset, shownPhase);
+                plugin.ShowTab(ConfigWindow.MainTab.Recordings);
+            }
             if (ImGui.IsItemHovered())
                 ImGui.SetTooltip("Choose this phase's trigger from something the fight recorder saw");
         }

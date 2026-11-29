@@ -8,8 +8,8 @@ using Dalamud.Interface.Windowing;
 
 namespace TimelineReminders.Windows;
 
-// Shows recorded pulls and lets you turn any event into a phase trigger
-public class RecordingsWindow : Window, IDisposable
+// The Recordings tab: recorded pulls, and turning any event into a phase trigger
+public class RecordingsTab
 {
     private static readonly Vector4 Red = new(1f, 0.35f, 0.35f, 1f);
     private static readonly Vector4 Green = new(0.4f, 1f, 0.5f, 1f);
@@ -27,44 +27,45 @@ public class RecordingsWindow : Window, IDisposable
     // Event filters
     private bool showAppear = true, showTargetable = true, showUntargetable = true, showCasts = true, showHp = true;
 
-    public RecordingsWindow(Plugin plugin) : base("Fight recordings###MitiRecordings")
+    public RecordingsTab(Plugin plugin)
     {
-        Size = new Vector2(820, 520);
-        SizeCondition = ImGuiCond.FirstUseEver;
-        SizeConstraints = new WindowSizeConstraints
-        {
-            MinimumSize = new Vector2(560, 320),
-            MaximumSize = new Vector2(float.MaxValue, float.MaxValue)
-        };
-        BgAlpha = 1f;
         this.plugin = plugin;
     }
 
-    public void Dispose() { }
-
-    // Open for a preset (optionally one of its phases)
-    public void Open(Preset? preset, int? phaseIndex = null)
+    // Aim at one phase of a preset ("Pick from a recording..." in a phase's settings)
+    public void AimAt(Preset? preset, int? phaseIndex)
     {
-        target = preset;
+        target = null;            // forces the fight to be re-picked for this preset on the next draw
         targetPhase = phaseIndex is > 0 ? phaseIndex : null;
         lastAction = string.Empty;
         confirmDelete = false;
-
-        var store = plugin.Recorder.Store;
-        if (preset != null && store.ContainsKey(preset.TerritoryId))
-            zone = preset.TerritoryId;
-        else if (!store.ContainsKey(zone))
-            zone = store.OrderByDescending(kv => kv.Value.Max(r => r.Started)).Select(kv => kv.Key).FirstOrDefault();
-
-        selected = store.TryGetValue(zone, out var pulls) ? pulls.LastOrDefault() : null;
-        IsOpen = true;
-        BringToFront();
+        nextTarget = preset;
     }
 
-    public override void Draw()
+    private Preset? nextTarget;
+
+    // Draws the tab for the preset selected in the main window
+    public void Draw(Preset? preset)
     {
         var scale = ImGuiHelpers.GlobalScale;
         var store = plugin.Recorder.Store;
+
+        // A different preset than last time: show its fight's recordings
+        if (nextTarget != null)
+            preset = nextTarget;
+        if (preset != target)
+        {
+            if (nextTarget == null)
+                targetPhase = null;
+            nextTarget = null;
+            target = preset;
+            if (preset != null && store.ContainsKey(preset.TerritoryId))
+                zone = preset.TerritoryId;
+            else if (!store.ContainsKey(zone))
+                zone = store.Count == 0 ? 0
+                    : store.OrderByDescending(kv => kv.Value.Max(r => r.Started)).Select(kv => kv.Key).First();
+            selected = store.TryGetValue(zone, out var pulls) ? pulls.LastOrDefault() : null;
+        }
 
         DrawRecordSwitch();
 
@@ -77,7 +78,7 @@ public class RecordingsWindow : Window, IDisposable
         }
         else
         {
-            ImGui.TextDisabled("Open this from a preset to turn events into phase triggers.");
+            ImGui.TextDisabled("Pick a preset on the Timeline tab to turn events into its phase triggers.");
         }
 
         if (lastAction.Length > 0)

@@ -9,8 +9,9 @@ using Dalamud.Interface.Windowing;
 
 namespace TimelineReminders.Windows;
 
-// Paste an FFLogs link, pick a pull, see what was found, choose what to apply
-public class FflogsImportWindow : Window, IDisposable
+// The "Import from FFLogs" tab: the API key, then paste a link, pick a pull, see what was found,
+// and choose what to apply to the preset selected on the Timeline tab
+public class FflogsTab
 {
     private static readonly Vector4 Red = new(1f, 0.35f, 0.35f, 1f);
     private static readonly Vector4 Green = new(0.4f, 1f, 0.5f, 1f);
@@ -31,50 +32,57 @@ public class FflogsImportWindow : Window, IDisposable
 
     private bool applyPhases = true, applyTriggers = true, applyBoss = true;
 
-    public FflogsImportWindow(Plugin plugin) : base("Import from FFLogs###MitiFflogsImport")
+    public FflogsTab(Plugin plugin)
     {
-        Size = new Vector2(760, 560);
-        SizeCondition = ImGuiCond.FirstUseEver;
-        SizeConstraints = new WindowSizeConstraints
-        {
-            MinimumSize = new Vector2(520, 360),
-            MaximumSize = new Vector2(float.MaxValue, float.MaxValue)
-        };
-        // Solid background, so the settings window behind doesn't show through
-        BgAlpha = 1f;
         this.plugin = plugin;
     }
 
-    public void Dispose() { }
-
-    public void Open(Preset preset)
-    {
-        if (target != preset)
-        {
-            fight = null;
-            status = string.Empty;
-        }
-        target = preset;
-        IsOpen = true;
-        BringToFront();
-    }
-
-    public override void Draw()
+    // Draws the tab, importing into the preset selected in the main window
+    public void Draw(Preset? preset)
     {
         var scale = ImGuiHelpers.GlobalScale;
         var config = plugin.Configuration;
 
+        if (preset != target)
+        {
+            fight = null;
+            status = string.Empty;
+            target = preset;
+        }
+
+        // Turn FFLogs on and enter the API key (folded away once it's set up)
+        var use = config.UseFflogs;
+        if (ImGui.Checkbox("Use FFLogs", ref use))
+        {
+            config.UseFflogs = use;
+            config.Save();
+        }
+        if (!config.UseFflogs)
+        {
+            ImGui.TextDisabled("Import phase timings and boss abilities from FFLogs logs. Needs your own free FFLogs API key.");
+            return;
+        }
+
+        ImGui.SetNextItemOpen(!plugin.Fflogs.HasKey, ImGuiCond.Appearing);
+        if (ImGui.CollapsingHeader(plugin.Fflogs.HasKey ? "FFLogs API key (set)" : "FFLogs API key"))
+        {
+            using var indent = ImRaii.PushIndent();
+            DrawKeySettings(scale);
+        }
+
+        ImGui.Separator();
+
         if (target == null || !config.Presets.Contains(target))
         {
-            ImGui.TextDisabled("Open this from a preset.");
+            ImGui.TextDisabled("Pick or create a preset on the Timeline tab first.");
             return;
         }
 
         ImGui.TextDisabled($"Importing into: {target.FightName}");
 
-        if (!config.UseFflogs || !plugin.Fflogs.HasKey)
+        if (!plugin.Fflogs.HasKey)
         {
-            ImGui.TextWrapped("Turn on \"Use FFLogs\" in the settings and enter your FFLogs API key first.");
+            ImGui.TextWrapped("Enter your FFLogs API key above first.");
             return;
         }
 
@@ -201,6 +209,83 @@ public class FflogsImportWindow : Window, IDisposable
             }
         }
     }
+
+    // The user's API key and a connection test
+    private void DrawKeySettings(float scale)
+    {
+        var config = plugin.Configuration;
+
+        if (ImGui.TreeNode("How to get an FFLogs API key"))
+        {
+            ImGui.TextWrapped("1. Sign in to fflogs.com and open the API clients page (button below).");
+            ImGui.TextWrapped("2. Click \"Create Client\". Any name works, e.g. \"Timeline Reminders\". " +
+                              "For the redirect URL you can enter https://localhost. Leave \"Public client\" unticked.");
+            ImGui.TextWrapped("3. Copy the Client ID and Client Secret it shows into the boxes below, then press Test connection.");
+            if (ImGui.Button("Open the FFLogs API clients page"))
+                Dalamud.Utility.Util.OpenLink("https://www.fflogs.com/api/clients/");
+            ImGui.TreePop();
+        }
+
+        ImGui.AlignTextToFramePadding();
+        ImGui.Text("Client ID");
+        ImGui.SameLine(110 * scale);
+        var id = config.FflogsClientId;
+        ImGui.SetNextItemWidth(320 * scale);
+        if (ImGui.InputText("##fflogsId", ref id, 128))
+        {
+            config.FflogsClientId = id.Trim();
+            config.Save();
+        }
+
+        ImGui.AlignTextToFramePadding();
+        ImGui.Text("Client Secret");
+        ImGui.SameLine(110 * scale);
+        var secret = config.FflogsClientSecret;
+        ImGui.SetNextItemWidth(320 * scale);
+        if (ImGui.InputText("##fflogsSecret", ref secret, 128, ImGuiInputTextFlags.Password))
+        {
+            config.FflogsClientSecret = secret.Trim();
+            config.Save();
+        }
+
+        using (ImRaii.Disabled(keyTesting || !plugin.Fflogs.HasKey))
+        {
+            if (ImGui.Button(keyTesting ? "Testing..." : "Test connection"))
+            {
+                keyTesting = true;
+                keyStatus = string.Empty;
+                Task.Run(async () =>
+                {
+                    try
+                    {
+                        keyStatus = await plugin.Fflogs.TestAsync();
+                        keyOk = true;
+                    }
+                    catch (Exception e)
+                    {
+                        keyStatus = e.Message;
+                        keyOk = false;
+                    }
+                    finally
+                    {
+                        keyTesting = false;
+                    }
+                });
+            }
+        }
+        if (keyStatus.Length > 0)
+        {
+            ImGui.SameLine();
+            ImGui.TextColored(keyOk ? Green : Red, keyStatus);
+        }
+
+        ImGui.TextDisabled("Your key is saved only on this PC, in the plugin's settings file. Don't share that file. " +
+                           "You can delete the key on FFLogs any time.");
+    }
+
+    private volatile bool keyTesting;
+    private volatile bool keyOk;
+    private volatile string keyStatus = string.Empty;
 
     private void LoadReport()
     {

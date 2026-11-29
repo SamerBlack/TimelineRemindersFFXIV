@@ -64,25 +64,55 @@ public class ConfigWindow : Window, IDisposable
             Flags &= ~ImGuiWindowFlags.NoScrollWithMouse;
     }
 
+    // The four tabs of the main window
+    public enum MainTab { Timeline, Fflogs, Recordings, Config }
+
+    private MainTab? requestedTab;
+
+    // Open the window on a given tab
+    public void ShowTab(MainTab tab)
+    {
+        IsOpen = true;
+        requestedTab = tab;
+    }
+
+    private Preset? SelectedPreset =>
+        selected >= 0 && selected < configuration.Presets.Count ? configuration.Presets[selected] : null;
+
     public override void Draw()
     {
         var scale = ImGuiHelpers.GlobalScale;
 
-        DrawGlobalOptions(scale);
-        ImGui.Separator();
-        DrawPresetSelector(scale);
-
-        if (selected >= 0 && selected < configuration.Presets.Count)
+        using (var tabs = ImRaii.TabBar("##mainTabs"))
         {
-            ImGui.Separator();
-            DrawPresetEditor(configuration.Presets[selected], scale);
-        }
-        else
-        {
-            ImGui.TextDisabled("No preset selected. Click New preset to create one.");
-        }
+            if (tabs.Success)
+            {
+                using (var tab = ImRaii.TabItem("Timeline", TabFlags(MainTab.Timeline)))
+                {
+                    if (tab.Success)
+                        DrawTimelineTab(scale);
+                }
 
-        DrawNewPresetPopup(scale);
+                using (var tab = ImRaii.TabItem("Import from FFLogs", TabFlags(MainTab.Fflogs)))
+                {
+                    if (tab.Success)
+                        plugin.FflogsImporter.Draw(SelectedPreset);
+                }
+
+                using (var tab = ImRaii.TabItem("Recordings", TabFlags(MainTab.Recordings)))
+                {
+                    if (tab.Success)
+                        plugin.Recordings.Draw(SelectedPreset);
+                }
+
+                using (var tab = ImRaii.TabItem("Config", TabFlags(MainTab.Config)))
+                {
+                    if (tab.Success)
+                        DrawConfigTab(scale);
+                }
+            }
+        }
+        requestedTab = null;
 
         if (dirty)
         {
@@ -91,10 +121,36 @@ public class ConfigWindow : Window, IDisposable
         }
     }
 
-    private void DrawGlobalOptions(float scale)
+    // A tab that can also be selected from code (ShowTab)
+    private ImGuiTabItemFlags TabFlags(MainTab tab) =>
+        requestedTab == tab ? ImGuiTabItemFlags.SetSelected : ImGuiTabItemFlags.None;
+
+    private void DrawTimelineTab(float scale)
+    {
+        DrawPresetSelector(scale);
+
+        var active = plugin.GetActivePreset();
+        ImGui.TextDisabled(active == null
+            ? "Active now: none (no preset matches this zone and job)"
+            : $"Active now: {PresetLabel(active)}");
+
+        if (SelectedPreset is { } preset)
+        {
+            ImGui.Separator();
+            DrawPresetEditor(preset, scale);
+        }
+        else
+        {
+            ImGui.TextDisabled("No preset selected. Click New preset to create one.");
+        }
+
+        DrawNewPresetPopup(scale);
+    }
+
+    private void DrawConfigTab(float scale)
     {
         var movable = configuration.IsConfigWindowMovable;
-        if (ImGui.Checkbox("Movable Config Window", ref movable))
+        if (ImGui.Checkbox("Movable window", ref movable))
         {
             configuration.IsConfigWindowMovable = movable;
             dirty = true;
@@ -104,27 +160,8 @@ public class ConfigWindow : Window, IDisposable
         if (ImGui.Checkbox("Unlock overlay (drag it where you want it)", ref unlocked))
             plugin.OverlayUnlocked = unlocked;
 
-        // Fight recorder
-        var record = configuration.RecordFights;
-        if (ImGui.Checkbox("Record fights", ref record))
-        {
-            configuration.RecordFights = record;
-            dirty = true;
-        }
-        if (ImGui.IsItemHovered())
-            ImGui.SetTooltip("Records when enemies appear, cast and lose HP during each pull,\n" +
-                             "so you can pick phase triggers from what actually happened.\n" +
-                             "Stays on until you turn it off. Keeps the last " +
-                             FightRecorder.PullsKeptPerFight + " pulls of each fight.");
-        ImGui.SameLine();
-        if (record)
-            ImGui.TextColored(new Vector4(1f, 0.3f, 0.3f, 1f), "● REC");
-        ImGui.SameLine();
-        if (ImGui.SmallButton("Recordings..."))
-        {
-            var preset = selected >= 0 && selected < configuration.Presets.Count ? configuration.Presets[selected] : null;
-            plugin.Recordings.Open(preset);
-        }
+        ImGui.Spacing();
+        ImGui.TextDisabled("Defaults for reminders that don't set their own");
 
         var duration = configuration.DefaultDurationSeconds;
         ImGui.SetNextItemWidth(150 * scale);
@@ -145,103 +182,7 @@ public class ConfigWindow : Window, IDisposable
         }
         if (ImGui.IsItemHovered())
             ImGui.SetTooltip("How many seconds the reminder stays on screen after it's time to press, before it disappears");
-
-        DrawFflogsSettings(scale);
-
-        var active = plugin.GetActivePreset();
-        ImGui.TextDisabled(active == null
-            ? "Active now: none (no preset matches this zone and job)"
-            : $"Active now: {PresetLabel(active)}");
     }
-
-    // FFLogs: on/off, the user's API key, and a connection test
-    private void DrawFflogsSettings(float scale)
-    {
-        var use = configuration.UseFflogs;
-        if (ImGui.Checkbox("Use FFLogs", ref use))
-        {
-            configuration.UseFflogs = use;
-            dirty = true;
-        }
-        if (ImGui.IsItemHovered())
-            ImGui.SetTooltip("Import phase timings and boss abilities from FFLogs logs.\nNeeds your own free FFLogs API key.");
-
-        if (!configuration.UseFflogs)
-            return;
-
-        using var indent = ImRaii.PushIndent();
-
-        if (ImGui.CollapsingHeader("How to get an FFLogs API key"))
-        {
-            ImGui.TextWrapped("1. Sign in to fflogs.com and open the API clients page (button below).");
-            ImGui.TextWrapped("2. Click \"Create Client\". Any name works, e.g. \"Mitigation Reminders\". " +
-                              "For the redirect URL you can enter https://localhost. Leave \"Public client\" unticked.");
-            ImGui.TextWrapped("3. Copy the Client ID and Client Secret it shows into the boxes below, then press Test connection.");
-            if (ImGui.Button("Open the FFLogs API clients page"))
-                Dalamud.Utility.Util.OpenLink("https://www.fflogs.com/api/clients/");
-        }
-
-        ImGui.AlignTextToFramePadding();
-        ImGui.Text("Client ID");
-        ImGui.SameLine(110 * scale);
-        var id = configuration.FflogsClientId;
-        ImGui.SetNextItemWidth(320 * scale);
-        if (ImGui.InputText("##fflogsId", ref id, 128))
-        {
-            configuration.FflogsClientId = id.Trim();
-            dirty = true;
-        }
-
-        ImGui.AlignTextToFramePadding();
-        ImGui.Text("Client Secret");
-        ImGui.SameLine(110 * scale);
-        var secret = configuration.FflogsClientSecret;
-        ImGui.SetNextItemWidth(320 * scale);
-        if (ImGui.InputText("##fflogsSecret", ref secret, 128, ImGuiInputTextFlags.Password))
-        {
-            configuration.FflogsClientSecret = secret.Trim();
-            dirty = true;
-        }
-
-        using (ImRaii.Disabled(fflogsTesting || !plugin.Fflogs.HasKey))
-        {
-            if (ImGui.Button(fflogsTesting ? "Testing..." : "Test connection"))
-            {
-                fflogsTesting = true;
-                fflogsStatus = string.Empty;
-                Task.Run(async () =>
-                {
-                    try
-                    {
-                        fflogsStatus = await plugin.Fflogs.TestAsync();
-                        fflogsOk = true;
-                    }
-                    catch (Exception e)
-                    {
-                        fflogsStatus = e.Message;
-                        fflogsOk = false;
-                    }
-                    finally
-                    {
-                        fflogsTesting = false;
-                    }
-                });
-            }
-        }
-        if (fflogsStatus.Length > 0)
-        {
-            ImGui.SameLine();
-            ImGui.TextColored(fflogsOk ? new Vector4(0.4f, 1f, 0.5f, 1f) : new Vector4(1f, 0.35f, 0.35f, 1f),
-                fflogsStatus);
-        }
-
-        ImGui.TextDisabled("Your key is saved only on this PC, in the plugin's settings file. Don't share that file. " +
-                           "You can delete the key on FFLogs any time.");
-    }
-
-    private volatile bool fflogsTesting;
-    private volatile bool fflogsOk;
-    private volatile string fflogsStatus = string.Empty;
 
     private void DrawPresetSelector(float scale)
     {
@@ -303,17 +244,9 @@ public class ConfigWindow : Window, IDisposable
         ImGui.SameLine();
         ImGui.TextDisabled($"Planning for level {planLevel} ({planReason})");
 
-        // FFLogs import
-        if (configuration.UseFflogs)
-        {
-            if (ImGui.Button("Import from FFLogs..."))
-                plugin.FflogsImporter.Open(preset);
-            if (preset.FflogsSource.Length > 0)
-            {
-                ImGui.SameLine();
-                ImGui.TextDisabled($"Boss abilities from log {preset.FflogsSource}");
-            }
-        }
+        // Where the boss abilities came from (imports happen on the "Import from FFLogs" tab)
+        if (preset.FflogsSource.Length > 0)
+            ImGui.TextDisabled($"Boss abilities from FFLogs log {preset.FflogsSource}");
 
         using (var tabs = ImRaii.TabBar("##views"))
         {

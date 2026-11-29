@@ -44,8 +44,9 @@ public sealed class Plugin : IDalamudPlugin
     private ConfigWindow ConfigWindow { get; init; }
     private ReminderWindow ReminderWindow { get; init; }
     public ReminderEditorWindow ReminderEditor { get; init; }
-    public RecordingsWindow Recordings { get; init; }
-    public FflogsImportWindow FflogsImporter { get; init; }
+    // Contents of the main window's "Recordings" and "Import from FFLogs" tabs
+    public RecordingsTab Recordings { get; init; }
+    public FflogsTab FflogsImporter { get; init; }
 
     public Plugin()
     {
@@ -86,14 +87,12 @@ public sealed class Plugin : IDalamudPlugin
         ReminderEditor = new ReminderEditorWindow(this);
         Recorder = new FightRecorder(this);
         Fflogs = new FflogsClient(Configuration);
-        Recordings = new RecordingsWindow(this);
-        FflogsImporter = new FflogsImportWindow(this);
+        Recordings = new RecordingsTab(this);
+        FflogsImporter = new FflogsTab(this);
 
         WindowSystem.AddWindow(ConfigWindow);
         WindowSystem.AddWindow(ReminderWindow);
         WindowSystem.AddWindow(ReminderEditor);
-        WindowSystem.AddWindow(Recordings);
-        WindowSystem.AddWindow(FflogsImporter);
 
         // The overlay is always "open"; it decides for itself when to draw
         ReminderWindow.IsOpen = true;
@@ -134,8 +133,6 @@ public sealed class Plugin : IDalamudPlugin
         ConfigWindow.Dispose();
         ReminderWindow.Dispose();
         ReminderEditor.Dispose();
-        Recordings.Dispose();
-        FflogsImporter.Dispose();
         Fflogs.Dispose();
 
         CommandManager.RemoveHandler(CommandName);
@@ -340,6 +337,9 @@ public sealed class Plugin : IDalamudPlugin
     }
 
     public void ToggleConfigUi() => ConfigWindow.Toggle();
+
+    // Opens the main window on one of its tabs
+    public void ShowTab(ConfigWindow.MainTab tab) => ConfigWindow.ShowTab(tab);
     // The plugin has one main window: the timeline/settings window
     public void ToggleMainUi() => ConfigWindow.Toggle();
 }
