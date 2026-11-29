@@ -48,7 +48,7 @@ public static class MitigationList
             "Krasis", "Soteria", "Kardia", "Philosophia"),
 
         // Melee DPS
-        ["MNK"] = Combine(MeleeRole, "Riddle of Earth"),
+        ["MNK"] = Combine(MeleeRole, "Riddle of Earth", "Mantra"),
         ["DRG"] = Combine(MeleeRole),
         ["NIN"] = Combine(MeleeRole, "Shade Shift"),
         ["SAM"] = Combine(MeleeRole, "Third Eye", "Tengentsu"),
@@ -58,7 +58,7 @@ public static class MitigationList
         // Physical ranged DPS
         ["BRD"] = Combine(Array.Empty<string>(), "Troubadour"),
         ["MCH"] = Combine(Array.Empty<string>(), "Tactician", "Dismantle"),
-        ["DNC"] = Combine(Array.Empty<string>(), "Shield Samba"),
+        ["DNC"] = Combine(Array.Empty<string>(), "Shield Samba", "Curing Waltz", "Improvisation"),
 
         // Casters
         ["BLM"] = Combine(CasterRole, "Manaward"),
