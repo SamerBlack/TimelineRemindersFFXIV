@@ -32,6 +32,25 @@ public static class GameData
         return sheet.TryGetRow(id, out var row) ? row.Name.ToString() : null;
     }
 
+    private static readonly Dictionary<(uint Job, uint Action), bool> UsableCache = new();
+
+    // Can the job you're playing right now use this ability? (true when it can't be told)
+    public static bool CurrentJobCanUse(uint actionId)
+    {
+        var player = Plugin.PlayerState;
+        if (actionId == 0 || !player.IsLoaded || !player.ClassJob.IsValid)
+            return true;
+
+        var key = (player.ClassJob.RowId, actionId);
+        if (UsableCache.TryGetValue(key, out var cached))
+            return cached;
+
+        var usable = !Plugin.DataManager.GetExcelSheet<LAction>().TryGetRow(actionId, out var row) ||
+                     AbilityPicker.UsableBy(row, player.ClassJob.Value.Abbreviation.ToString());
+        UsableCache[key] = usable;
+        return usable;
+    }
+
     public static uint? ActionIcon(uint id)
     {
         if (id == 0)
@@ -188,13 +207,21 @@ public class AbilityPicker
             list.Add((row.RowId, shownName, (uint)row.Icon));
         }
 
+        // A name in MitigationList that matched nothing is probably misspelled
+        if (jobId != 0)
+        {
+            var missing = wanted.Where(n => !seen.Contains(n)).ToList();
+            if (missing.Count > 0)
+                Plugin.Log.Warning($"{abbr}: no ability found named {string.Join(", ", missing)} (check MitigationList)");
+        }
+
         var sorted = list.OrderBy(a => a.Name).ToList();
         cache[jobId] = sorted;
         return sorted;
     }
 
     // The ClassJobCategory sheet has one true/false column per job, named by abbreviation (PLD, WAR, ...)
-    private static bool UsableBy(LAction row, string jobAbbr)
+    internal static bool UsableBy(LAction row, string jobAbbr)
     {
         var category = row.ClassJobCategory.ValueNullable;
         if (category == null)

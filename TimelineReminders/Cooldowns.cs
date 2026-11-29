@@ -84,7 +84,7 @@ public static class Cooldowns
 
         // Only the same phase: the time between phases isn't fixed (warnings across phases come later)
         var phase = preset.PhaseIndexOf(candidate);
-        var uses = preset.Entries
+        var uses = preset.ShownEntries
             .Where(e => e != ignore && e != candidate && preset.PhaseIndexOf(e) == phase &&
                         Get(AbilityRanks.ForLevel(e.ActionId, level)).ShareKey == info.ShareKey)
             .Select(e => (Entry: e, Time: e.TimeSeconds))
@@ -102,7 +102,7 @@ public static class Cooldowns
     {
         var result = new Dictionary<MitigationEntry, CooldownConflict>();
         var level = Planning.LevelFor(preset).Level;
-        foreach (var group in preset.Entries.GroupBy(e =>
+        foreach (var group in preset.ShownEntries.GroupBy(e =>
                      (preset.PhaseIndexOf(e), Get(AbilityRanks.ForLevel(e.ActionId, level)).ShareKey)))
         {
             var info = Get(AbilityRanks.ForLevel(group.First().ActionId, level));
@@ -134,7 +134,7 @@ public static class Cooldowns
     // Reminders that might still be on cooldown when their phase starts sooner than planned.
     // The time between phases isn't fixed, so this is a yellow warning instead of a block.
     public static Dictionary<MitigationEntry, string> CrossPhaseWarnings(Preset preset) =>
-        CrossPhaseWarnings(preset, preset.Entries);
+        CrossPhaseWarnings(preset, preset.ShownEntries);
 
     public static Dictionary<MitigationEntry, string> CrossPhaseWarnings(Preset preset, IEnumerable<MitigationEntry> entries)
     {

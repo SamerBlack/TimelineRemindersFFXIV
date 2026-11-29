@@ -23,14 +23,29 @@ public static class MitigationList
         ["GNB"] = Combine(TankRole, "Camouflage", "Nebula", "Great Nebula", "Superbolide", "Heart of Stone",
             "Heart of Corundum", "Heart of Light"),
 
-        // Healers
-        ["WHM"] = Combine(Array.Empty<string>(), "Temperance", "Divine Grace", "Divine Benison", "Aquaveil",
-            "Liturgy of the Bell"),
-        ["SCH"] = Combine(Array.Empty<string>(), "Sacred Soil", "Fey Illumination", "Seraphic Illumination",
-            "Expedient", "Consolation"),
-        ["AST"] = Combine(Array.Empty<string>(), "Collective Unconscious", "Neutral Sect", "Sunsign",
-            "Macrocosmos", "Celestial Intersection", "Exaltation"),
-        ["SGE"] = Combine(Array.Empty<string>(), "Kerachole", "Holos", "Panhaima", "Haima", "Taurochole"),
+        // Healers: mitigation, then heals, then abilities that strengthen others (healing up, raid buffs)
+        ["WHM"] = Combine(Array.Empty<string>(),
+            "Temperance", "Divine Caress", "Divine Benison", "Aquaveil", "Liturgy of the Bell",
+            "Cure", "Cure II", "Cure III", "Regen", "Medica", "Medica II", "Medica III",
+            "Afflatus Solace", "Afflatus Rapture", "Tetragrammaton", "Benediction", "Asylum", "Assize",
+            "Plenary Indulgence"),
+        ["SCH"] = Combine(Array.Empty<string>(),
+            "Sacred Soil", "Fey Illumination", "Seraphic Illumination", "Expedient", "Consolation",
+            "Physick", "Adloquium", "Succor", "Concitation", "Lustrate", "Indomitability", "Excogitation",
+            "Whispering Dawn", "Fey Blessing", "Aetherpact", "Summon Seraph", "Seraphism",
+            "Protraction", "Deployment Tactics", "Emergency Tactics", "Recitation", "Dissipation",
+            "Chain Stratagem"),
+        ["AST"] = Combine(Array.Empty<string>(),
+            "Collective Unconscious", "Neutral Sect", "Sun Sign", "Macrocosmos", "Celestial Intersection",
+            "Exaltation",
+            "Benefic", "Benefic II", "Aspected Benefic", "Helios", "Aspected Helios", "Helios Conjunction",
+            "Essential Dignity", "Celestial Opposition", "Earthly Star", "Horoscope", "Lady of Crowns",
+            "Synastry", "Divination", "The Balance", "The Spear", "The Arrow", "The Bole", "The Ewer", "The Spire"),
+        ["SGE"] = Combine(Array.Empty<string>(),
+            "Kerachole", "Holos", "Panhaima", "Haima", "Taurochole",
+            "Diagnosis", "Prognosis", "Eukrasian Diagnosis", "Eukrasian Prognosis", "Eukrasian Prognosis II",
+            "Physis", "Physis II", "Druochole", "Ixochole", "Pepsis", "Rhizomata", "Pneuma", "Zoe",
+            "Krasis", "Soteria", "Kardia", "Philosophia"),
 
         // Melee DPS
         ["MNK"] = Combine(MeleeRole, "Riddle of Earth"),
@@ -64,6 +79,13 @@ public static class MitigationList
         new[] { "Nebula", "Great Nebula" },
         new[] { "Heart of Stone", "Heart of Corundum" },
         new[] { "Third Eye", "Tengentsu" },
+
+        // Healers
+        new[] { "Medica II", "Medica III" },
+        new[] { "Succor", "Concitation" },
+        new[] { "Aspected Helios", "Helios Conjunction" },
+        new[] { "Eukrasian Prognosis", "Eukrasian Prognosis II" },
+        new[] { "Physis", "Physis II" },
     };
 
     // The name every rank of an ability shares (the lowest rank), e.g. "Shadowed Vigil" -> "Shadow Wall"

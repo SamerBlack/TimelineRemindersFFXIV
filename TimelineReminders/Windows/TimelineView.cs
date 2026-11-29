@@ -314,7 +314,8 @@ public class TimelineView
 
         if (shownPhase > 0)
         {
-            var count = preset.EntriesIn(shownPhase).Count();
+            // Every reminder in the phase, including other jobs' ones hidden in an "Any job" preset
+            var count = preset.Entries.Count(e => preset.PhaseIndexOf(e) == shownPhase);
             var label = confirmDeletePhase
                 ? $"Click again to delete this phase and its {count} reminder(s)"
                 : "Delete phase";
@@ -574,7 +575,7 @@ public class TimelineView
                 rows.Add(new Row(AbilityRanks.FamilyOf(ability.Id), ability.Id, true));
         }
 
-        foreach (var entry in preset.Entries)
+        foreach (var entry in preset.ShownEntries)
         {
             var family = FamilyOf(entry);
             if (rows.Any(r => r.Family == family))
@@ -939,7 +940,7 @@ public class TimelineView
 
         // Cooldown bars: striped area after each use where the ability is recharging
         // Only reminders of the phases being shown
-        var shownEntries = preset.Entries.Where(e => layout.Visible[preset.PhaseIndexOf(e)]).ToList();
+        var shownEntries = preset.ShownEntries.Where(e => layout.Visible[preset.PhaseIndexOf(e)]).ToList();
 
         foreach (var entry in shownEntries)
         {

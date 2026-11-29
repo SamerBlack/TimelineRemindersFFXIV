@@ -157,8 +157,13 @@ public class Preset
         return index < 0 ? 0 : index;
     }
 
+    // The reminders to show and play. An "Any job" preset only shows the ones for abilities the job
+    // you're on can use; the others stay saved and come back when you switch back to their job.
+    public IEnumerable<MitigationEntry> ShownEntries =>
+        JobId != 0 ? Entries : Entries.Where(e => Windows.GameData.CurrentJobCanUse(e.ActionId));
+
     public IEnumerable<MitigationEntry> EntriesIn(int phaseIndex) =>
-        Entries.Where(e => PhaseIndexOf(e) == phaseIndex);
+        ShownEntries.Where(e => PhaseIndexOf(e) == phaseIndex);
 
     // Timeline row order chosen by dragging, top to bottom, by ability family name (e.g. "Shadow Wall")
     public List<string> RowOrder { get; set; } = new();

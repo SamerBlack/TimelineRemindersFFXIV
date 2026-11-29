@@ -238,7 +238,7 @@ public class ReminderEditorWindow : Window, IDisposable
         // Might still be on cooldown if the phase before ends early (a warning only)
         if (conflict == null && timeValid)
         {
-            var withDraft = preset.Entries.Where(e => e != original).Append(draft);
+            var withDraft = preset.ShownEntries.Where(e => e != original).Append(draft);
             if (Cooldowns.CrossPhaseWarnings(preset, withDraft).TryGetValue(draft, out var caution))
             {
                 ImGui.Spacing();

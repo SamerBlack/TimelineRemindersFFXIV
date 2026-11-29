@@ -101,9 +101,37 @@ public class ConfigWindow : Window, IDisposable
         }
     }
 
+    // The job the player had last frame, to notice a job change
+    private uint lastJobId;
+
+    // Switched jobs: show the same fight's preset for the new job, if there is one.
+    // (Testing presets are "Any job": they stay selected and show the new job's abilities.)
+    private void FollowJobChange()
+    {
+        var player = Plugin.PlayerState;
+        if (!player.IsLoaded || !player.ClassJob.IsValid)
+            return;
+
+        var job = player.ClassJob.RowId;
+        if (job == lastJobId)
+            return;
+        lastJobId = job;
+        if (SelectedPreset is not { } current || current.JobId == 0 || current.JobId == job)
+            return;
+
+        var match = configuration.Presets.FindIndex(p =>
+            p.TerritoryId == current.TerritoryId && p.DutyId == current.DutyId && p.JobId == job);
+        if (match >= 0)
+        {
+            selected = match;
+            confirmDelete = false;
+        }
+    }
+
     public override void Draw()
     {
         var scale = ImGuiHelpers.GlobalScale;
+        FollowJobChange();
         KeepSelectionVisible();
 
         using (var tabs = ImRaii.TabBar("##mainTabs"))
@@ -488,7 +516,7 @@ public class ConfigWindow : Window, IDisposable
         var phases = preset.EnsurePhases();
 
         // Listed by phase, then by time within the phase
-        var ordered = preset.Entries
+        var ordered = preset.ShownEntries
             .OrderBy(preset.PhaseIndexOf)
             .ThenBy(e => e.TimeSeconds)
             .ToList();
@@ -668,9 +696,15 @@ public class ConfigWindow : Window, IDisposable
             }
         }
 
+        // A testing preset is always "Any job": it shows the abilities of whatever job you're on
+        var testing = newTerritoryId == 0 && newFightName.Length > 0;
+        if (testing)
+            newJobId = 0;
+
         ImGui.Text("Job");
         ImGui.SetNextItemWidth(160 * scale);
-        using (var combo = ImRaii.Combo("##newJob", JobAbbr(newJobId)))
+        using (ImRaii.Disabled(testing))
+        using (var combo = ImRaii.Combo("##newJob", testing ? "Any job (follows your job)" : JobAbbr(newJobId)))
         {
             if (combo.Success)
             {

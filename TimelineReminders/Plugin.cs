@@ -56,6 +56,17 @@ public sealed class Plugin : IDalamudPlugin
         Configuration = PluginInterface.GetPluginConfig() as Configuration ?? new Configuration();
         Config = Configuration;
 
+        // Testing ("any zone") presets follow whatever job you're on. Older ones were made per job:
+        // make them "Any job", and fold extra copies into the first one (their reminders kept).
+        var testing = Configuration.Presets.Where(p => p.TerritoryId == 0).ToList();
+        foreach (var extra in testing.Skip(1))
+        {
+            testing[0].Entries.AddRange(extra.Entries);
+            Configuration.Presets.Remove(extra);
+        }
+        if (testing.Count > 0)
+            testing[0].JobId = 0;
+
         foreach (var preset in Configuration.Presets)
         {
             // Presets made before duties were tracked: if only one duty uses the zone, it's that one,
