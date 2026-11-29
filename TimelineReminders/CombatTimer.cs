@@ -17,7 +17,7 @@ public class CombatTimer
     private readonly Stopwatch stopwatch = new();
     private readonly Stopwatch outOfCombat = new();
 
-    // Started with /mitigation start: no automatic out-of-combat reset
+    // Started with /tr start: no automatic out-of-combat reset
     private bool manual;
 
     // After a reset, wait until the combat flag drops before the next pull can start the timer.
@@ -35,7 +35,7 @@ public class CombatTimer
     // Goes up by one on every new pull, so other parts can tell a new pull started
     public int PullNumber { get; private set; }
 
-    // Switch to a phase now (from a trigger or /mitigation phase N)
+    // Switch to a phase now (from a trigger or /tr phase N)
     public void StartPhase(int index)
     {
         PhaseIndex = index;
@@ -51,7 +51,7 @@ public class CombatTimer
         waitForCombatToEnd = false;
     }
 
-    // Wipe, duty complete, zone change or /mitigation stop
+    // Wipe, duty complete, zone change or /tr stop
     public void Reset()
     {
         stopwatch.Reset();

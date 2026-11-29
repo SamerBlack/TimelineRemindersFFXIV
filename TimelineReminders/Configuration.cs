@@ -52,7 +52,7 @@ public class MitigationEntry
 public enum TriggerKind
 {
     Pull,               // the first phase: starts when combat starts
-    Manual,             // only /mitigation phase N or /mitigation next
+    Manual,             // only /tr phase N or /tr next
     EnemyAppears,       // an enemy becomes targetable for the first time this pull
     EnemyTargetable,    // an enemy becomes targetable for the Nth time
     EnemyUntargetable,  // an enemy becomes untargetable for the Nth time

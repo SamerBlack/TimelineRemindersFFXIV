@@ -123,7 +123,7 @@ public class TriggerEditor
         switch (trigger.Kind)
         {
             case TriggerKind.Manual:
-                ImGui.TextDisabled($"Only starts when you type /mitigation phase {phaseIndex + 1} or /mitigation next.");
+                ImGui.TextDisabled($"Only starts when you type /tr phase {phaseIndex + 1} or /tr next.");
                 break;
             case TriggerKind.EnemyAppears:
                 ImGui.TextDisabled(trigger.Occurrence <= 1
@@ -152,7 +152,7 @@ public class TriggerEditor
         }
 
         if (trigger.Kind != TriggerKind.Manual)
-            ImGui.TextDisabled($"Backup: /mitigation phase {phaseIndex + 1} always works too.");
+            ImGui.TextDisabled($"Backup: /tr phase {phaseIndex + 1} always works too.");
 
         return dirty;
     }

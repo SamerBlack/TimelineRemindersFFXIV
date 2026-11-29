@@ -25,7 +25,7 @@ public sealed class Plugin : IDalamudPlugin
     [PluginService] internal static IObjectTable ObjectTable { get; private set; } = null!;
     [PluginService] internal static IPluginLog Log { get; private set; } = null!;
 
-    private const string CommandName = "/mitigation";
+    private const string CommandName = "/tr";
 
     public Configuration Configuration { get; init; }
 
@@ -100,8 +100,8 @@ public sealed class Plugin : IDalamudPlugin
 
         CommandManager.AddHandler(CommandName, new CommandInfo(OnCommand)
         {
-            HelpMessage = "Opens the Timeline Reminders window. '/mitigation start' or 'stop' tests the timer. " +
-                          "'/mitigation phase 2' jumps to phase 2, '/mitigation next' to the next phase."
+            HelpMessage = "Opens the Timeline Reminders window. '/tr start' or 'stop' tests the timer. " +
+                          "'/tr phase 2' jumps to phase 2, '/tr next' to the next phase."
         });
 
         PluginInterface.UiBuilder.Draw += WindowSystem.Draw;
@@ -191,7 +191,7 @@ public sealed class Plugin : IDalamudPlugin
             : null;
     }
 
-    // /mitigation phase N (1-based) and /mitigation next.
+    // /tr phase N (1-based) and /tr next.
     // Works on the preview if one is playing, otherwise on the real fight (starting the timer if needed).
     private void JumpToPhase(int index, bool relative)
     {

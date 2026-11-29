@@ -14,9 +14,9 @@ A Dalamud plugin for FINAL FANTASY XIV that lets you plan your mitigation on a t
 
 ## Commands
 
-* `/mitigation` opens the main window.
-* `/mitigation start` and `/mitigation stop` start and stop a test timer.
-* `/mitigation phase 2` jumps to phase 2, `/mitigation next` to the next phase.
+* `/tr` opens the main window.
+* `/tr start` and `/tr stop` start and stop a test timer.
+* `/tr phase 2` jumps to phase 2, `/tr next` to the next phase.
 
 ## Building
 
