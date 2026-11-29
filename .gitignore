@@ -2,3 +2,7 @@
 obj/
 bin/
 *.user
+
+# Leftovers from Visual Studio's project upgrade
+Backup/
+UpgradeLog*.htm

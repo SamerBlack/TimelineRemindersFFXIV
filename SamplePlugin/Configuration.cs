@@ -1,17 +1,238 @@
-﻿using Dalamud.Configuration;
+using Dalamud.Configuration;
 using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Numerics;
 
 namespace SamplePlugin;
 
 [Serializable]
+public class MitigationEntry
+{
+    // When to use it, in seconds from the start of the fight (tenths allowed, e.g. 27.1)
+    public double TimeSeconds { get; set; }
+
+    // Game action ID (from the Action sheet) of the mitigation ability
+    public uint ActionId { get; set; }
+
+    // Custom text shown instead of the ability name. Empty = ability name
+    public string Text { get; set; } = string.Empty;
+
+    // "Warning" in the UI: seconds of countdown before the time. null = use the default
+    public int? DurationSeconds { get; set; }
+
+    // Seconds the reminder stays after the time. null = use the default
+    public int? LingerSeconds { get; set; }
+
+    // Text color. null = yellow while counting down, green at the time
+    public Vector4? Color { get; set; }
+
+    // Show "in 5s" while counting down
+    public bool ShowCountdown { get; set; } = true;
+
+    // Play a game sound effect (same as <se.1> to <se.16>) when the reminder appears
+    public bool PlaySound { get; set; }
+    public int SoundId { get; set; } = 1;
+
+    // Pulse the reminder when it's time to press
+    public bool Glow { get; set; }
+
+    // A separate copy, used by the editor so changes only apply when saved
+    public MitigationEntry Clone() => (MitigationEntry)MemberwiseClone();
+
+    // The phase this reminder belongs to. TimeSeconds counts from that phase's start.
+    // Empty (or a deleted phase) = the first phase.
+    public Guid PhaseId { get; set; }
+
+    // Old fields, only read once when moving to the new settings (Configuration.Version 0 -> 1)
+    public string Note { get; set; } = string.Empty;
+    public int? LeadTimeSeconds { get; set; }
+}
+
+public enum TriggerKind
+{
+    Pull,               // the first phase: starts when combat starts
+    Manual,             // only /pmycommand phase N or /pmycommand next
+    EnemyAppears,       // an enemy becomes targetable for the first time this pull
+    EnemyTargetable,    // an enemy becomes targetable for the Nth time
+    EnemyUntargetable,  // an enemy becomes untargetable for the Nth time
+    EnemyCasts,         // an enemy starts casting an ability
+    EnemyHpBelow,       // an enemy's HP drops below a percentage
+}
+
+// What starts a phase. Enemies and abilities are stored by their game IDs so any game language works.
+[Serializable]
+public class PhaseTrigger
+{
+    public TriggerKind Kind { get; set; } = TriggerKind.Manual;
+
+    public uint EnemyNameId { get; set; }
+    public string EnemyName { get; set; } = string.Empty;
+
+    public uint ActionId { get; set; }
+    public string ActionName { get; set; } = string.Empty;
+
+    // For "Nth time" triggers
+    public int Occurrence { get; set; } = 1;
+
+    public float HpPercent { get; set; } = 50;
+
+    // Set by an FFLogs import (a later import may replace it). Changing it yourself clears this.
+    public bool FromImport { get; set; }
+}
+
+// One boss ability use from a log: when its cast starts (phase-relative) and how it hit
+[Serializable]
+public class BossCast
+{
+    public Guid PhaseId { get; set; }
+    public double TimeSeconds { get; set; }      // cast bar starts (or the hit, for instant abilities)
+    public double CastSeconds { get; set; }      // 0 = instant
+    public uint ActionId { get; set; }
+    public string Name { get; set; } = string.Empty;
+    public int PlayersHit { get; set; }          // 0 = didn't hit anyone (or unknown)
+    public double BiggestHit { get; set; }       // largest unmitigated hit on one player
+
+    public double HitSeconds => TimeSeconds + CastSeconds;
+}
+
+[Serializable]
+public class Phase
+{
+    public Guid Id { get; set; } = Guid.NewGuid();
+    public string Name { get; set; } = "Phase";
+    public PhaseTrigger Trigger { get; set; } = new();
+
+    // Shifts this phase's clock (positive = reminders come earlier), e.g. to line up with a guide's timeline
+    public double OffsetSeconds { get; set; }
+
+    // How long the phase usually lasts, for the timeline and the preview. 0 = automatic
+    public double LengthSeconds { get; set; }
+
+    // "P1: Fatebreaker" -> "Fatebreaker" (the plugin already shows "P1:" in front of every name)
+    public static string CleanName(string name)
+    {
+        var cleaned = System.Text.RegularExpressions.Regex.Replace(name.Trim(), @"^(P|Phase\s*)\d+\s*[:\-–]\s*", "",
+            System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+        return cleaned.Length > 0 ? cleaned : name.Trim();
+    }
+}
+
+[Serializable]
+public class Preset
+{
+    // Territory (zone) ID of the fight. 0 = any zone (for testing)
+    public uint TerritoryId { get; set; }
+
+    // ClassJob row ID. 0 = any job
+    public uint JobId { get; set; }
+
+    public string FightName { get; set; } = string.Empty;
+
+    // Old: shifted the whole timeline. Now each phase has its own offset (moved there automatically).
+    public double TimeOffsetSeconds { get; set; }
+
+    public List<MitigationEntry> Entries { get; set; } = new();
+
+    // Phases in order. Use EnsurePhases() rather than this directly: it's empty in older saves.
+    public List<Phase> Phases { get; set; } = new();
+
+    // Makes sure there is at least "Phase 1" (started by the pull) and returns the phases
+    public List<Phase> EnsurePhases()
+    {
+        if (Phases.Count == 0)
+        {
+            Phases.Add(new Phase
+            {
+                Name = "Phase 1",
+                Trigger = new PhaseTrigger { Kind = TriggerKind.Pull },
+                OffsetSeconds = TimeOffsetSeconds,
+            });
+            TimeOffsetSeconds = 0;
+        }
+        return Phases;
+    }
+
+    public int PhaseIndexOf(MitigationEntry entry)
+    {
+        var index = EnsurePhases().FindIndex(p => p.Id == entry.PhaseId);
+        return index < 0 ? 0 : index;
+    }
+
+    public IEnumerable<MitigationEntry> EntriesIn(int phaseIndex) =>
+        Entries.Where(e => PhaseIndexOf(e) == phaseIndex);
+
+    // Timeline row order chosen by dragging, top to bottom, by ability family name (e.g. "Shadow Wall")
+    public List<string> RowOrder { get; set; } = new();
+
+    // Plan for this level instead of the automatic one. null = automatic
+    public int? LevelOverride { get; set; }
+
+    // Boss abilities imported from FFLogs, shown as rows on the timeline
+    public List<BossCast> BossCasts { get; set; } = new();
+
+    // Which log they came from, e.g. "AbC123 fight 12 (Kill, 14:32)"
+    public string FflogsSource { get; set; } = string.Empty;
+}
+
+[Serializable]
 public class Configuration : IPluginConfiguration
 {
+    public const int CurrentVersion = 2;
+
     public int Version { get; set; } = 0;
 
     public bool IsConfigWindowMovable { get; set; } = true;
     public bool SomePropertyToBeSavedAndWithADefault { get; set; } = true;
 
-    // The below exists just to make saving less cumbersome
+    public List<Preset> Presets { get; set; } = new();
+
+    // Fight recorder: off unless turned on, stays on until turned off
+    public bool RecordFights { get; set; }
+
+    // FFLogs: off unless turned on. The API key is the user's own, saved only in this settings file.
+    public bool UseFflogs { get; set; }
+    public string FflogsClientId { get; set; } = string.Empty;
+    public string FflogsClientSecret { get; set; } = string.Empty;
+
+    // Boss-ability rows on the timeline
+    public bool BossRowsCollapsed { get; set; } = true;   // folded away until opened
+    public bool ShowAllBossAbilities { get; set; }     // false = only abilities that did damage
+    public bool SnapToBossHits { get; set; } = true;   // reminders snap to boss hits (Shift = no snap)
+
+    // Defaults for reminders that don't set their own
+    public int DefaultDurationSeconds { get; set; } = 5;
+    public int DefaultLingerSeconds { get; set; } = 3;
+
+    public int DurationFor(MitigationEntry entry) => entry.DurationSeconds ?? DefaultDurationSeconds;
+    public int LingerFor(MitigationEntry entry) => entry.LingerSeconds ?? DefaultLingerSeconds;
+
+    // When the last reminder of a phase disappears (seconds from the phase start)
+    public double EndOf(Preset preset, int phaseIndex)
+    {
+        var end = 0.0;
+        foreach (var entry in preset.EntriesIn(phaseIndex))
+            end = Math.Max(end, entry.TimeSeconds + LingerFor(entry));
+        return end;
+    }
+
+    // How long a phase usually lasts: the length the user set, or 10 seconds past its last reminder
+    public double PhaseLength(Preset preset, int phaseIndex)
+    {
+        var phases = preset.EnsurePhases();
+        if (phaseIndex >= 0 && phaseIndex < phases.Count && phases[phaseIndex].LengthSeconds > 0)
+            return phases[phaseIndex].LengthSeconds;
+        return Math.Max(30, EndOf(preset, phaseIndex) + 10);
+    }
+
+    // How long the timeline view of a phase is: at least 2:00, and 30 seconds past the phase
+    public double TimelineLength(Preset preset, int phaseIndex) =>
+        Math.Max(120, Math.Max(PhaseLength(preset, phaseIndex), EndOf(preset, phaseIndex) + 30));
+
+    // Old fields, only read once when moving to the new settings
+    public int LeadTimeSeconds { get; set; } = 5;
+    public List<MitigationEntry> Entries { get; set; } = new();
+
     public void Save()
     {
         Plugin.PluginInterface.SavePluginConfig(this);
