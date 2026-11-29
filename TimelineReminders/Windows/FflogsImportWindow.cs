@@ -7,7 +7,7 @@ using Dalamud.Interface.Utility;
 using Dalamud.Interface.Utility.Raii;
 using Dalamud.Interface.Windowing;
 
-namespace MitigationTimeline.Windows;
+namespace TimelineReminders.Windows;
 
 // Paste an FFLogs link, pick a pull, see what was found, choose what to apply
 public class FflogsImportWindow : Window, IDisposable

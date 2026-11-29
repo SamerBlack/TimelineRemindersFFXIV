@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 
-namespace MitigationTimeline;
+namespace TimelineReminders;
 
 [Serializable]
 public class MitigationEntry

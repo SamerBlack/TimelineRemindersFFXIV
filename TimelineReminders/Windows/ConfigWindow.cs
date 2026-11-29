@@ -11,7 +11,7 @@ using Dalamud.Interface.Windowing;
 using Lumina.Excel.Sheets;
 using LAction = Lumina.Excel.Sheets.Action;
 
-namespace MitigationTimeline.Windows;
+namespace TimelineReminders.Windows;
 
 public class ConfigWindow : Window, IDisposable
 {
@@ -33,7 +33,7 @@ public class ConfigWindow : Window, IDisposable
     private string newFightName = string.Empty;
     private uint newJobId;
 
-    public ConfigWindow(Plugin plugin) : base("Mitigation Timeline###MitiReminderConfig")
+    public ConfigWindow(Plugin plugin) : base("Timeline Reminders###MitiReminderConfig")
     {
         Size = new Vector2(820, 500);
         SizeCondition = ImGuiCond.FirstUseEver;

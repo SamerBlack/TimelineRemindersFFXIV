@@ -6,7 +6,7 @@ using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using LAction = Lumina.Excel.Sheets.Action;
 
-namespace MitigationTimeline;
+namespace TimelineReminders;
 
 // Reads one fight from an FFLogs report: its phases, boss casts, how hard they hit,
 // and when enemies became targetable (to suggest phase triggers).

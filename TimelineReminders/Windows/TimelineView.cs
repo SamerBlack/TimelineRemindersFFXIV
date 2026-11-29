@@ -8,7 +8,7 @@ using Dalamud.Interface.Components;
 using Dalamud.Interface.Textures;
 using Dalamud.Interface.Utility.Raii;
 
-namespace MitigationTimeline.Windows;
+namespace TimelineReminders.Windows;
 
 // The visual timeline: a time ruler, one row per ability, a block per reminder,
 // plus the Play / Pause / Stop preview controls underneath.

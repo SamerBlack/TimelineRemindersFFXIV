@@ -10,7 +10,7 @@ using Dalamud.Interface.Utility.Raii;
 using Lumina.Excel.Sheets;
 using LAction = Lumina.Excel.Sheets.Action;
 
-namespace MitigationTimeline.Windows;
+namespace TimelineReminders.Windows;
 
 // The "Starts when ..." settings of a phase
 public class TriggerEditor

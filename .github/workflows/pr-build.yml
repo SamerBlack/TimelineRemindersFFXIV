@@ -1,4 +1,4 @@
-name: PR build for Mitigation Timeline
+name: PR build for Timeline Reminders
 
 on:
   pull_request:
@@ -10,7 +10,7 @@ jobs:
     runs-on: windows-2022
 
     env:
-      Solution_Name: MitigationTimeline
+      Solution_Name: TimelineReminders
 
     steps:
     - name: Checkout
@@ -32,8 +32,8 @@ jobs:
     - name: Store artifacts
       uses: actions/upload-artifact@v4
       with:
-        name: MitigationTimeline
-        path: .\MitigationTimeline\bin\x64\Release\MitigationTimeline\*
+        name: TimelineReminders
+        path: .\TimelineReminders\bin\x64\Release\TimelineReminders\*
         if-no-files-found: error
         retention-days: 1
 

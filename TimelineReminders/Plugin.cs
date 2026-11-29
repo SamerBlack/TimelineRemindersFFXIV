@@ -7,9 +7,9 @@ using System.IO;
 using System.Linq;
 using Dalamud.Interface.Windowing;
 using Dalamud.Plugin.Services;
-using MitigationTimeline.Windows;
+using TimelineReminders.Windows;
 
-namespace MitigationTimeline;
+namespace TimelineReminders;
 
 public sealed class Plugin : IDalamudPlugin
 {
@@ -40,7 +40,7 @@ public sealed class Plugin : IDalamudPlugin
     // While true the overlay always shows and can be dragged. Not saved, so it starts locked.
     public bool OverlayUnlocked { get; set; }
 
-    public readonly WindowSystem WindowSystem = new("MitigationTimeline");
+    public readonly WindowSystem WindowSystem = new("TimelineReminders");
     private ConfigWindow ConfigWindow { get; init; }
     private ReminderWindow ReminderWindow { get; init; }
     public ReminderEditorWindow ReminderEditor { get; init; }
@@ -100,7 +100,7 @@ public sealed class Plugin : IDalamudPlugin
 
         CommandManager.AddHandler(CommandName, new CommandInfo(OnCommand)
         {
-            HelpMessage = "Opens the Mitigation Timeline window. '/mitigation start' or 'stop' tests the timer. " +
+            HelpMessage = "Opens the Timeline Reminders window. '/mitigation start' or 'stop' tests the timer. " +
                           "'/mitigation phase 2' jumps to phase 2, '/mitigation next' to the next phase."
         });
 

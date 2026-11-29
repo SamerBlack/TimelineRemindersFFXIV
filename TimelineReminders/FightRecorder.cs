@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text.Json;
 using Lumina.Excel.Sheets;
 
-namespace MitigationTimeline;
+namespace TimelineReminders;
 
 // One thing that happened during a recorded pull
 [Serializable]

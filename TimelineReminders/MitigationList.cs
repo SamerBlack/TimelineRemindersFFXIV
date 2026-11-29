@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace MitigationTimeline;
+namespace TimelineReminders;
 
 // The abilities the picker offers, by job. Names are the English in-game names.
 // To add or remove an ability, edit the lists below.

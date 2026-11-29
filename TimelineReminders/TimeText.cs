@@ -1,7 +1,7 @@
 using System;
 using System.Globalization;
 
-namespace MitigationTimeline;
+namespace TimelineReminders;
 
 public static class TimeText
 {

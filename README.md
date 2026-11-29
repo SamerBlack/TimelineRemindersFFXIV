@@ -1,4 +1,4 @@
-# Mitigation Timeline
+# Timeline Reminders
 
 A Dalamud plugin for FINAL FANTASY XIV that lets you plan your mitigation on a timeline and reminds you on screen when it's time to press each button.
 
@@ -21,13 +21,13 @@ A Dalamud plugin for FINAL FANTASY XIV that lets you plan your mitigation on a t
 ## Building
 
 1. Install XIVLauncher and run the game with Dalamud at least once.
-2. Open `MitigationTimeline.slnx` in Visual Studio or Rider and build.
-3. The plugin is built to `MitigationTimeline/bin/x64/Debug/MitigationTimeline.dll`.
+2. Open `TimelineReminders.slnx` in Visual Studio or Rider and build.
+3. The plugin is built to `TimelineReminders/bin/x64/Debug/TimelineReminders.dll`.
 
 ## Loading it in game
 
-1. `/xlsettings` → Experimental → add the full path to `MitigationTimeline.dll` to Dev Plugin Locations.
-2. `/xlplugins` → Dev Tools → Installed Dev Plugins → enable Mitigation Timeline.
+1. `/xlsettings` → Experimental → add the full path to `TimelineReminders.dll` to Dev Plugin Locations.
+2. `/xlplugins` → Dev Tools → Installed Dev Plugins → enable Timeline Reminders.
 
 ## Development
 

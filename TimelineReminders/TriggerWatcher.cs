@@ -4,7 +4,7 @@ using Dalamud.Game.ClientState.Objects.Enums;
 using Dalamud.Game.ClientState.Objects.Types;
 using LAction = Lumina.Excel.Sheets.Action;
 
-namespace MitigationTimeline;
+namespace TimelineReminders;
 
 // Watches the enemies around you during a pull and starts the next phase when its trigger happens.
 //

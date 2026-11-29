@@ -2,7 +2,7 @@ using System.Diagnostics;
 using Dalamud.Game.ClientState.Conditions;
 using Dalamud.Plugin.Services;
 
-namespace MitigationTimeline;
+namespace TimelineReminders;
 
 // Counts up from the pull.
 // - Starts the first time you enter combat (works with or without a countdown).

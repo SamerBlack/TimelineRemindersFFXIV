@@ -7,7 +7,7 @@ using Dalamud.Interface.Textures;
 using Dalamud.Interface.Utility;
 using Dalamud.Interface.Windowing;
 
-namespace MitigationTimeline.Windows;
+namespace TimelineReminders.Windows;
 
 public class ReminderWindow : Window, IDisposable
 {

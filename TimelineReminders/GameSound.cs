@@ -1,6 +1,6 @@
 using FFXIVClientStructs.FFXIV.Client.UI;
 
-namespace MitigationTimeline;
+namespace TimelineReminders;
 
 public static class GameSound
 {
