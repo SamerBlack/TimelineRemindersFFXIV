@@ -9,6 +9,7 @@
     <Description>Build a mitigation plan for each fight and job on a visual timeline, then get on-screen reminders (with countdown, sound and glow) when it's time to press each button.
 Supports fight phases with automatic triggers, cooldown and ability-rank checks, a fight recorder, and importing phase timings and boss abilities from FFLogs.</Description>
     <RepoUrl>https://github.com/SamerBlack/TimelineRemindersFFXIV</RepoUrl>
+    <IconUrl>https://raw.githubusercontent.com/SamerBlack/TimelineRemindersFFXIV/master/TimelineReminders/images/icon.png</IconUrl>
     <Tags>mitigation;timeline;raid;reminder;ultimate;savage</Tags>
   </PropertyGroup>
 
