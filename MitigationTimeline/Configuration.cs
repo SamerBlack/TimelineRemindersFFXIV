@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 
-namespace SamplePlugin;
+namespace MitigationTimeline;
 
 [Serializable]
 public class MitigationEntry
@@ -52,7 +52,7 @@ public class MitigationEntry
 public enum TriggerKind
 {
     Pull,               // the first phase: starts when combat starts
-    Manual,             // only /pmycommand phase N or /pmycommand next
+    Manual,             // only /mitigation phase N or /mitigation next
     EnemyAppears,       // an enemy becomes targetable for the first time this pull
     EnemyTargetable,    // an enemy becomes targetable for the Nth time
     EnemyUntargetable,  // an enemy becomes untargetable for the Nth time

@@ -1,7 +1,7 @@
 using System;
 using System.Diagnostics;
 
-namespace SamplePlugin;
+namespace MitigationTimeline;
 
 // Plays a preset's timeline through the overlay without being in combat (the Play button).
 // Phases play one after another, each lasting its planned length.

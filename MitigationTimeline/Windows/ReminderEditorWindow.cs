@@ -6,7 +6,7 @@ using Dalamud.Interface.Utility;
 using Dalamud.Interface.Utility.Raii;
 using Dalamud.Interface.Windowing;
 
-namespace SamplePlugin.Windows;
+namespace MitigationTimeline.Windows;
 
 // Edits one reminder. Works on a copy, so nothing changes until Save is pressed.
 public class ReminderEditorWindow : Window, IDisposable

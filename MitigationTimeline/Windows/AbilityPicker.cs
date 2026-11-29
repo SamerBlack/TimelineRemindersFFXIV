@@ -9,7 +9,7 @@ using Dalamud.Interface.Utility.Raii;
 using Lumina.Excel.Sheets;
 using LAction = Lumina.Excel.Sheets.Action;
 
-namespace SamplePlugin.Windows;
+namespace MitigationTimeline.Windows;
 
 // Small lookups into the game data used by several windows
 public static class GameData

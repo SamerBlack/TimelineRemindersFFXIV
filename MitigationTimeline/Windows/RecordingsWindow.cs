@@ -6,7 +6,7 @@ using Dalamud.Interface.Utility;
 using Dalamud.Interface.Utility.Raii;
 using Dalamud.Interface.Windowing;
 
-namespace SamplePlugin.Windows;
+namespace MitigationTimeline.Windows;
 
 // Shows recorded pulls and lets you turn any event into a phase trigger
 public class RecordingsWindow : Window, IDisposable

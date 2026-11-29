@@ -6,7 +6,7 @@ using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
 
-namespace SamplePlugin;
+namespace MitigationTimeline;
 
 // Talks to the FFLogs API (version 2) with the user's own API key.
 // Only public logs are read; nothing about the user or their character is sent.

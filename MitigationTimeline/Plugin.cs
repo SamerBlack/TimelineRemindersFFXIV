@@ -7,9 +7,9 @@ using System.IO;
 using System.Linq;
 using Dalamud.Interface.Windowing;
 using Dalamud.Plugin.Services;
-using SamplePlugin.Windows;
+using MitigationTimeline.Windows;
 
-namespace SamplePlugin;
+namespace MitigationTimeline;
 
 public sealed class Plugin : IDalamudPlugin
 {
@@ -25,7 +25,7 @@ public sealed class Plugin : IDalamudPlugin
     [PluginService] internal static IObjectTable ObjectTable { get; private set; } = null!;
     [PluginService] internal static IPluginLog Log { get; private set; } = null!;
 
-    private const string CommandName = "/pmycommand";
+    private const string CommandName = "/mitigation";
 
     public Configuration Configuration { get; init; }
 
@@ -40,9 +40,8 @@ public sealed class Plugin : IDalamudPlugin
     // While true the overlay always shows and can be dragged. Not saved, so it starts locked.
     public bool OverlayUnlocked { get; set; }
 
-    public readonly WindowSystem WindowSystem = new("SamplePlugin");
+    public readonly WindowSystem WindowSystem = new("MitigationTimeline");
     private ConfigWindow ConfigWindow { get; init; }
-    private MainWindow MainWindow { get; init; }
     private ReminderWindow ReminderWindow { get; init; }
     public ReminderEditorWindow ReminderEditor { get; init; }
     public RecordingsWindow Recordings { get; init; }
@@ -50,7 +49,10 @@ public sealed class Plugin : IDalamudPlugin
 
     public Plugin()
     {
-        Configuration = PluginInterface.GetPluginConfig() as Configuration ?? new Configuration();
+        // First start under the new name: bring over the settings saved under the old "SamplePlugin" name
+        Configuration = PluginInterface.GetPluginConfig() as Configuration
+                        ?? OldSettings.TryLoad()
+                        ?? new Configuration();
         Config = Configuration;
 
         // Move reminders from the old single list into a starter preset
@@ -79,10 +81,7 @@ public sealed class Plugin : IDalamudPlugin
         }
         Configuration.Save();
 
-        var goatImagePath = Path.Combine(PluginInterface.AssemblyLocation.Directory?.FullName!, "goat.png");
-
         ConfigWindow = new ConfigWindow(this);
-        MainWindow = new MainWindow(this, goatImagePath);
         ReminderWindow = new ReminderWindow(this);
         ReminderEditor = new ReminderEditorWindow(this);
         Recorder = new FightRecorder(this);
@@ -91,7 +90,6 @@ public sealed class Plugin : IDalamudPlugin
         FflogsImporter = new FflogsImportWindow(this);
 
         WindowSystem.AddWindow(ConfigWindow);
-        WindowSystem.AddWindow(MainWindow);
         WindowSystem.AddWindow(ReminderWindow);
         WindowSystem.AddWindow(ReminderEditor);
         WindowSystem.AddWindow(Recordings);
@@ -102,8 +100,8 @@ public sealed class Plugin : IDalamudPlugin
 
         CommandManager.AddHandler(CommandName, new CommandInfo(OnCommand)
         {
-            HelpMessage = "Opens the main window. '/pmycommand start' or 'stop' tests the timer. " +
-                          "'/pmycommand phase 2' jumps to phase 2, '/pmycommand next' to the next phase."
+            HelpMessage = "Opens the Mitigation Timeline window. '/mitigation start' or 'stop' tests the timer. " +
+                          "'/mitigation phase 2' jumps to phase 2, '/mitigation next' to the next phase."
         });
 
         PluginInterface.UiBuilder.Draw += WindowSystem.Draw;
@@ -117,7 +115,7 @@ public sealed class Plugin : IDalamudPlugin
         DutyState.DutyCompleted += OnDutyCompleted;
         ClientState.TerritoryChanged += OnTerritoryChanged;
 
-        Log.Information($"===A cool log message from {PluginInterface.Manifest.Name}===");
+        Log.Information($"{PluginInterface.Manifest.Name} loaded");
     }
 
     public void Dispose()
@@ -134,7 +132,6 @@ public sealed class Plugin : IDalamudPlugin
         WindowSystem.RemoveAllWindows();
 
         ConfigWindow.Dispose();
-        MainWindow.Dispose();
         ReminderWindow.Dispose();
         ReminderEditor.Dispose();
         Recordings.Dispose();
@@ -194,7 +191,7 @@ public sealed class Plugin : IDalamudPlugin
             : null;
     }
 
-    // /pmycommand phase N (1-based) and /pmycommand next.
+    // /mitigation phase N (1-based) and /mitigation next.
     // Works on the preview if one is playing, otherwise on the real fight (starting the timer if needed).
     private void JumpToPhase(int index, bool relative)
     {
@@ -253,7 +250,7 @@ public sealed class Plugin : IDalamudPlugin
                 JumpToPhase(number - 1, relative: false);
                 break;
             default:
-                MainWindow.Toggle();
+                ConfigWindow.Toggle();
                 break;
         }
     }
@@ -343,5 +340,6 @@ public sealed class Plugin : IDalamudPlugin
     }
 
     public void ToggleConfigUi() => ConfigWindow.Toggle();
-    public void ToggleMainUi() => MainWindow.Toggle();
+    // The plugin has one main window: the timeline/settings window
+    public void ToggleMainUi() => ConfigWindow.Toggle();
 }

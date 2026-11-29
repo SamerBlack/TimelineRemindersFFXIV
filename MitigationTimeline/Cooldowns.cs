@@ -4,7 +4,7 @@ using System.Linq;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using LAction = Lumina.Excel.Sheets.Action;
 
-namespace SamplePlugin;
+namespace MitigationTimeline;
 
 // How often an ability can be used.
 // ShareKey: abilities with the same key share one cooldown (e.g. Bloodwhetting and Nascent Flash).

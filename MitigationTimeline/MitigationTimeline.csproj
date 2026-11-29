@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Dalamud.NET.Sdk/15.0.0">
+  <PropertyGroup>
+    <Version>0.1.0.0</Version>
+    <!-- Manifest fields (see https://github.com/goatcorp/DalamudPackager/blob/827d88dc/DalamudPackager/DalamudPackager.cs#L420) -->
+    <Author>SamerBlack</Author>
+    <Name>Mitigation Timeline</Name>
+    <Punchline>Plan your mitigation on a timeline and get reminded when to press it.</Punchline>
+    <Description>Build a mitigation plan for each fight and job on a visual timeline, then get on-screen reminders (with countdown, sound and glow) when it's time to press each button.
+Supports fight phases with automatic triggers, cooldown and ability-rank checks, a fight recorder, and importing phase timings and boss abilities from FFLogs.</Description>
+    <RepoUrl>https://github.com/SamerBlack/TimelineRemindersFFXIV</RepoUrl>
+    <Tags>mitigation;timeline;raid;reminder;ultimate;savage</Tags>
+  </PropertyGroup>
+</Project>

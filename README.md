@@ -1,78 +1,34 @@
-> ⚠️ **Don't click Fork!**
-> 
-> This is a GitHub Template repo. If you want to use this for a plugin, [use this template][new-repo] to make a new repo!
->
-> ![image](https://github.com/goatcorp/SamplePlugin/assets/16760685/d9732094-e1ed-4769-a70b-58ed2b92580c)
+# Mitigation Timeline
 
-# SamplePlugin
+A Dalamud plugin for FINAL FANTASY XIV that lets you plan your mitigation on a timeline and reminds you on screen when it's time to press each button.
 
-[![Use This Template badge](https://img.shields.io/badge/Use%20This%20Template-0?logo=github&labelColor=grey)][new-repo]
+## Features
 
+* **Plans per fight and job**: each preset is tied to a duty and a job, so only the mitigation your job can use is offered.
+* **Visual timeline**: one row per mitigation ability (sorted by cooldown, drag rows to reorder), reminders as blocks you can add, drag and edit. A Play button previews the plan through the real overlay without being in combat.
+* **Reminders your way**: warning (countdown before) and linger (time after), custom text and color, countdown on/off, game sound effects, and a glow when it's time to press.
+* **Game rules built in**: cooldowns and charges (including shared cooldowns), the right ability rank for your level and level sync.
+* **Phases**: fights split into phases, each started by a trigger (an enemy appears, becomes targetable/untargetable, starts a cast, or drops below an HP %). View all phases side by side or one at a time.
+* **Fight recorder**: optionally record enemy appearances, casts and HP during pulls, then pick phase triggers from what actually happened.
+* **FFLogs import**: with your own free FFLogs API key, import phase names and lengths, suggested triggers and boss abilities (raidwides, tankbusters) from a log link, and line your mitigation up with them.
 
-Simple example plugin for Dalamud.
+## Commands
 
-This is not designed to be the simplest possible example, but it is also not designed to cover everything you might want to do. For more detailed questions, come ask in [the Discord](https://discord.gg/holdshift).
+* `/mitigation` opens the main window.
+* `/mitigation start` and `/mitigation stop` start and stop a test timer.
+* `/mitigation phase 2` jumps to phase 2, `/mitigation next` to the next phase.
 
-## Main Points
+## Building
 
-* Simple functional plugin
-  * Slash command
-  * Main UI
-  * Settings UI
-  * Image loading
-  * Plugin json
-* Simple, slightly-improved plugin configuration handling
-* Project organization
-  * Copies all necessary plugin files to the output directory
-    * Does not copy dependencies that are provided by dalamud
-    * Output directory can be zipped directly and have exactly what is required
-  * Hides data files from visual studio to reduce clutter
-    * Also allows having data files in different paths than VS would usually allow if done in the IDE directly
+1. Install XIVLauncher and run the game with Dalamud at least once.
+2. Open `MitigationTimeline.slnx` in Visual Studio or Rider and build.
+3. The plugin is built to `MitigationTimeline/bin/x64/Debug/MitigationTimeline.dll`.
 
+## Loading it in game
 
-The intention is less that any of this is used directly in other projects, and more to show how similar things can be done.
+1. `/xlsettings` → Experimental → add the full path to `MitigationTimeline.dll` to Dev Plugin Locations.
+2. `/xlplugins` → Dev Tools → Installed Dev Plugins → enable Mitigation Timeline.
 
-## How To Use
+## Development
 
-### Getting Started
-
-To begin, [clone this template repository][new-repo] to your own GitHub account. This will automatically bring in everything you need to get a jumpstart on development. You do not need to fork this repository unless you intend to contribute modifications to it.
-
-Be sure to also check out the [Dalamud Developer Docs][dalamud-docs] for helpful information about building your own plugin. The Developer Docs includes helpful information about all sorts of things, including [how to submit][submit] your newly-created plugin to the official repository. Assuming you use this template repository, the provided project build configuration and license are already chosen to make everything a breeze.
-
-[new-repo]: https://github.com/new?template_name=SamplePlugin&template_owner=goatcorp
-[dalamud-docs]: https://dalamud.dev
-[submit]: https://dalamud.dev/plugin-publishing/submission
-
-### Prerequisites
-
-SamplePlugin assumes all the following prerequisites are met:
-
-* XIVLauncher, FINAL FANTASY XIV, and Dalamud have all been installed and the game has been run with Dalamud at least once.
-* XIVLauncher is installed to its default directories and configurations.
-  * If a custom path is required for Dalamud's dev directory, it must be set with the `DALAMUD_HOME` environment variable.
-* A .NET Core 8 SDK has been installed and configured, or is otherwise available. (In most cases, the IDE will take care of this.)
-
-### Building
-
-1. Open up `SamplePlugin.sln` in your C# editor of choice (likely [Visual Studio](https://visualstudio.microsoft.com) or [JetBrains Rider](https://www.jetbrains.com/rider/)).
-2. Build the solution. By default, this will build a `Debug` build, but you can switch to `Release` in your IDE.
-3. The resulting plugin can be found at `SamplePlugin/bin/x64/Debug/SamplePlugin.dll` (or `Release` if appropriate.)
-
-### Activating in-game
-
-1. Launch the game and use `/xlsettings` in chat or `xlsettings` in the Dalamud Console to open up the Dalamud settings.
-    * In here, go to `Experimental`, and add the full path to the `SamplePlugin.dll` to the list of Dev Plugin Locations.
-2. Next, use `/xlplugins` (chat) or `xlplugins` (console) to open up the Plugin Installer.
-    * In here, go to `Dev Tools > Installed Dev Plugins`, and the `SamplePlugin` should be visible. Enable it.
-3. You should now be able to use `/pmycommand` (chat) or `pmycommand` (console)!
-
-Note that you only need to add it to the Dev Plugin Locations once (Step 1); it is preserved afterwards. You can disable, enable, or load your plugin on startup through the Plugin Installer.
-
-### Reconfiguring for your own uses
-
-Replace all references to `SamplePlugin` in all the files and filenames with your desired name, then start building the plugin of your dreams. You'll figure it out 😁
-
-Dalamud will load the JSON file (by default, `SamplePlugin/SamplePlugin.json`) next to your DLL and use it for metadata, including the description for your plugin in the Plugin Installer. Make sure to update this with information relevant to _your_ plugin!
-
-All participation in this repository is governed by our [Code of Conduct](https://dalamud.dev/code-of-conduct). If you used AI tooling at any point, review the [AI Usage Policy](https://dalamud.dev/plugin-publishing/ai-policy) and disclose your level of AI use. Entirely AI-generated submissions will be rejected, and undisclosed AI use may result in a ban.
+Built from the Dalamud [SamplePlugin](https://github.com/goatcorp/SamplePlugin) template, with substantial help from an AI coding assistant (Claude). If you submit this to the official Dalamud repository, review their [AI Usage Policy](https://dalamud.dev/plugin-publishing/ai-policy) and disclose AI use as it requires.

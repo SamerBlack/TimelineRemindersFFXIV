@@ -1,7 +1,7 @@
 using System;
 using System.Globalization;
 
-namespace SamplePlugin;
+namespace MitigationTimeline;
 
 public static class TimeText
 {

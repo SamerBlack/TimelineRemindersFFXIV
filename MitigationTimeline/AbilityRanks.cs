@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Lumina.Excel.Sheets;
 using LAction = Lumina.Excel.Sheets.Action;
 
-namespace SamplePlugin;
+namespace MitigationTimeline;
 
 // Ability ranks: e.g. Shadow Wall (learned at 38) becomes Shadowed Vigil at 92.
 // A reminder belongs to the whole family, and shows whichever rank you have at a given level.
