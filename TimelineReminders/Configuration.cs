@@ -96,6 +96,9 @@ public class BossCast
     // Added from one of your own recordings (damage isn't known, so it's always shown)
     public bool FromRecording { get; set; }
 
+    // The phase's enrage: the hit that wipes the party when time runs out
+    public bool IsEnrage { get; set; }
+
     public double HitSeconds => TimeSeconds + CastSeconds;
 }
 
@@ -111,6 +114,9 @@ public class Phase
 
     // How long the phase usually lasts, for the timeline and the preview. 0 = automatic
     public double LengthSeconds { get; set; }
+
+    // When the enrage hits, on this phase's clock: the longest the phase can ever last. 0 = not known
+    public double EnrageSeconds { get; set; }
 
     // "P1: Fatebreaker" -> "Fatebreaker" (the plugin already shows "P1:" in front of every name)
     public static string CleanName(string name)

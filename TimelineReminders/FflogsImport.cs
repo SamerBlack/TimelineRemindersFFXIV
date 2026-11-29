@@ -19,7 +19,19 @@ public static class FflogsImport
                                        Dictionary<int, Dictionary<int, string>> PhaseNames);
 
     public sealed record ImportedPhase(string Name, double StartSeconds, double LengthSeconds,
-                                       string? SuggestedEnemy, int SuggestedOccurrence);
+                                       string? SuggestedEnemy, int SuggestedOccurrence)
+    {
+        // When this phase's enrage hit (on the phase's clock), if the pull reached it. 0 = not seen
+        public double EnrageSeconds { get; set; }
+    }
+
+    // An enrage hit does absurd damage (the "9,999,999" kind); no normal mechanic comes close
+    private const double EnrageDamage = 1_000_000;
+
+    // Is this boss ability the phase's enrage?
+    private static bool LooksLikeEnrage(BossCast cast, bool wipe) =>
+        cast.Name.Contains("enrage", StringComparison.OrdinalIgnoreCase) ||
+        (wipe && cast.BiggestHit >= EnrageDamage && cast.PlayersHit >= 4);
 
     public sealed record ImportedFight(FightSummary Fight, List<ImportedPhase> Phases,
                                        List<(int Phase, BossCast Cast)> Casts, List<string> Warnings);
@@ -374,6 +386,16 @@ public static class FflogsImport
             phases.Add(new ImportedPhase(name, start, Math.Max(1, end - start), suggested, Math.Max(1, occurrence)));
         }
 
+        // Enrages: the first enrage-looking hit in each phase marks how long that phase can last at most
+        foreach (var (phase, cast) in result.OrderBy(r => r.Cast.HitSeconds))
+        {
+            if (!LooksLikeEnrage(cast, !fight.Kill))
+                continue;
+            cast.IsEnrage = true;
+            if (phase < phases.Count && phases[phase].EnrageSeconds == 0)
+                phases[phase].EnrageSeconds = Math.Round(cast.HitSeconds, 1);
+        }
+
         return new ImportedFight(fight, phases, result.OrderBy(r => r.Phase).ThenBy(r => r.Cast.TimeSeconds).ToList(),
             warnings);
     }
@@ -436,6 +458,7 @@ public static class FflogsImport
     {
         var phases = preset.EnsurePhases();
         var changes = new List<string>();
+        var enrages = new List<string>();
 
         if (phasesToo)
         {
@@ -448,11 +471,24 @@ public static class FflogsImport
                     changes.Add($"added P{i + 1}");
                 }
                 phases[i].Name = imported.Name;
-                // The last phase of a wipe was cut short, so don't use it as a planned length
-                if (i < fight.Phases.Count - 1 || fight.Fight.Kill)
+
+                if (imported.EnrageSeconds > 0)
+                {
+                    // The enrage is the longest the phase can last, so plan for that
+                    phases[i].EnrageSeconds = imported.EnrageSeconds;
+                    phases[i].LengthSeconds = Math.Ceiling(imported.EnrageSeconds);
+                    enrages.Add($"P{i + 1} at {TimeText.Format(imported.EnrageSeconds)}");
+                }
+                // A phase whose enrage is known keeps that as its length (a kill is always shorter).
+                // The last phase of a wipe was cut short, so don't use it as a planned length either.
+                else if (phases[i].EnrageSeconds <= 0 && (i < fight.Phases.Count - 1 || fight.Fight.Kill))
+                {
                     phases[i].LengthSeconds = Math.Round(imported.LengthSeconds);
+                }
             }
             changes.Add("phase names and lengths");
+            if (enrages.Count > 0)
+                changes.Add("enrage for " + string.Join(", ", enrages));
         }
 
         if (triggersToo)

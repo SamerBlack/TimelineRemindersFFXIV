@@ -224,7 +224,7 @@ public class RecordingsTab
 
         ImGui.TableSetupColumn("Time", ImGuiTableColumnFlags.WidthFixed, 60 * scale);
         ImGui.TableSetupColumn("What happened", ImGuiTableColumnFlags.WidthStretch);
-        ImGui.TableSetupColumn("##use", ImGuiTableColumnFlags.WidthFixed, 210 * scale);
+        ImGui.TableSetupColumn("##use", ImGuiTableColumnFlags.WidthFixed, 270 * scale);
         ImGui.TableSetupScrollFreeze(0, 1);
         ImGui.TableHeadersRow();
 
@@ -298,6 +298,23 @@ public class RecordingsTab
                         : onTimeline
                             ? "Already a boss ability marker on the timeline. Click to remove it."
                             : "Add this cast as a boss ability marker on the timeline.");
+
+                // The cast that wiped you when time ran out
+                ImGui.SameLine();
+                var isEnrage = target != null && FindOnTimeline(recording, e) is { IsEnrage: true };
+                using (ImRaii.Disabled(target == null))
+                using (ImRaii.PushColor(ImGuiCol.Button, new Vector4(0.6f, 0.1f, 0.1f, 1f), isEnrage))
+                {
+                    if (ImGui.SmallButton("Enrage"))
+                        ToggleEnrage(recording, e, !isEnrage);
+                }
+                if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
+                    ImGui.SetTooltip(target == null
+                        ? "Pick a preset on the Timeline tab first."
+                        : isEnrage
+                            ? "This is marked as the phase's enrage. Click to unmark it."
+                            : "Mark this cast as the phase's enrage (the wipe when time runs out).\n" +
+                              "Its hit becomes the phase's planned length and shows as a red line on the timeline.");
             }
         }
     }
@@ -407,6 +424,34 @@ public class RecordingsTab
         if (save)
             plugin.Configuration.Save();
         return true;
+    }
+
+    // Marks (or unmarks) a recorded cast as its phase's enrage
+    private void ToggleEnrage(Recording recording, RecordedEvent e, bool enrage)
+    {
+        if (target == null)
+            return;
+        AddToTimeline(recording, e, save: false);
+        if (FindOnTimeline(recording, e) is not { } cast)
+            return;
+
+        var (phaseIndex, _) = TimelinePosition(recording, e);
+        var phase = target.EnsurePhases()[phaseIndex];
+        cast.IsEnrage = enrage;
+
+        if (enrage)
+        {
+            phase.EnrageSeconds = Math.Round(cast.HitSeconds, 1);
+            phase.LengthSeconds = Math.Ceiling(phase.EnrageSeconds);
+            lastAction = $"P{phaseIndex + 1} enrage set to {TimeText.Format(phase.EnrageSeconds)} ({cast.Name}).";
+        }
+        else
+        {
+            if (Math.Abs(phase.EnrageSeconds - Math.Round(cast.HitSeconds, 1)) < 0.5)
+                phase.EnrageSeconds = 0;
+            lastAction = $"{cast.Name} is no longer marked as the enrage.";
+        }
+        plugin.Configuration.Save();
     }
 
     private void RemoveFromTimeline(Recording recording, RecordedEvent e)

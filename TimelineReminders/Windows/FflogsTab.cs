@@ -180,9 +180,16 @@ public class FflogsTab
                     ? $"starts when {p.SuggestedEnemy} appears"
                     : $"starts when the {TriggerWatcher.Ordinal(p.SuggestedOccurrence)} {p.SuggestedEnemy} appears");
             }
+            if (p.EnrageSeconds > 0)
+            {
+                ImGui.SameLine();
+                ImGui.TextColored(new Vector4(1f, 0.35f, 0.35f, 1f), $"Enrage at {TimeText.Format(p.EnrageSeconds)}");
+            }
         }
-        if (!loaded.Fight.Kill)
+        if (!loaded.Fight.Kill && loaded.Phases.Count > 0 && loaded.Phases[^1].EnrageSeconds <= 0)
             ImGui.TextDisabled("This pull was a wipe, so the last phase's length isn't used.");
+        if (loaded.Phases.All(p => p.EnrageSeconds <= 0))
+            ImGui.TextDisabled("No enrage in this pull. To find a phase's enrage, import a pull that wiped to it.");
 
         ImGui.Spacing();
         var distinct = loaded.Casts.Select(c => c.Cast.ActionId).Distinct().Count();

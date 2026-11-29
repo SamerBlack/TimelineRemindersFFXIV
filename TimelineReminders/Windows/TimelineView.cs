@@ -35,6 +35,7 @@ public class TimelineView
     private static readonly Vector4 PhaseHeaderB = new(0.13f, 0.16f, 0.26f, 1f);
     private static readonly Vector4 PhaseHeaderSelected = new(0.28f, 0.36f, 0.6f, 1f);
     private static readonly Vector4 DividerColor = new(0.55f, 0.65f, 1f, 0.9f);
+    private static readonly Vector4 EnrageColor = new(0.9f, 0.15f, 0.15f, 1f);
     private static readonly Vector4 BossRaidwide = new(1f, 0.45f, 0.3f, 1f);
     private static readonly Vector4 BossTankbuster = new(0.75f, 0.45f, 1f, 1f);
     private static readonly Vector4 BossSpread = new(1f, 0.75f, 0.35f, 1f);
@@ -223,7 +224,7 @@ public class TimelineView
             ? $"P{shownPhase + 1} settings (click a phase name on the timeline to pick another)"
             : $"P{shownPhase + 1} settings");
 
-        using (var table = ImRaii.Table("##phaseSettings", 3,
+        using (var table = ImRaii.Table("##phaseSettings", 4,
                    ImGuiTableFlags.BordersInnerV | ImGuiTableFlags.SizingStretchSame | ImGuiTableFlags.PadOuterX))
         {
             if (table.Success)
@@ -261,9 +262,28 @@ public class TimelineView
                     dirty = true;
                 }
                 if (ImGui.IsItemHovered())
-                    ImGui.SetTooltip("How long this phase usually lasts. Only used by the preview.\n" +
+                    ImGui.SetTooltip("How long this phase usually lasts. Used by the preview and the cooldown checks.\n" +
                                      "0 = automatic (10 seconds after its last reminder).\n" +
                                      "Real fights move on when the next phase's trigger happens.");
+
+                ImGui.TableNextColumn();
+                Label("Enrage at (sec)");
+                var enrage = (float)phase.EnrageSeconds;
+                ImGui.SetNextItemWidth(-1);
+                if (ImGui.InputFloat("##phaseEnrage", ref enrage, 0, 0, "%.1f"))
+                {
+                    var hadLength = phase.LengthSeconds <= 0 || Math.Abs(phase.LengthSeconds - Math.Ceiling(phase.EnrageSeconds)) < 0.5;
+                    phase.EnrageSeconds = Math.Max(0, Math.Round(enrage, 1));
+                    // The planned length follows the enrage, unless you set a different one yourself
+                    if (phase.EnrageSeconds > 0 && hadLength)
+                        phase.LengthSeconds = Math.Ceiling(phase.EnrageSeconds);
+                    dirty = true;
+                }
+                if (ImGui.IsItemHovered())
+                    ImGui.SetTooltip("When this phase's enrage hits (the wipe when time runs out).\n" +
+                                     "It's the longest the phase can last, so it's used as the planned length.\n" +
+                                     "Found automatically by an FFLogs import of a pull that hit the enrage,\n" +
+                                     "or set from a recording. 0 = unknown.");
             }
         }
 
@@ -420,6 +440,7 @@ public class TimelineView
     // What kind of hit it was, for colors and tooltips
     private static (Vector4 Color, string Kind) BossHitKind(BossCast cast) => cast.PlayersHit switch
     {
+        _ when cast.IsEnrage => (EnrageColor, "Enrage (time ran out)"),
         0 when cast.FromRecording => (BossNoDamage, "From your recording (damage not known)"),
         0 => (BossNoDamage, "No damage recorded"),
         <= 2 => (BossTankbuster, $"Tankbuster or targeted (hit {cast.PlayersHit})"),
@@ -883,6 +904,25 @@ public class TimelineView
                     }
                 }
             }
+        }
+
+        // Enrage: a red line where each phase's enrage hits (the phase can't last longer than this)
+        for (var p = 0; p < phases.Count; p++)
+        {
+            var enrage = phases[p].EnrageSeconds;
+            if (!layout.Visible[p] || enrage <= 0 || enrage > layout.Length[p] + 0.5)
+                continue;
+            var x = X(p, enrage);
+            drawList.AddLine(new Vector2(x, origin.Y), new Vector2(x, bottom), Color(EnrageColor), 2f * scale);
+            var label = "ENRAGE";
+            var labelSize = ImGui.CalcTextSize(label);
+            var labelPos = new Vector2(x - labelSize.X - 4 * scale, rulerTop + 2 * scale);
+            drawList.AddRectFilled(labelPos - new Vector2(2 * scale, 0), labelPos + labelSize + new Vector2(2 * scale, 0),
+                Color(EnrageColor, 0.85f), 2 * scale);
+            drawList.AddText(labelPos, Color(new Vector4(1, 1, 1, 1)), label);
+
+            if (hovered && Math.Abs(mouse.X - x) <= 4 * scale)
+                ImGui.SetTooltip($"P{p + 1} enrage at {TimeText.Format(enrage)}\nThe phase can't last longer than this.");
         }
 
         // Dividers between phases
