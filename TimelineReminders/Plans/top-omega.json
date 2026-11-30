@@ -1,0 +1,2347 @@
+{
+    "Name":  "TOP - Omega Protocol",
+    "DutyName":  "The Omega Protocol",
+    "TankRoles":  false,
+    "Phases":  [
+                   {
+                       "Name":  "Omega",
+                       "Length":  130
+                   },
+                   {
+                       "Name":  "Omega-M/F",
+                       "Length":  141,
+                       "CastId":  31552,
+                       "CastName":  "Firewall",
+                       "Offset":  1.2
+                   },
+                   {
+                       "Name":  "Omega Reconfigured",
+                       "Length":  193,
+                       "CastId":  31567,
+                       "CastName":  "Wave Repeater",
+                       "Offset":  9.3
+                   },
+                   {
+                       "Name":  "Blue Screen",
+                       "Length":  72,
+                       "CastId":  31617,
+                       "CastName":  "Wave Cannon",
+                       "Offset":  9.3
+                   },
+                   {
+                       "Name":  "Run: Dynamis",
+                       "Length":  286,
+                       "CastId":  33196,
+                       "CastName":  "Solar Ray",
+                       "Offset":  3.1
+                   },
+                   {
+                       "Name":  "Alpha Omega",
+                       "Length":  322,
+                       "CastId":  31649,
+                       "CastName":  "Cosmo Memory",
+                       "Offset":  61.9
+                   }
+               ],
+    "Mechanics":  [
+                      {
+                          "Phase":  1,
+                          "Name":  "Pantokrator",
+                          "Hit":  77.0,
+                          "Cells":  {
+                                        "T1":  "Party Mit",
+                                        "T2":  "Party Mit",
+                                        "SCH":  "Everything",
+                                        "SGE":  "Everything",
+                                        "WHM":  "Everything",
+                                        "AST":  "Everything",
+                                        "PR":  "Party Mit",
+                                        "EX":  "Barrier"
+                                    }
+                      },
+                      {
+                          "Phase":  1,
+                          "Name":  "Stack 1",
+                          "Hit":  81.6,
+                          "Cells":  {
+                                        "T1":  "Rep",
+                                        "M1":  "Feint"
+                                    }
+                      },
+                      {
+                          "Phase":  1,
+                          "Name":  "Stack 2",
+                          "Hit":  87.6,
+                          "Cells":  {
+                                        "SCH":  "Seraph"
+                                    }
+                      },
+                      {
+                          "Phase":  1,
+                          "Name":  "Stack 3",
+                          "Hit":  93.6,
+                          "Cells":  {
+                                        "T2":  "Rep",
+                                        "SCH":  "Seraph",
+                                        "M2":  "Feint",
+                                        "CA":  "Addle",
+                                        "EX":  "Dismantle"
+                                    }
+                      },
+                      {
+                          "Phase":  2,
+                          "Name":  "611 (flares and Cosmo Memory)",
+                          "Hit":  108.1,
+                          "Cells":  {
+                                        "T1":  "Party Mit",
+                                        "T2":  "Party Mit",
+                                        "SCH":  "Everything",
+                                        "SGE":  "Everything",
+                                        "WHM":  "Everything",
+                                        "AST":  "Everything",
+                                        "PR":  "Party Mit",
+                                        "EX":  "Barrier"
+                                    }
+                      },
+                      {
+                          "Phase":  3,
+                          "Name":  "Hello, World",
+                          "Hit":  41.3,
+                          "Cells":  {
+                                        "T1":  "Rep",
+                                        "SCH":  "Soil",
+                                        "SGE":  "EukProg",
+                                        "AST":  "CU",
+                                        "M1":  "Feint",
+                                        "CA":  "Addle"
+                                    }
+                      },
+                      {
+                          "Phase":  3,
+                          "Name":  "1st Patch set",
+                          "Hit":  67.3,
+                          "Cells":  {
+                                        "T1":  "Party Mit",
+                                        "SCH":  "Spread-Lo",
+                                        "SGE":  "Zoe EukProg/Kera",
+                                        "AST":  "Star@46|2 GCDs after Hello, World"
+                                    }
+                      },
+                      {
+                          "Phase":  3,
+                          "Name":  "2nd Patch set",
+                          "Hit":  88.6,
+                          "Cells":  {
+                                        "T2":  "Rep",
+                                        "SCH":  "Exp/Seraph",
+                                        "SGE":  "Panhaima",
+                                        "WHM":  "Temp",
+                                        "AST":  "Neutral"
+                                    }
+                      },
+                      {
+                          "Phase":  3,
+                          "Name":  "3rd Patch set",
+                          "Hit":  109.7,
+                          "Cells":  {
+                                        "SCH":  "Fey/Seraph",
+                                        "SGE":  "EukProg/Kera",
+                                        "WHM":  "Bell",
+                                        "AST":  "Macro",
+                                        "M2":  "Feint",
+                                        "PR":  "Party Mit",
+                                        "EX":  "Dismantle"
+                                    }
+                      },
+                      {
+                          "Phase":  3,
+                          "Name":  "4th Patch set",
+                          "Hit":  127.8,
+                          "Cells":  {
+                                        "T1":  "Rep",
+                                        "T2":  "Party Mit",
+                                        "SCH":  "Concit",
+                                        "SGE":  "Holos",
+                                        "AST":  "Star",
+                                        "EX":  "Barrier"
+                                    }
+                      },
+                      {
+                          "Phase":  3,
+                          "Name":  "Critical Error",
+                          "Hit":  149.8,
+                          "Cells":  {
+                                        "T2":  "Rep",
+                                        "SCH":  "Soil",
+                                        "SGE":  "Kera",
+                                        "AST":  "CU",
+                                        "M1":  "Feint",
+                                        "CA":  "Addle"
+                                    }
+                      },
+                      {
+                          "Phase":  4,
+                          "Name":  "Protean 1",
+                          "Hit":  14.9,
+                          "Cells":  {
+                                        "T1":  "Rep",
+                                        "SCH":  "Spread-Lo",
+                                        "SGE":  "Zoe EukProg"
+                                    }
+                      },
+                      {
+                          "Phase":  4,
+                          "Name":  "Stack 1",
+                          "Hit":  19.9,
+                          "Cells":  {
+                                        "SCH":  "Seraph/Soil",
+                                        "SGE":  "Kera"
+                                    }
+                      },
+                      {
+                          "Phase":  4,
+                          "Name":  "Protean 2",
+                          "Hit":  25.1,
+                          "Cells":  {
+                                        "T1":  "Party Mit",
+                                        "SCH":  "Exp",
+                                        "WHM":  "Temp",
+                                        "AST":  "Neutral"
+                                    }
+                      },
+                      {
+                          "Phase":  4,
+                          "Name":  "Stack 2",
+                          "Hit":  30.0,
+                          "Cells":  {
+                                        "T2":  "Party Mit",
+                                        "SCH":  "Seraph",
+                                        "SGE":  "Panhaima"
+                                    }
+                      },
+                      {
+                          "Phase":  4,
+                          "Name":  "Protean 3",
+                          "Hit":  35.4,
+                          "Cells":  {
+                                        "T2":  "Rep"
+                                    }
+                      },
+                      {
+                          "Phase":  4,
+                          "Name":  "Blue Screen",
+                          "Hit":  55.8,
+                          "Cells":  {
+                                        "SCH":  "Concit/Soil",
+                                        "SGE":  "EukProg/Kera",
+                                        "AST":  "CU",
+                                        "M1":  "Feint"
+                                    }
+                      },
+                      {
+                          "Phase":  5,
+                          "Name":  "Delta cast",
+                          "Hit":  24.3,
+                          "Cells":  {
+                                        "T1":  "Rep@12|after the 2nd tank buster hit",
+                                        "SCH":  "Spread-Lo/Soil",
+                                        "SGE":  "Zoe EukProg/Kera/Holos",
+                                        "M2":  "Feint@12|after the 2nd tank buster hit",
+                                        "PR":  "Party Mit@12|after the 2nd tank buster hit",
+                                        "CA":  "Addle@12|after the 2nd tank buster hit",
+                                        "EX":  "Dismantle@19.6|at the start of the raidwide cast/Barrier@19.6|at the start of the raidwide cast"
+                                    }
+                      },
+                      {
+                          "Phase":  5,
+                          "Name":  "Delta mechanic",
+                          "Hit":  45.9,
+                          "Cells":  {
+                                        "SCH":  "Fey/Whispering Dawn",
+                                        "WHM":  "Bell",
+                                        "AST":  "Macro/Star"
+                                    }
+                      },
+                      {
+                          "Phase":  5,
+                          "Name":  "Sigma cast",
+                          "Hit":  106.8,
+                          "Cells":  {
+                                        "T1":  "Rep@94|after the 2nd tank buster hit/Party Mit@94|after the 2nd tank buster hit",
+                                        "T2":  "Party Mit@94|after the 2nd tank buster hit",
+                                        "SCH":  "Seraph/Soil",
+                                        "SGE":  "Zoe EukProg/Kera/Panhaima",
+                                        "WHM":  "Temp",
+                                        "AST":  "Neutral/CU",
+                                        "M1":  "Feint@94|after the 2nd tank buster hit",
+                                        "PR":  "Party Mit@94|after the 2nd tank buster hit"
+                                    }
+                      },
+                      {
+                          "Phase":  5,
+                          "Name":  "Sigma mechanic",
+                          "Hit":  129.4,
+                          "Cells":  {
+                                        "SCH":  "Exp",
+                                        "AST":  "Neutral"
+                                    }
+                      },
+                      {
+                          "Phase":  5,
+                          "Name":  "Omega cast",
+                          "Hit":  196.1,
+                          "Cells":  {
+                                        "T1":  "Rep@183.5|after the 2nd tank buster hit/Party Mit@183.5|after the 2nd tank buster hit",
+                                        "T2":  "Party Mit@183.5|after the 2nd tank buster hit",
+                                        "SCH":  "Spread-Lo/Soil/Fey",
+                                        "SGE":  "Zoe EukProg/Holos/Kera",
+                                        "AST":  "CU",
+                                        "M2":  "Feint@183.5|after the 2nd tank buster hit",
+                                        "PR":  "Party Mit@183.5|after the 2nd tank buster hit",
+                                        "CA":  "Addle@183.5|after the 2nd tank buster hit",
+                                        "EX":  "Dismantle@191.4|at the start of the raidwide cast/Barrier@191.4|at the start of the raidwide cast"
+                                    }
+                      },
+                      {
+                          "Phase":  5,
+                          "Name":  "Omega mechanic",
+                          "Hit":  231.6,
+                          "Cells":  {
+                                        "SCH":  "Seraph",
+                                        "SGE":  "Panhaima",
+                                        "WHM":  "Bell"
+                                    }
+                      },
+                      {
+                          "Phase":  5,
+                          "Name":  "Blind Faith",
+                          "Hit":  285.7,
+                          "Cells":  {
+                                        "SCH":  "Soil/Concit",
+                                        "SGE":  "Kera",
+                                        "AST":  "CU",
+                                        "PR":  "Party Mit"
+                                    }
+                      },
+                      {
+                          "Phase":  6,
+                          "Name":  "Cosmo Memory",
+                          "Hit":  67.6,
+                          "Cells":  {
+                                        "T1":  "Tank LB|priority WAR \u003e DRK \u003e PLD \u003e GNB",
+                                        "T2":  "Rep",
+                                        "SCH":  "Soil/Concit",
+                                        "SGE":  "EukProg/Kera",
+                                        "AST":  "CU",
+                                        "M2":  "Feint"
+                                    }
+                      },
+                      {
+                          "Phase":  6,
+                          "Name":  "Cosmo Dive 1",
+                          "Hit":  99.5,
+                          "Cells":  {
+                                        "T1":  "Rep/Party Mit",
+                                        "SCH":  "Seraph/Exp/Fey",
+                                        "SGE":  "EukProg/Panhaima/Kera",
+                                        "WHM":  "Temp",
+                                        "AST":  "(Late) Neutral",
+                                        "CA":  "Addle"
+                                    }
+                      },
+                      {
+                          "Phase":  6,
+                          "Name":  "Protean 1",
+                          "Hit":  136.6,
+                          "Cells":  {
+                                        "SCH":  "Soil/Concit",
+                                        "SGE":  "EukProg/Kera",
+                                        "AST":  "Neutral",
+                                        "PR":  "Party Mit"
+                                    }
+                      },
+                      {
+                          "Phase":  6,
+                          "Name":  "Wave Cannon 1",
+                          "Hit":  145.0,
+                          "Cells":  {
+                                        "T2":  "Rep@137|after the 1st set of proteans/Party Mit@137|after the 1st set of proteans",
+                                        "SCH":  "Soil/Concit",
+                                        "SGE":  "Zoe EukProg/Kera",
+                                        "AST":  "CU",
+                                        "PR":  "Party Mit"
+                                    }
+                      },
+                      {
+                          "Phase":  6,
+                          "Name":  "Protean 2",
+                          "Hit":  170.5,
+                          "Cells":  {
+                                        "SCH":  "Spread-Lo",
+                                        "SGE":  "EukProg/Holos"
+                                    }
+                      },
+                      {
+                          "Phase":  6,
+                          "Name":  "Wave Cannon 2",
+                          "Hit":  178.9,
+                          "Cells":  {
+                                        "T1":  "Rep@171|after the 1st set of proteans/Party Mit@171|after the 1st set of proteans",
+                                        "SCH":  "Concit/Soil",
+                                        "SGE":  "EukProg/Kera",
+                                        "AST":  "Macro",
+                                        "M2":  "Feint",
+                                        "EX":  "Dismantle/Barrier"
+                                    }
+                      },
+                      {
+                          "Phase":  6,
+                          "Name":  "Cosmo Dive 2",
+                          "Hit":  213.5,
+                          "Cells":  {
+                                        "T2":  "Rep",
+                                        "SCH":  "Soil/Concit",
+                                        "SGE":  "EukProg/Kera",
+                                        "AST":  "CU",
+                                        "M1":  "Feint",
+                                        "CA":  "Addle"
+                                    }
+                      },
+                      {
+                          "Phase":  6,
+                          "Name":  "Cosmo Meteor",
+                          "Hit":  237.7,
+                          "Cells":  {
+                                        "T1":  "Rep",
+                                        "T2":  "Party Mit",
+                                        "SCH":  "Seraph/Exp/Fey",
+                                        "SGE":  "Zoe EukProg/Panhaima",
+                                        "WHM":  "Temp/Bell",
+                                        "AST":  "Neutral",
+                                        "PR":  "Party Mit"
+                                    }
+                      },
+                      {
+                          "Phase":  6,
+                          "Name":  "Flares",
+                          "Hit":  243.7,
+                          "Cells":  {
+                                        "SCH":  "Spread-Lo/Soil",
+                                        "SGE":  "EukProg/Kera",
+                                        "AST":  "Neutral"
+                                    }
+                      },
+                      {
+                          "Phase":  6,
+                          "Name":  "Magic Number 1",
+                          "Hit":  267.6,
+                          "Cells":  {
+                                        "T1":  "Tank LB",
+                                        "SCH":  "Healer LB",
+                                        "SGE":  "Healer LB"
+                                    }
+                      },
+                      {
+                          "Phase":  6,
+                          "Name":  "Magic Number 2",
+                          "Hit":  283.8,
+                          "Cells":  {
+                                        "T2":  "Tank LB",
+                                        "WHM":  "Healer LB",
+                                        "AST":  "Healer LB",
+                                        "M2":  "Feint"
+                                    }
+                      }
+                  ],
+    "TankMechanics":  [
+                          {
+                              "Phase":  1,
+                              "Name":  "Prepull",
+                              "Hit":  3,
+                              "Cells":  {
+                                            "GNB/DRK MT":  "Kitchen Sink@0|before the pull",
+                                            "DRK/GNB OT":  "Kitchen Sink@0|before the pull",
+                                            "GNB/PLD MT":  "Kitchen Sink@0|before the pull",
+                                            "PLD/GNB OT":  "Kitchen Sink@0|before the pull",
+                                            "DRK/PLD MT":  "Kitchen Sink@0|before the pull",
+                                            "PLD/DRK OT":  "Kitchen Sink@0|before the pull",
+                                            "WAR/GNB MT":  "Kitchen Sink@0|before the pull",
+                                            "GNB/WAR OT":  "Kitchen Sink@0|before the pull",
+                                            "WAR/PLD MT":  "Kitchen Sink@0|before the pull",
+                                            "PLD/WAR OT":  "Kitchen Sink@0|before the pull",
+                                            "WAR/DRK MT":  "Kitchen Sink@0|before the pull",
+                                            "DRK/WAR OT":  "Kitchen Sink@0|before the pull"
+                                        }
+                          },
+                          {
+                              "Phase":  1,
+                              "Name":  "Diffuse Wave Cannon",
+                              "Hit":  108.3,
+                              "Cells":  {
+                                            "GNB/DRK MT":  "Bolide",
+                                            "DRK/GNB OT":  "Bolide",
+                                            "GNB/PLD MT":  "Rampart/Camo/HOC",
+                                            "PLD/GNB OT":  "Rampart/Camo/HOC",
+                                            "DRK/GNB MT":  "Rampart/Dark Mind/Oblation/TBN",
+                                            "GNB/DRK OT":  "Rampart/Dark Mind/Oblation/TBN",
+                                            "DRK/PLD MT":  "Rampart/Dark Mind/Oblation/TBN",
+                                            "PLD/DRK OT":  "Rampart/Dark Mind/Oblation/TBN",
+                                            "PLD/GNB MT":  "Rampart/Sheltron/Bulwark/Intervention|on your co-tank",
+                                            "GNB/PLD OT":  "Rampart/Sheltron/Bulwark/Intervention|on your co-tank",
+                                            "GNB/WAR MT":  "Bolide",
+                                            "WAR/GNB OT":  "Bolide",
+                                            "DRK/WAR MT":  "Living Dead",
+                                            "WAR/DRK OT":  "Living Dead",
+                                            "WAR/GNB MT":  "Rampart/Thrill/Bloodwhetting",
+                                            "GNB/WAR OT":  "Rampart/Thrill/Bloodwhetting",
+                                            "WAR/PLD MT":  "Rampart/Thrill/Bloodwhetting",
+                                            "PLD/WAR OT":  "Rampart/Thrill/Bloodwhetting",
+                                            "WAR/DRK MT":  "Rampart/Thrill/Bloodwhetting",
+                                            "DRK/WAR OT":  "Rampart/Thrill/Bloodwhetting",
+                                            "PLD/WAR MT":  "Rampart/Bulwark/Sheltron/Intervention|on your co-tank",
+                                            "WAR/PLD OT":  "Rampart/Bulwark/Sheltron/Intervention|on your co-tank",
+                                            "PLD/DRK MT":  "Rampart/Sheltron/Bulwark/Intervention|on your co-tank",
+                                            "DRK/PLD OT":  "Rampart/Sheltron/Bulwark/Intervention|on your co-tank"
+                                        }
+                          },
+                          {
+                              "Phase":  2,
+                              "Name":  "Solar Ray",
+                              "Hit":  12.1,
+                              "Cells":  {
+                                            "GNB/DRK MT":  "Provoke@12.6|right after the buster",
+                                            "DRK/GNB OT":  "Provoke@12.6|right after the buster",
+                                            "GNB/PLD MT":  "Bolide",
+                                            "PLD/GNB OT":  "Bolide",
+                                            "DRK/GNB MT":  "Living Dead",
+                                            "GNB/DRK OT":  "Living Dead",
+                                            "DRK/PLD MT":  "Living Dead",
+                                            "PLD/DRK OT":  "Living Dead",
+                                            "PLD/GNB MT":  "Provoke@12.6|right after the buster",
+                                            "GNB/PLD OT":  "Provoke@12.6|right after the buster",
+                                            "GNB/WAR MT":  "Provoke@12.6|right after the buster",
+                                            "WAR/GNB OT":  "Provoke@12.6|right after the buster",
+                                            "DRK/WAR MT":  "Provoke@12.6|right after the buster",
+                                            "WAR/DRK OT":  "Provoke@12.6|right after the buster",
+                                            "WAR/GNB MT":  "Holmgang",
+                                            "GNB/WAR OT":  "Holmgang",
+                                            "WAR/PLD MT":  "Holmgang",
+                                            "PLD/WAR OT":  "Holmgang",
+                                            "WAR/DRK MT":  "Holmgang",
+                                            "DRK/WAR OT":  "Holmgang",
+                                            "PLD/WAR MT":  "Provoke@12.6|right after the buster",
+                                            "WAR/PLD OT":  "Provoke@12.6|right after the buster",
+                                            "PLD/DRK MT":  "Provoke@12.6|right after the buster",
+                                            "DRK/PLD OT":  "Provoke@12.6|right after the buster"
+                                        }
+                          },
+                          {
+                              "Phase":  2,
+                              "Name":  "Tank Tethers",
+                              "Hit":  94.1,
+                              "Cells":  {
+                                            "GNB/DRK MT":  "Kitchen Sink",
+                                            "DRK/GNB OT":  "Kitchen Sink",
+                                            "GNB/PLD MT":  "Kitchen Sink",
+                                            "PLD/GNB OT":  "Kitchen Sink",
+                                            "DRK/GNB MT":  "Kitchen Sink",
+                                            "GNB/DRK OT":  "Kitchen Sink",
+                                            "DRK/PLD MT":  "Kitchen Sink",
+                                            "PLD/DRK OT":  "Kitchen Sink",
+                                            "PLD/GNB MT":  "Kitchen Sink",
+                                            "GNB/PLD OT":  "Kitchen Sink",
+                                            "GNB/WAR MT":  "Kitchen Sink",
+                                            "WAR/GNB OT":  "Kitchen Sink",
+                                            "DRK/WAR MT":  "Kitchen Sink",
+                                            "WAR/DRK OT":  "Kitchen Sink",
+                                            "WAR/GNB MT":  "Kitchen Sink",
+                                            "GNB/WAR OT":  "Kitchen Sink",
+                                            "WAR/PLD MT":  "Kitchen Sink",
+                                            "PLD/WAR OT":  "Kitchen Sink",
+                                            "WAR/DRK MT":  "Kitchen Sink",
+                                            "DRK/WAR OT":  "Kitchen Sink",
+                                            "PLD/WAR MT":  "Kitchen Sink",
+                                            "WAR/PLD OT":  "Kitchen Sink",
+                                            "PLD/DRK MT":  "Kitchen Sink",
+                                            "DRK/PLD OT":  "Kitchen Sink"
+                                        }
+                          },
+                          {
+                              "Phase":  3,
+                              "Name":  "Patch 1",
+                              "Hit":  67.3,
+                              "Cells":  {
+                                            "PLD/GNB MT":  "Rampart",
+                                            "GNB/PLD OT":  "Rampart",
+                                            "GNB/WAR MT":  "Rampart",
+                                            "WAR/GNB OT":  "Rampart",
+                                            "PLD/WAR MT":  "Rampart",
+                                            "WAR/PLD OT":  "Rampart",
+                                            "DRK/GNB MT":  "Rampart",
+                                            "GNB/DRK OT":  "Rampart",
+                                            "DRK/PLD MT":  "Rampart",
+                                            "PLD/DRK OT":  "Rampart",
+                                            "DRK/WAR MT":  "Rampart",
+                                            "WAR/DRK OT":  "Rampart"
+                                        }
+                          },
+                          {
+                              "Phase":  3,
+                              "Name":  "Patch 2",
+                              "Hit":  88.6,
+                              "Cells":  {
+                                            "PLD/GNB MT":  "Sentinel/Sheltron",
+                                            "GNB/PLD OT":  "Sentinel/Sheltron",
+                                            "GNB/WAR MT":  "Nebula",
+                                            "WAR/GNB OT":  "Nebula",
+                                            "PLD/WAR MT":  "Sentinel/Sheltron",
+                                            "WAR/PLD OT":  "Sentinel/Sheltron",
+                                            "DRK/GNB MT":  "Shadow Wall",
+                                            "GNB/DRK OT":  "Shadow Wall",
+                                            "DRK/PLD MT":  "Shadow Wall",
+                                            "PLD/DRK OT":  "Shadow Wall",
+                                            "DRK/WAR MT":  "Shadow Wall",
+                                            "WAR/DRK OT":  "Shadow Wall"
+                                        }
+                          },
+                          {
+                              "Phase":  3,
+                              "Name":  "Patch 3",
+                              "Hit":  109.7,
+                              "Cells":  {
+                                            "WAR/DRK MT":  "Rampart/Thrill",
+                                            "DRK/WAR OT":  "Rampart/Thrill",
+                                            "WAR/GNB MT":  "Rampart/Thrill",
+                                            "GNB/WAR OT":  "Rampart/Thrill",
+                                            "GNB/DRK MT":  "Rampart/Camo",
+                                            "DRK/GNB OT":  "Rampart/Camo",
+                                            "GNB/PLD MT":  "Rampart/Camo",
+                                            "PLD/GNB OT":  "Rampart/Camo",
+                                            "PLD/DRK MT":  "Rampart/Bulwark",
+                                            "DRK/PLD OT":  "Rampart/Bulwark",
+                                            "WAR/PLD MT":  "Rampart/Thrill",
+                                            "PLD/WAR OT":  "Rampart/Thrill"
+                                        }
+                          },
+                          {
+                              "Phase":  3,
+                              "Name":  "Patch 4",
+                              "Hit":  127.8,
+                              "Cells":  {
+                                            "WAR/DRK MT":  "Vengeance/Bloodwhetting",
+                                            "DRK/WAR OT":  "Vengeance/Bloodwhetting",
+                                            "WAR/GNB MT":  "Vengeance/Bloodwhetting",
+                                            "GNB/WAR OT":  "Vengeance/Bloodwhetting",
+                                            "GNB/DRK MT":  "Nebula/HOC",
+                                            "DRK/GNB OT":  "Nebula/HOC",
+                                            "GNB/PLD MT":  "Nebula/HOC",
+                                            "PLD/GNB OT":  "Nebula/HOC",
+                                            "PLD/DRK MT":  "Sentinel/Sheltron",
+                                            "DRK/PLD OT":  "Sentinel/Sheltron",
+                                            "WAR/PLD MT":  "Vengeance/Bloodwhetting",
+                                            "PLD/WAR OT":  "Vengeance/Bloodwhetting"
+                                        }
+                          },
+                          {
+                              "Phase":  3,
+                              "Name":  "Critical Error",
+                              "Hit":  149.8,
+                              "Cells":  {
+                                            "PLD/GNB MT":  "Sheltron/Bulwark",
+                                            "GNB/PLD OT":  "Sheltron/Bulwark",
+                                            "GNB/WAR MT":  "Camo",
+                                            "WAR/GNB OT":  "Camo",
+                                            "PLD/WAR MT":  "Sheltron/Bulwark",
+                                            "WAR/PLD OT":  "Sheltron/Bulwark",
+                                            "DRK/GNB MT":  "Dark Mind",
+                                            "GNB/DRK OT":  "Dark Mind",
+                                            "DRK/PLD MT":  "Dark Mind",
+                                            "PLD/DRK OT":  "Dark Mind",
+                                            "DRK/WAR MT":  "Dark Mind",
+                                            "WAR/DRK OT":  "Dark Mind"
+                                        }
+                          },
+                          {
+                              "Phase":  3,
+                              "Name":  "Monitors",
+                              "Hit":  171.6,
+                              "Cells":  {
+                                            "PLD/GNB MT":  "Rampart",
+                                            "GNB/PLD OT":  "Rampart",
+                                            "GNB/WAR MT":  "Rampart",
+                                            "WAR/GNB OT":  "Rampart",
+                                            "PLD/WAR MT":  "Rampart",
+                                            "WAR/PLD OT":  "Rampart",
+                                            "DRK/GNB MT":  "Rampart",
+                                            "GNB/DRK OT":  "Rampart",
+                                            "DRK/PLD MT":  "Rampart",
+                                            "PLD/DRK OT":  "Rampart",
+                                            "DRK/WAR MT":  "Rampart",
+                                            "WAR/DRK OT":  "Rampart"
+                                        }
+                          },
+                          {
+                              "Phase":  5,
+                              "Name":  "Delta Solar Ray",
+                              "Hit":  7.8,
+                              "Cells":  {
+                                            "GNB/DRK MT":  "Bolide",
+                                            "DRK/GNB OT":  "Bolide",
+                                            "PLD/GNB MT":  "Kitchen Sink",
+                                            "GNB/PLD OT":  "Kitchen Sink",
+                                            "WAR/DRK MT":  "Kitchen Sink",
+                                            "DRK/WAR OT":  "Kitchen Sink",
+                                            "GNB/WAR MT":  "Bolide",
+                                            "WAR/GNB OT":  "Bolide",
+                                            "GNB/PLD MT":  "Kitchen Sink",
+                                            "PLD/GNB OT":  "Kitchen Sink",
+                                            "PLD/DRK MT":  "Kitchen Sink",
+                                            "DRK/PLD OT":  "Kitchen Sink",
+                                            "PLD/WAR MT":  "Kitchen Sink",
+                                            "WAR/PLD OT":  "Kitchen Sink",
+                                            "WAR/PLD MT":  "Kitchen Sink",
+                                            "PLD/WAR OT":  "Kitchen Sink",
+                                            "DRK/PLD MT":  "Kitchen Sink",
+                                            "PLD/DRK OT":  "Kitchen Sink",
+                                            "DRK/WAR MT":  "Kitchen Sink",
+                                            "WAR/DRK OT":  "Kitchen Sink"
+                                        }
+                          },
+                          {
+                              "Phase":  5,
+                              "Name":  "Sigma Solar Ray",
+                              "Hit":  89.9,
+                              "Cells":  {
+                                            "WAR/GNB MT":  "Kitchen Sink",
+                                            "GNB/WAR OT":  "Kitchen Sink",
+                                            "GNB/WAR MT":  "Kitchen Sink",
+                                            "WAR/GNB OT":  "Kitchen Sink",
+                                            "GNB/PLD MT":  "Bolide",
+                                            "PLD/GNB OT":  "Bolide",
+                                            "WAR/PLD MT":  "Holmgang",
+                                            "PLD/WAR OT":  "Holmgang",
+                                            "DRK/GNB MT":  "Living Dead",
+                                            "GNB/DRK OT":  "Living Dead",
+                                            "DRK/PLD MT":  "Living Dead",
+                                            "PLD/DRK OT":  "Living Dead",
+                                            "DRK/WAR MT":  "Living Dead",
+                                            "WAR/DRK OT":  "Living Dead"
+                                        }
+                          },
+                          {
+                              "Phase":  5,
+                              "Name":  "Omega Solar Ray",
+                              "Hit":  179.5,
+                              "Cells":  {
+                                            "PLD/GNB MT":  "Rampart/Sentinel/Bulwark/Reprisal/Intervention|on your co-tank",
+                                            "GNB/PLD OT":  "Rampart/Sentinel/Bulwark/Reprisal/Intervention|on your co-tank",
+                                            "WAR/DRK MT":  "Holmgang",
+                                            "DRK/WAR OT":  "Holmgang",
+                                            "WAR/GNB MT":  "Holmgang",
+                                            "GNB/WAR OT":  "Holmgang",
+                                            "GNB/DRK MT":  "Rampart/Camo/HOC",
+                                            "DRK/GNB OT":  "Rampart/Camo/HOC",
+                                            "GNB/PLD MT":  "Rampart/Camo/HOC",
+                                            "PLD/GNB OT":  "Rampart/Camo/HOC",
+                                            "PLD/DRK MT":  "Rampart/Bulwark/Sheltron/Intervention|on your co-tank",
+                                            "DRK/PLD OT":  "Rampart/Bulwark/Sheltron/Intervention|on your co-tank",
+                                            "PLD/WAR MT":  "Rampart/Sheltron/Bulwark/Reprisal/Intervention|on your co-tank",
+                                            "WAR/PLD OT":  "Rampart/Sheltron/Bulwark/Reprisal/Intervention|on your co-tank",
+                                            "WAR/PLD MT":  "Rampart/Vengeance/Bloodwhetting",
+                                            "PLD/WAR OT":  "Rampart/Vengeance/Bloodwhetting",
+                                            "DRK/GNB MT":  "Kitchen Sink/Reprisal/TBN|on your co-tank",
+                                            "GNB/DRK OT":  "Kitchen Sink/Reprisal/TBN|on your co-tank",
+                                            "DRK/PLD MT":  "Kitchen Sink/Reprisal/TBN|on your co-tank",
+                                            "PLD/DRK OT":  "Kitchen Sink/Reprisal/TBN|on your co-tank"
+                                        }
+                          },
+                          {
+                              "Phase":  5,
+                              "Name":  "Final Buster",
+                              "Hit":  262.7,
+                              "Cells":  {
+                                            "GNB/DRK MT":  "Kitchen Sink",
+                                            "DRK/GNB OT":  "Kitchen Sink",
+                                            "GNB/PLD MT":  "Rampart/Camo/Nebula/HOC",
+                                            "PLD/GNB OT":  "Rampart/Camo/Nebula/HOC",
+                                            "DRK/GNB MT":  "Rampart/Dark Mind/TBN/Oblation/Reprisal",
+                                            "GNB/DRK OT":  "Rampart/Dark Mind/TBN/Oblation/Reprisal",
+                                            "DRK/PLD MT":  "Rampart/Dark Mind/Oblation/Reprisal/TBN|on your co-tank",
+                                            "PLD/DRK OT":  "Rampart/Dark Mind/Oblation/Reprisal/TBN|on your co-tank",
+                                            "PLD/GNB MT":  "Rampart/Bulwark/Sheltron/Reprisal/Intervention|on your co-tank",
+                                            "GNB/PLD OT":  "Rampart/Bulwark/Sheltron/Reprisal/Intervention|on your co-tank",
+                                            "GNB/WAR MT":  "Kitchen Sink",
+                                            "WAR/GNB OT":  "Kitchen Sink",
+                                            "DRK/WAR MT":  "Kitchen Sink",
+                                            "WAR/DRK OT":  "Kitchen Sink",
+                                            "WAR/GNB MT":  "Kitchen Sink",
+                                            "GNB/WAR OT":  "Kitchen Sink",
+                                            "WAR/PLD MT":  "Rampart/Bloodwhetting/Thrill",
+                                            "PLD/WAR OT":  "Rampart/Bloodwhetting/Thrill",
+                                            "WAR/DRK MT":  "Kitchen Sink",
+                                            "DRK/WAR OT":  "Kitchen Sink",
+                                            "PLD/WAR MT":  "Kitchen Sink/Reprisal/Intervention|on your co-tank",
+                                            "WAR/PLD OT":  "Kitchen Sink/Reprisal/Intervention|on your co-tank",
+                                            "PLD/DRK MT":  "Rampart/Sentinel/Bulwark/Intervention|on your co-tank",
+                                            "DRK/PLD OT":  "Rampart/Sentinel/Bulwark/Intervention|on your co-tank"
+                                        }
+                          },
+                          {
+                              "Phase":  6,
+                              "Name":  "Cosmo Dive 1",
+                              "Hit":  99.5,
+                              "Cells":  {
+                                            "GNB/DRK MT":  "Rampart@86|after the Cosmo Arrow cast finishes/Camo/HOC",
+                                            "DRK/GNB OT":  "Rampart@86|after the Cosmo Arrow cast finishes/Camo/HOC",
+                                            "GNB/PLD MT":  "Rampart@86|after the Cosmo Arrow cast finishes/Camo/HOC",
+                                            "PLD/GNB OT":  "Rampart@86|after the Cosmo Arrow cast finishes/Camo/HOC",
+                                            "DRK/GNB MT":  "Rampart@86|after the Cosmo Arrow cast finishes/Dark Mind/TBN/Oblation",
+                                            "GNB/DRK OT":  "Rampart@86|after the Cosmo Arrow cast finishes/Dark Mind/TBN/Oblation",
+                                            "DRK/PLD MT":  "Rampart@86|after the Cosmo Arrow cast finishes/Dark Mind/TBN/Oblation",
+                                            "PLD/DRK OT":  "Rampart@86|after the Cosmo Arrow cast finishes/Dark Mind/TBN/Oblation",
+                                            "PLD/GNB MT":  "Rampart@86|after the Cosmo Arrow cast finishes/Bulwark/Sheltron/Intervention|on your co-tank",
+                                            "GNB/PLD OT":  "Rampart@86|after the Cosmo Arrow cast finishes/Bulwark/Sheltron/Intervention|on your co-tank",
+                                            "GNB/WAR MT":  "Rampart@86|after the Cosmo Arrow cast finishes/Camo/HOC",
+                                            "WAR/GNB OT":  "Rampart@86|after the Cosmo Arrow cast finishes/Camo/HOC",
+                                            "DRK/WAR MT":  "Rampart@86|after the Cosmo Arrow cast finishes/Dark Mind/TBN/Oblation",
+                                            "WAR/DRK OT":  "Rampart@86|after the Cosmo Arrow cast finishes/Dark Mind/TBN/Oblation",
+                                            "WAR/GNB MT":  "Rampart@86|after the Cosmo Arrow cast finishes/Thrill/Bloodwhetting",
+                                            "GNB/WAR OT":  "Rampart@86|after the Cosmo Arrow cast finishes/Thrill/Bloodwhetting",
+                                            "WAR/PLD MT":  "Rampart@86|after the Cosmo Arrow cast finishes/Thrill/Nascent|on your co-tank",
+                                            "PLD/WAR OT":  "Rampart@86|after the Cosmo Arrow cast finishes/Thrill/Nascent|on your co-tank",
+                                            "WAR/DRK MT":  "Rampart@86|after the Cosmo Arrow cast finishes/Thrill/Bloodwhetting",
+                                            "DRK/WAR OT":  "Rampart@86|after the Cosmo Arrow cast finishes/Thrill/Bloodwhetting",
+                                            "PLD/WAR MT":  "Rampart@86|after the Cosmo Arrow cast finishes/Bulwark/Sheltron/Intervention|on your co-tank",
+                                            "WAR/PLD OT":  "Rampart@86|after the Cosmo Arrow cast finishes/Bulwark/Sheltron/Intervention|on your co-tank",
+                                            "PLD/DRK MT":  "Rampart@86|after the Cosmo Arrow cast finishes/Bulwark/Sheltron/Intervention|on your co-tank",
+                                            "DRK/PLD OT":  "Rampart@86|after the Cosmo Arrow cast finishes/Bulwark/Sheltron/Intervention|on your co-tank"
+                                        }
+                          },
+                          {
+                              "Phase":  6,
+                              "Name":  "Wave Cannon 1",
+                              "Hit":  145,
+                              "Cells":  {
+                                            "GNB/DRK MT":  "Nebula/HOC",
+                                            "DRK/GNB OT":  "Nebula/HOC",
+                                            "GNB/PLD MT":  "Nebula/HOC",
+                                            "PLD/GNB OT":  "Nebula/HOC",
+                                            "DRK/GNB MT":  "Living Dead/TBN|on your co-tank",
+                                            "GNB/DRK OT":  "Living Dead/TBN|on your co-tank",
+                                            "DRK/PLD MT":  "Living Dead/TBN|on your co-tank",
+                                            "PLD/DRK OT":  "Living Dead/TBN|on your co-tank",
+                                            "PLD/GNB MT":  "Hallowed Ground/Intervention|on your co-tank",
+                                            "GNB/PLD OT":  "Hallowed Ground/Intervention|on your co-tank",
+                                            "GNB/WAR MT":  "Bolide/HOC|on your co-tank",
+                                            "WAR/GNB OT":  "Bolide/HOC|on your co-tank",
+                                            "DRK/WAR MT":  "Living Dead/TBN|on your co-tank",
+                                            "WAR/DRK OT":  "Living Dead/TBN|on your co-tank",
+                                            "WAR/GNB MT":  "Vengeance/Bloodwhetting",
+                                            "GNB/WAR OT":  "Vengeance/Bloodwhetting",
+                                            "WAR/PLD MT":  "Vengeance/Bloodwhetting",
+                                            "PLD/WAR OT":  "Vengeance/Bloodwhetting",
+                                            "WAR/DRK MT":  "Vengeance/Bloodwhetting",
+                                            "DRK/WAR OT":  "Vengeance/Bloodwhetting",
+                                            "PLD/WAR MT":  "Hallowed Ground/Intervention|on your co-tank",
+                                            "WAR/PLD OT":  "Hallowed Ground/Intervention|on your co-tank",
+                                            "PLD/DRK MT":  "Sentinel/Sheltron",
+                                            "DRK/PLD OT":  "Sentinel/Sheltron"
+                                        }
+                          },
+                          {
+                              "Phase":  6,
+                              "Name":  "Wave Cannon 2",
+                              "Hit":  178.9,
+                              "Cells":  {
+                                            "GNB/DRK MT":  "Bolide/HOC|on your co-tank",
+                                            "DRK/GNB OT":  "Bolide/HOC|on your co-tank",
+                                            "GNB/PLD MT":  "Bolide/HOC|on your co-tank",
+                                            "PLD/GNB OT":  "Bolide/HOC|on your co-tank",
+                                            "DRK/GNB MT":  "Shadow Wall/TBN/Oblation",
+                                            "GNB/DRK OT":  "Shadow Wall/TBN/Oblation",
+                                            "DRK/PLD MT":  "Shadow Wall/TBN/Oblation",
+                                            "PLD/DRK OT":  "Shadow Wall/TBN/Oblation",
+                                            "PLD/GNB MT":  "Sentinel/Sheltron|hold Passage for block",
+                                            "GNB/PLD OT":  "Sentinel/Sheltron|hold Passage for block",
+                                            "GNB/WAR MT":  "Nebula/HOC",
+                                            "WAR/GNB OT":  "Nebula/HOC",
+                                            "DRK/WAR MT":  "Shadow Wall/TBN/Oblation",
+                                            "WAR/DRK OT":  "Shadow Wall/TBN/Oblation",
+                                            "WAR/GNB MT":  "Holmgang/Nascent|on your co-tank",
+                                            "GNB/WAR OT":  "Holmgang/Nascent|on your co-tank",
+                                            "WAR/PLD MT":  "Holmgang/Nascent|on your co-tank",
+                                            "PLD/WAR OT":  "Holmgang/Nascent|on your co-tank",
+                                            "WAR/DRK MT":  "Holmgang/Nascent|on your co-tank",
+                                            "DRK/WAR OT":  "Holmgang/Nascent|on your co-tank",
+                                            "PLD/WAR MT":  "Sentinel/Sheltron|hold Passage for Block",
+                                            "WAR/PLD OT":  "Sentinel/Sheltron|hold Passage for Block",
+                                            "PLD/DRK MT":  "Hallowed Ground|Passage of Arms/Intervention|on your co-tank",
+                                            "DRK/PLD OT":  "Hallowed Ground|Passage of Arms/Intervention|on your co-tank"
+                                        }
+                          },
+                          {
+                              "Phase":  6,
+                              "Name":  "Cosmo Dive 2",
+                              "Hit":  213.5,
+                              "Cells":  {
+                                            "GNB/DRK MT":  "Rampart/Camo/HOC",
+                                            "DRK/GNB OT":  "Rampart/Camo/HOC",
+                                            "GNB/PLD MT":  "Rampart/Camo/HOC",
+                                            "PLD/GNB OT":  "Rampart/Camo/HOC",
+                                            "DRK/GNB MT":  "Rampart/Dark Mind/TBN/Oblation",
+                                            "GNB/DRK OT":  "Rampart/Dark Mind/TBN/Oblation",
+                                            "DRK/PLD MT":  "Rampart/Dark Mind/TBN/Oblation",
+                                            "PLD/DRK OT":  "Rampart/Dark Mind/TBN/Oblation",
+                                            "PLD/GNB MT":  "Rampart/Bulwark/Sheltron/Intervention|on your co-tank",
+                                            "GNB/PLD OT":  "Rampart/Bulwark/Sheltron/Intervention|on your co-tank",
+                                            "GNB/WAR MT":  "Rampart/Camo/HOC",
+                                            "WAR/GNB OT":  "Rampart/Camo/HOC",
+                                            "DRK/WAR MT":  "Rampart/Dark Mind/TBN/Oblation",
+                                            "WAR/DRK OT":  "Rampart/Dark Mind/TBN/Oblation",
+                                            "WAR/GNB MT":  "Rampart/Thrill/Bloodwhetting",
+                                            "GNB/WAR OT":  "Rampart/Thrill/Bloodwhetting",
+                                            "WAR/PLD MT":  "Rampart/Thrill/Bloodwhetting",
+                                            "PLD/WAR OT":  "Rampart/Thrill/Bloodwhetting",
+                                            "WAR/DRK MT":  "Rampart/Thrill/Bloodwhetting",
+                                            "DRK/WAR OT":  "Rampart/Thrill/Bloodwhetting",
+                                            "PLD/WAR MT":  "Rampart/Bulwark/Sheltron/Intervention|on your co-tank",
+                                            "WAR/PLD OT":  "Rampart/Bulwark/Sheltron/Intervention|on your co-tank",
+                                            "PLD/DRK MT":  "Rampart/Bulwark/Sheltron/Intervention|on your co-tank",
+                                            "DRK/PLD OT":  "Rampart/Bulwark/Sheltron/Intervention|on your co-tank"
+                                        }
+                          }
+                      ],
+    "BossCasts":  [
+                      {
+                          "Phase":  1,
+                          "Start":  29.3,
+                          "Cast":  0,
+                          "Id":  31492,
+                          "Name":  "Storage Violation",
+                          "Hit":  2,
+                          "Big":  34000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  29.4,
+                          "Cast":  0,
+                          "Id":  31498,
+                          "Name":  "Blaster",
+                          "Hit":  2,
+                          "Big":  34000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  38.4,
+                          "Cast":  0,
+                          "Id":  31498,
+                          "Name":  "Blaster",
+                          "Hit":  2,
+                          "Big":  34000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  38.4,
+                          "Cast":  0,
+                          "Id":  31492,
+                          "Name":  "Storage Violation",
+                          "Hit":  2,
+                          "Big":  33000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  47.3,
+                          "Cast":  0,
+                          "Id":  31498,
+                          "Name":  "Blaster",
+                          "Hit":  2,
+                          "Big":  33000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  47.3,
+                          "Cast":  0,
+                          "Id":  31492,
+                          "Name":  "Storage Violation",
+                          "Hit":  2,
+                          "Big":  35000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  56.3,
+                          "Cast":  0,
+                          "Id":  31498,
+                          "Name":  "Blaster",
+                          "Hit":  2,
+                          "Big":  31000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  56.3,
+                          "Cast":  0,
+                          "Id":  31492,
+                          "Name":  "Storage Violation",
+                          "Hit":  2,
+                          "Big":  34000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  81.6,
+                          "Cast":  0,
+                          "Id":  31502,
+                          "Name":  "Guided Missile Kyrios",
+                          "Hit":  2,
+                          "Big":  63000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  81.6,
+                          "Cast":  0,
+                          "Id":  31503,
+                          "Name":  "Condensed Wave Cannon Kyrios",
+                          "Hit":  6,
+                          "Big":  63000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  87.6,
+                          "Cast":  0,
+                          "Id":  31502,
+                          "Name":  "Guided Missile Kyrios",
+                          "Hit":  2,
+                          "Big":  60000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  87.6,
+                          "Cast":  0,
+                          "Id":  31503,
+                          "Name":  "Condensed Wave Cannon Kyrios",
+                          "Hit":  6,
+                          "Big":  64000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  93.6,
+                          "Cast":  0,
+                          "Id":  31503,
+                          "Name":  "Condensed Wave Cannon Kyrios",
+                          "Hit":  6,
+                          "Big":  66000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  93.6,
+                          "Cast":  0,
+                          "Id":  31502,
+                          "Name":  "Guided Missile Kyrios",
+                          "Hit":  2,
+                          "Big":  67000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  99.6,
+                          "Cast":  0,
+                          "Id":  31502,
+                          "Name":  "Guided Missile Kyrios",
+                          "Hit":  2,
+                          "Big":  45000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  99.6,
+                          "Cast":  0,
+                          "Id":  31503,
+                          "Name":  "Condensed Wave Cannon Kyrios",
+                          "Hit":  6,
+                          "Big":  62000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  108.3,
+                          "Cast":  0,
+                          "Id":  31505,
+                          "Name":  "Wave Cannon Kyrios",
+                          "Hit":  3,
+                          "Big":  36000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  108.3,
+                          "Cast":  0,
+                          "Id":  31504,
+                          "Name":  "Diffuse Wave Cannon Kyrios",
+                          "Hit":  2,
+                          "Big":  979000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  110.4,
+                          "Cast":  0,
+                          "Id":  31504,
+                          "Name":  "Diffuse Wave Cannon Kyrios",
+                          "Hit":  2,
+                          "Big":  1002000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  112.5,
+                          "Cast":  0,
+                          "Id":  31504,
+                          "Name":  "Diffuse Wave Cannon Kyrios",
+                          "Hit":  2,
+                          "Big":  1002000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  114.6,
+                          "Cast":  0,
+                          "Id":  31504,
+                          "Name":  "Diffuse Wave Cannon Kyrios",
+                          "Hit":  2,
+                          "Big":  969000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  116.7,
+                          "Cast":  0,
+                          "Id":  31504,
+                          "Name":  "Diffuse Wave Cannon Kyrios",
+                          "Hit":  2,
+                          "Big":  969000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  117.4,
+                          "Cast":  0,
+                          "Id":  31505,
+                          "Name":  "Wave Cannon Kyrios",
+                          "Hit":  3,
+                          "Big":  34000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  7.4,
+                          "Cast":  4.7,
+                          "Id":  32363,
+                          "Name":  "Solar Ray",
+                          "Hit":  1,
+                          "Big":  191000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  7.4,
+                          "Cast":  4.7,
+                          "Id":  32362,
+                          "Name":  "Solar Ray",
+                          "Hit":  1,
+                          "Big":  182000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  45.5,
+                          "Cast":  0,
+                          "Id":  31535,
+                          "Name":  "Optimized Fire III",
+                          "Hit":  8,
+                          "Big":  33000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  52.6,
+                          "Cast":  0,
+                          "Id":  31534,
+                          "Name":  "Discharger",
+                          "Hit":  8,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  57,
+                          "Cast":  0,
+                          "Id":  31536,
+                          "Name":  "Spotlight",
+                          "Hit":  8,
+                          "Big":  59000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  94.1,
+                          "Cast":  0,
+                          "Id":  32629,
+                          "Name":  "Optimized Bladedance",
+                          "Hit":  2,
+                          "Big":  211000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  105.2,
+                          "Cast":  0,
+                          "Id":  31528,
+                          "Name":  "Beyond Defense",
+                          "Hit":  1,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  108.1,
+                          "Cast":  0,
+                          "Id":  31538,
+                          "Name":  "Optimized Meteor",
+                          "Hit":  8,
+                          "Big":  88000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  108.4,
+                          "Cast":  0,
+                          "Id":  31529,
+                          "Name":  "Pile Pitch",
+                          "Hit":  7,
+                          "Big":  21000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  117.2,
+                          "Cast":  1.2,
+                          "Id":  31524,
+                          "Name":  "Cosmo Memory",
+                          "Hit":  8,
+                          "Big":  91000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  28.4,
+                          "Cast":  0,
+                          "Id":  31571,
+                          "Name":  "Sniper Cannon",
+                          "Hit":  4,
+                          "Big":  73000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  28.4,
+                          "Cast":  0,
+                          "Id":  31572,
+                          "Name":  "High-Powered Sniper Cannon",
+                          "Hit":  4,
+                          "Big":  79000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  36.6,
+                          "Cast":  4.7,
+                          "Id":  31573,
+                          "Name":  "Hello, World",
+                          "Hit":  8,
+                          "Big":  79000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  55.7,
+                          "Cast":  9.7,
+                          "Id":  31584,
+                          "Name":  "Latent Performance Defect",
+                          "Hit":  2,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  55.7,
+                          "Cast":  9.7,
+                          "Id":  31583,
+                          "Name":  "Cascading Latent Defect",
+                          "Hit":  2,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  65.7,
+                          "Cast":  0,
+                          "Id":  31574,
+                          "Name":  "Critical Synchronization Bug",
+                          "Hit":  4,
+                          "Big":  41000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  65.7,
+                          "Cast":  0,
+                          "Id":  31575,
+                          "Name":  "Critical Overflow Bug",
+                          "Hit":  4,
+                          "Big":  41000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  65.7,
+                          "Cast":  0,
+                          "Id":  31583,
+                          "Name":  "Cascading Latent Defect",
+                          "Hit":  2,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  65.7,
+                          "Cast":  0,
+                          "Id":  31584,
+                          "Name":  "Latent Performance Defect",
+                          "Hit":  2,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  67.3,
+                          "Cast":  0,
+                          "Id":  31587,
+                          "Name":  "Patch",
+                          "Hit":  8,
+                          "Big":  23000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  69.7,
+                          "Cast":  0,
+                          "Id":  31587,
+                          "Name":  "Patch",
+                          "Hit":  8,
+                          "Big":  23000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  76.8,
+                          "Cast":  9.7,
+                          "Id":  31584,
+                          "Name":  "Latent Performance Defect",
+                          "Hit":  2,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  76.8,
+                          "Cast":  9.7,
+                          "Id":  31583,
+                          "Name":  "Cascading Latent Defect",
+                          "Hit":  2,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  86.7,
+                          "Cast":  0,
+                          "Id":  31574,
+                          "Name":  "Critical Synchronization Bug",
+                          "Hit":  4,
+                          "Big":  42000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  86.7,
+                          "Cast":  0,
+                          "Id":  31575,
+                          "Name":  "Critical Overflow Bug",
+                          "Hit":  4,
+                          "Big":  43000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  86.8,
+                          "Cast":  0,
+                          "Id":  31583,
+                          "Name":  "Cascading Latent Defect",
+                          "Hit":  2,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  86.8,
+                          "Cast":  0,
+                          "Id":  31584,
+                          "Name":  "Latent Performance Defect",
+                          "Hit":  2,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  88.6,
+                          "Cast":  0,
+                          "Id":  31587,
+                          "Name":  "Patch",
+                          "Hit":  8,
+                          "Big":  27000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  90.8,
+                          "Cast":  0,
+                          "Id":  31587,
+                          "Name":  "Patch",
+                          "Hit":  8,
+                          "Big":  18000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  97.8,
+                          "Cast":  9.7,
+                          "Id":  31584,
+                          "Name":  "Latent Performance Defect",
+                          "Hit":  2,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  97.8,
+                          "Cast":  9.7,
+                          "Id":  31583,
+                          "Name":  "Cascading Latent Defect",
+                          "Hit":  2,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  107.8,
+                          "Cast":  0,
+                          "Id":  31575,
+                          "Name":  "Critical Overflow Bug",
+                          "Hit":  4,
+                          "Big":  44000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  107.8,
+                          "Cast":  0,
+                          "Id":  31574,
+                          "Name":  "Critical Synchronization Bug",
+                          "Hit":  4,
+                          "Big":  44000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  107.8,
+                          "Cast":  0,
+                          "Id":  31583,
+                          "Name":  "Cascading Latent Defect",
+                          "Hit":  2,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  107.8,
+                          "Cast":  0,
+                          "Id":  31584,
+                          "Name":  "Latent Performance Defect",
+                          "Hit":  2,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  109.7,
+                          "Cast":  0,
+                          "Id":  31587,
+                          "Name":  "Patch",
+                          "Hit":  8,
+                          "Big":  22000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  111.9,
+                          "Cast":  0,
+                          "Id":  31587,
+                          "Name":  "Patch",
+                          "Hit":  8,
+                          "Big":  22000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  118.9,
+                          "Cast":  9.7,
+                          "Id":  31584,
+                          "Name":  "Latent Performance Defect",
+                          "Hit":  2,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  118.9,
+                          "Cast":  9.7,
+                          "Id":  31583,
+                          "Name":  "Cascading Latent Defect",
+                          "Hit":  2,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  127.8,
+                          "Cast":  0,
+                          "Id":  31587,
+                          "Name":  "Patch",
+                          "Hit":  8,
+                          "Big":  25000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  128.9,
+                          "Cast":  0,
+                          "Id":  31575,
+                          "Name":  "Critical Overflow Bug",
+                          "Hit":  2,
+                          "Big":  42000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  128.9,
+                          "Cast":  0,
+                          "Id":  31574,
+                          "Name":  "Critical Synchronization Bug",
+                          "Hit":  6,
+                          "Big":  28000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  128.9,
+                          "Cast":  0,
+                          "Id":  31583,
+                          "Name":  "Cascading Latent Defect",
+                          "Hit":  2,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  128.9,
+                          "Cast":  0,
+                          "Id":  31584,
+                          "Name":  "Latent Performance Defect",
+                          "Hit":  2,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  130.3,
+                          "Cast":  0,
+                          "Id":  31587,
+                          "Name":  "Patch",
+                          "Hit":  8,
+                          "Big":  22000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  142.1,
+                          "Cast":  7.7,
+                          "Id":  31588,
+                          "Name":  "Critical Error",
+                          "Hit":  8,
+                          "Big":  94000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  171.6,
+                          "Cast":  0,
+                          "Id":  31597,
+                          "Name":  "Oversampled Wave Cannon",
+                          "Hit":  8,
+                          "Big":  49000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  14.9,
+                          "Cast":  0,
+                          "Id":  31614,
+                          "Name":  "Wave Cannon",
+                          "Hit":  8,
+                          "Big":  40000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  19.9,
+                          "Cast":  0,
+                          "Id":  31615,
+                          "Name":  "Wave Cannon",
+                          "Hit":  8,
+                          "Big":  58000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  25.1,
+                          "Cast":  0,
+                          "Id":  31614,
+                          "Name":  "Wave Cannon",
+                          "Hit":  8,
+                          "Big":  38000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  30,
+                          "Cast":  0,
+                          "Id":  31615,
+                          "Name":  "Wave Cannon",
+                          "Hit":  8,
+                          "Big":  55000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  35.4,
+                          "Cast":  0,
+                          "Id":  31614,
+                          "Name":  "Wave Cannon",
+                          "Hit":  8,
+                          "Big":  39000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  40.3,
+                          "Cast":  0,
+                          "Id":  31615,
+                          "Name":  "Wave Cannon",
+                          "Hit":  8,
+                          "Big":  54000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  55.1,
+                          "Cast":  0.7,
+                          "Id":  31612,
+                          "Name":  "Blue Screen",
+                          "Hit":  8,
+                          "Big":  80000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  3.1,
+                          "Cast":  4.7,
+                          "Id":  33196,
+                          "Name":  "Solar Ray",
+                          "Hit":  1,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  11.3,
+                          "Cast":  0,
+                          "Id":  31489,
+                          "Name":  "Solar Ray",
+                          "Hit":  1,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  19.6,
+                          "Cast":  4.7,
+                          "Id":  31624,
+                          "Name":  "Run: ****mi* (Delta Version)",
+                          "Hit":  8,
+                          "Big":  140000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  45.9,
+                          "Cast":  0,
+                          "Id":  31587,
+                          "Name":  "Patch",
+                          "Hit":  8,
+                          "Big":  26000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  49.2,
+                          "Cast":  0,
+                          "Id":  31587,
+                          "Name":  "Patch",
+                          "Hit":  8,
+                          "Big":  22000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  53.3,
+                          "Cast":  0,
+                          "Id":  31528,
+                          "Name":  "Beyond Defense",
+                          "Hit":  1,
+                          "Big":  31000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  58.1,
+                          "Cast":  0,
+                          "Id":  31597,
+                          "Name":  "Oversampled Wave Cannon",
+                          "Hit":  4,
+                          "Big":  52000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  58.7,
+                          "Cast":  0,
+                          "Id":  31529,
+                          "Name":  "Pile Pitch",
+                          "Hit":  3,
+                          "Big":  50000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  66.7,
+                          "Cast":  0,
+                          "Id":  31587,
+                          "Name":  "Patch",
+                          "Hit":  8,
+                          "Big":  24000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  71.8,
+                          "Cast":  0,
+                          "Id":  31625,
+                          "Name":  "Hello, Near World",
+                          "Hit":  1,
+                          "Big":  44000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  71.8,
+                          "Cast":  0,
+                          "Id":  33040,
+                          "Name":  "Hello, Distant World",
+                          "Hit":  1,
+                          "Big":  50000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  72.8,
+                          "Cast":  0,
+                          "Id":  33041,
+                          "Name":  "Hello, Distant World",
+                          "Hit":  2,
+                          "Big":  50000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  72.8,
+                          "Cast":  0,
+                          "Id":  31626,
+                          "Name":  "Hello, Near World",
+                          "Hit":  2,
+                          "Big":  46000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  73.8,
+                          "Cast":  0,
+                          "Id":  31626,
+                          "Name":  "Hello, Near World",
+                          "Hit":  2,
+                          "Big":  46000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  73.8,
+                          "Cast":  0,
+                          "Id":  33041,
+                          "Name":  "Hello, Distant World",
+                          "Hit":  2,
+                          "Big":  50000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  80.3,
+                          "Cast":  0,
+                          "Id":  31587,
+                          "Name":  "Patch",
+                          "Hit":  8,
+                          "Big":  25000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  85.2,
+                          "Cast":  4.7,
+                          "Id":  33196,
+                          "Name":  "Solar Ray",
+                          "Hit":  1,
+                          "Big":  290000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  93.5,
+                          "Cast":  0,
+                          "Id":  31489,
+                          "Name":  "Solar Ray",
+                          "Hit":  1,
+                          "Big":  303000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  102.1,
+                          "Cast":  4.7,
+                          "Id":  32788,
+                          "Name":  "Run: ****mi* (Sigma Version)",
+                          "Hit":  8,
+                          "Big":  141000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  129.2,
+                          "Cast":  0,
+                          "Id":  31602,
+                          "Name":  "Hyper Pulse",
+                          "Hit":  2,
+                          "Big":  67000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  129.4,
+                          "Cast":  0,
+                          "Id":  31604,
+                          "Name":  "Wave Cannon",
+                          "Hit":  6,
+                          "Big":  73000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  137.9,
+                          "Cast":  0,
+                          "Id":  31534,
+                          "Name":  "Discharger",
+                          "Hit":  8,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  141.9,
+                          "Cast":  0,
+                          "Id":  31492,
+                          "Name":  "Storage Violation",
+                          "Hit":  4,
+                          "Big":  34000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  141.9,
+                          "Cast":  0,
+                          "Id":  31493,
+                          "Name":  "Storage Violation",
+                          "Hit":  4,
+                          "Big":  35000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  166.2,
+                          "Cast":  0,
+                          "Id":  31625,
+                          "Name":  "Hello, Near World",
+                          "Hit":  1,
+                          "Big":  52000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  166.2,
+                          "Cast":  0,
+                          "Id":  33040,
+                          "Name":  "Hello, Distant World",
+                          "Hit":  1,
+                          "Big":  30000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  166.2,
+                          "Cast":  0,
+                          "Id":  31602,
+                          "Name":  "Hyper Pulse",
+                          "Hit":  2,
+                          "Big":  68000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  167.2,
+                          "Cast":  0,
+                          "Id":  33041,
+                          "Name":  "Hello, Distant World",
+                          "Hit":  2,
+                          "Big":  52000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  167.2,
+                          "Cast":  0,
+                          "Id":  31626,
+                          "Name":  "Hello, Near World",
+                          "Hit":  2,
+                          "Big":  50000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  168.2,
+                          "Cast":  0,
+                          "Id":  31626,
+                          "Name":  "Hello, Near World",
+                          "Hit":  2,
+                          "Big":  50000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  168.2,
+                          "Cast":  0,
+                          "Id":  33041,
+                          "Name":  "Hello, Distant World",
+                          "Hit":  2,
+                          "Big":  52000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  174.8,
+                          "Cast":  4.7,
+                          "Id":  33197,
+                          "Name":  "Solar Ray",
+                          "Hit":  1,
+                          "Big":  286000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  182.9,
+                          "Cast":  0,
+                          "Id":  31490,
+                          "Name":  "Solar Ray",
+                          "Hit":  1,
+                          "Big":  4438000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  191.4,
+                          "Cast":  4.7,
+                          "Id":  32789,
+                          "Name":  "Run: ****mi* (Omega Version)",
+                          "Hit":  8,
+                          "Big":  140000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  231.6,
+                          "Cast":  0,
+                          "Id":  33040,
+                          "Name":  "Hello, Distant World",
+                          "Hit":  1,
+                          "Big":  46000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  231.6,
+                          "Cast":  0,
+                          "Id":  31625,
+                          "Name":  "Hello, Near World",
+                          "Hit":  1,
+                          "Big":  51000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  232,
+                          "Cast":  0,
+                          "Id":  31597,
+                          "Name":  "Oversampled Wave Cannon",
+                          "Hit":  2,
+                          "Big":  48000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  232.6,
+                          "Cast":  0,
+                          "Id":  33041,
+                          "Name":  "Hello, Distant World",
+                          "Hit":  2,
+                          "Big":  50000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  232.6,
+                          "Cast":  0,
+                          "Id":  31626,
+                          "Name":  "Hello, Near World",
+                          "Hit":  2,
+                          "Big":  47000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  233.6,
+                          "Cast":  0,
+                          "Id":  33041,
+                          "Name":  "Hello, Distant World",
+                          "Hit":  2,
+                          "Big":  50000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  233.6,
+                          "Cast":  0,
+                          "Id":  31626,
+                          "Name":  "Hello, Near World",
+                          "Hit":  2,
+                          "Big":  47000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  247.9,
+                          "Cast":  0,
+                          "Id":  32373,
+                          "Name":  "Blaster",
+                          "Hit":  2,
+                          "Big":  49000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  249.6,
+                          "Cast":  0,
+                          "Id":  31625,
+                          "Name":  "Hello, Near World",
+                          "Hit":  1,
+                          "Big":  52000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  249.6,
+                          "Cast":  0,
+                          "Id":  33040,
+                          "Name":  "Hello, Distant World",
+                          "Hit":  1,
+                          "Big":  30000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  250.6,
+                          "Cast":  0,
+                          "Id":  33041,
+                          "Name":  "Hello, Distant World",
+                          "Hit":  2,
+                          "Big":  71000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  250.6,
+                          "Cast":  0,
+                          "Id":  31626,
+                          "Name":  "Hello, Near World",
+                          "Hit":  2,
+                          "Big":  51000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  251.6,
+                          "Cast":  0,
+                          "Id":  31626,
+                          "Name":  "Hello, Near World",
+                          "Hit":  2,
+                          "Big":  51000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  251.6,
+                          "Cast":  0,
+                          "Id":  33041,
+                          "Name":  "Hello, Distant World",
+                          "Hit":  2,
+                          "Big":  71000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  258,
+                          "Cast":  4.7,
+                          "Id":  33197,
+                          "Name":  "Solar Ray",
+                          "Hit":  1,
+                          "Big":  301000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  266.2,
+                          "Cast":  0,
+                          "Id":  31490,
+                          "Name":  "Solar Ray",
+                          "Hit":  1,
+                          "Big":  284000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  284.8,
+                          "Cast":  0.9,
+                          "Id":  32626,
+                          "Name":  "Blind Faith",
+                          "Hit":  8,
+                          "Big":  70000
+                      },
+                      {
+                          "Phase":  6,
+                          "Start":  61.9,
+                          "Cast":  5.7,
+                          "Id":  31649,
+                          "Name":  "Cosmo Memory",
+                          "Hit":  8,
+                          "Big":  401000
+                      },
+                      {
+                          "Phase":  6,
+                          "Start":  72.8,
+                          "Cast":  0,
+                          "Id":  32223,
+                          "Name":  "Flash Gale",
+                          "Hit":  2,
+                          "Big":  39000
+                      },
+                      {
+                          "Phase":  6,
+                          "Start":  76,
+                          "Cast":  0,
+                          "Id":  32223,
+                          "Name":  "Flash Gale",
+                          "Hit":  2,
+                          "Big":  37000
+                      },
+                      {
+                          "Phase":  6,
+                          "Start":  99.5,
+                          "Cast":  0,
+                          "Id":  31656,
+                          "Name":  "Cosmo Dive",
+                          "Hit":  6,
+                          "Big":  102000
+                      },
+                      {
+                          "Phase":  6,
+                          "Start":  99.5,
+                          "Cast":  0,
+                          "Id":  31655,
+                          "Name":  "Cosmo Dive",
+                          "Hit":  2,
+                          "Big":  262000
+                      },
+                      {
+                          "Phase":  6,
+                          "Start":  107,
+                          "Cast":  0,
+                          "Id":  32223,
+                          "Name":  "Flash Gale",
+                          "Hit":  2,
+                          "Big":  37000
+                      },
+                      {
+                          "Phase":  6,
+                          "Start":  110.1,
+                          "Cast":  0,
+                          "Id":  32223,
+                          "Name":  "Flash Gale",
+                          "Hit":  2,
+                          "Big":  37000
+                      },
+                      {
+                          "Phase":  6,
+                          "Start":  136.6,
+                          "Cast":  0,
+                          "Id":  31659,
+                          "Name":  "Wave Cannon",
+                          "Hit":  8,
+                          "Big":  91000
+                      },
+                      {
+                          "Phase":  6,
+                          "Start":  138.6,
+                          "Cast":  0,
+                          "Id":  31659,
+                          "Name":  "Wave Cannon",
+                          "Hit":  4,
+                          "Big":  91000
+                      },
+                      {
+                          "Phase":  6,
+                          "Start":  145,
+                          "Cast":  0,
+                          "Id":  31658,
+                          "Name":  "Wave Cannon",
+                          "Hit":  8,
+                          "Big":  372000
+                      },
+                      {
+                          "Phase":  6,
+                          "Start":  149.9,
+                          "Cast":  0,
+                          "Id":  32223,
+                          "Name":  "Flash Gale",
+                          "Hit":  2,
+                          "Big":  41000
+                      },
+                      {
+                          "Phase":  6,
+                          "Start":  153,
+                          "Cast":  0,
+                          "Id":  32223,
+                          "Name":  "Flash Gale",
+                          "Hit":  2,
+                          "Big":  41000
+                      },
+                      {
+                          "Phase":  6,
+                          "Start":  170.5,
+                          "Cast":  0,
+                          "Id":  31659,
+                          "Name":  "Wave Cannon",
+                          "Hit":  8,
+                          "Big":  88000
+                      },
+                      {
+                          "Phase":  6,
+                          "Start":  172.5,
+                          "Cast":  0,
+                          "Id":  31659,
+                          "Name":  "Wave Cannon",
+                          "Hit":  4,
+                          "Big":  87000
+                      },
+                      {
+                          "Phase":  6,
+                          "Start":  178.9,
+                          "Cast":  0,
+                          "Id":  31658,
+                          "Name":  "Wave Cannon",
+                          "Hit":  8,
+                          "Big":  366000
+                      },
+                      {
+                          "Phase":  6,
+                          "Start":  183.9,
+                          "Cast":  0,
+                          "Id":  32223,
+                          "Name":  "Flash Gale",
+                          "Hit":  2,
+                          "Big":  37000
+                      },
+                      {
+                          "Phase":  6,
+                          "Start":  187,
+                          "Cast":  0,
+                          "Id":  32223,
+                          "Name":  "Flash Gale",
+                          "Hit":  2,
+                          "Big":  36000
+                      },
+                      {
+                          "Phase":  6,
+                          "Start":  213.5,
+                          "Cast":  0,
+                          "Id":  31656,
+                          "Name":  "Cosmo Dive",
+                          "Hit":  6,
+                          "Big":  103000
+                      },
+                      {
+                          "Phase":  6,
+                          "Start":  213.5,
+                          "Cast":  0,
+                          "Id":  31655,
+                          "Name":  "Cosmo Dive",
+                          "Hit":  2,
+                          "Big":  274000
+                      },
+                      {
+                          "Phase":  6,
+                          "Start":  221,
+                          "Cast":  0,
+                          "Id":  32223,
+                          "Name":  "Flash Gale",
+                          "Hit":  2,
+                          "Big":  38000
+                      },
+                      {
+                          "Phase":  6,
+                          "Start":  224.1,
+                          "Cast":  0,
+                          "Id":  32223,
+                          "Name":  "Flash Gale",
+                          "Hit":  2,
+                          "Big":  37000
+                      },
+                      {
+                          "Phase":  6,
+                          "Start":  237.7,
+                          "Cast":  0,
+                          "Id":  32699,
+                          "Name":  "Cosmo Meteor",
+                          "Hit":  8,
+                          "Big":  108000
+                      },
+                      {
+                          "Phase":  6,
+                          "Start":  238.7,
+                          "Cast":  0,
+                          "Id":  32699,
+                          "Name":  "Cosmo Meteor",
+                          "Hit":  8,
+                          "Big":  108000
+                      },
+                      {
+                          "Phase":  6,
+                          "Start":  243.7,
+                          "Cast":  0,
+                          "Id":  32699,
+                          "Name":  "Cosmo Meteor",
+                          "Hit":  8,
+                          "Big":  107000
+                      },
+                      {
+                          "Phase":  6,
+                          "Start":  244.8,
+                          "Cast":  0,
+                          "Id":  32699,
+                          "Name":  "Cosmo Meteor",
+                          "Hit":  8,
+                          "Big":  107000
+                      },
+                      {
+                          "Phase":  6,
+                          "Start":  255.8,
+                          "Cast":  0,
+                          "Id":  31668,
+                          "Name":  "Cosmo Meteor",
+                          "Hit":  8,
+                          "Big":  76000
+                      },
+                      {
+                          "Phase":  6,
+                          "Start":  255.8,
+                          "Cast":  0,
+                          "Id":  31667,
+                          "Name":  "Cosmo Meteor",
+                          "Hit":  5,
+                          "Big":  74000
+                      },
+                      {
+                          "Phase":  6,
+                          "Start":  262.9,
+                          "Cast":  4.7,
+                          "Id":  31670,
+                          "Name":  "Magic Number",
+                          "Hit":  8,
+                          "Big":  310000
+                      },
+                      {
+                          "Phase":  6,
+                          "Start":  279.1,
+                          "Cast":  4.7,
+                          "Id":  31670,
+                          "Name":  "Magic Number",
+                          "Hit":  8,
+                          "Big":  261000
+                      },
+                      {
+                          "Phase":  6,
+                          "Start":  293.2,
+                          "Cast":  15.7,
+                          "Id":  31648,
+                          "Name":  "Run: ****mi*",
+                          "Hit":  8,
+                          "Big":  10000000
+                      },
+                      {
+                          "Phase":  6,
+                          "Start":  309.2,
+                          "Cast":  0,
+                          "Id":  31648,
+                          "Name":  "Run: ****mi*",
+                          "Hit":  8,
+                          "Big":  10000000
+                      }
+                  ]
+}

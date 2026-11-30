@@ -21,6 +21,13 @@ public static class PremadePlans
         public double Length { get; set; }
         public string? Enemy { get; set; }        // the phase starts when this enemy appears
         public int Occurrence { get; set; } = 1;
+
+        // ...or when this ability starts casting (any caster)
+        public uint CastId { get; set; }
+        public string CastName { get; set; } = string.Empty;
+
+        // How far into the phase the trigger happens, so the clock still matches the reference log
+        public double Offset { get; set; }
     }
 
     public sealed class Mechanic
@@ -50,6 +57,10 @@ public static class PremadePlans
     {
         public string Name { get; set; } = string.Empty;
         public string DutyName { get; set; } = string.Empty;
+
+        // false: the tank sheets don't split main and off tank (each job has one column)
+        public bool TankRoles { get; set; } = true;
+
         public List<PlanPhase> Phases { get; set; } = new();
         public List<Mechanic> Mechanics { get; set; } = new();
 
@@ -153,10 +164,20 @@ public static class PremadePlans
         ["TBN"] = Any("The Blackest Night"),
         ["Oblation"] = Any("Oblation"),
         ["Shadowed Vigil"] = Any("Shadow Wall"),
+        ["Shadow Wall"] = Any("Shadow Wall"),
+        ["Reprisal"] = Any("Reprisal"),
+        ["Vengeance"] = Any("Vengeance"),
+        ["Nebula"] = Any("Nebula"),
+        ["Sentinel"] = Any("Sentinel"),
+        ["Star"] = Any("Earthly Star"),
+        ["Whispering Dawn"] = Any("Whispering Dawn"),
     };
 
     // Codes that are only a note (no ability), shown as text
-    private static readonly HashSet<string> TextOnly = new(StringComparer.OrdinalIgnoreCase) { "Tank LB", "Kitchen Sink" };
+    private static readonly HashSet<string> TextOnly = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "Tank LB", "Healer LB", "Kitchen Sink", "Everything", "Buddy Mit",
+    };
 
     // Short labels for codes whose ability name doesn't say what to do
     private static readonly Dictionary<string, string> Labels = new(StringComparer.OrdinalIgnoreCase)
@@ -165,7 +186,12 @@ public static class PremadePlans
         ["Short CD M1"] = "short CD on Melee 1",
         ["Short CD M2"] = "short CD on Melee 2",
         ["Kitchen Sink"] = "Kitchen sink (every personal mit)",
+        ["Everything"] = "Everything (all your healing cooldowns)",
+        ["Buddy Mit"] = "Buddy mit on your co-tank",
     };
+
+    // Does the plan have tank rows with this option? ("alt", "71")
+    public static bool HasOption(Plan plan, string option) => plan.TankMechanics.Any(m => m.Option == option);
 
     // The tank jobs a plan has personal cooldowns for, as a co-tank of `job`
     public static IEnumerable<string> CoTanksFor(Plan plan, string job) =>
@@ -231,11 +257,14 @@ public static class PremadePlans
         {
             Name = p.Name,
             LengthSeconds = p.Length,
+            OffsetSeconds = p.Offset,
             Trigger = i == 0
                 ? new PhaseTrigger { Kind = TriggerKind.Pull }
-                : p.Enemy == null
-                    ? new PhaseTrigger { Kind = TriggerKind.Manual }
-                    : new PhaseTrigger { Kind = TriggerKind.EnemyAppears, EnemyName = p.Enemy, Occurrence = p.Occurrence, FromImport = true },
+                : p.CastId != 0
+                    ? new PhaseTrigger { Kind = TriggerKind.EnemyCasts, ActionId = p.CastId, ActionName = p.CastName, FromImport = true }
+                : p.Enemy != null
+                    ? new PhaseTrigger { Kind = TriggerKind.EnemyAppears, EnemyName = p.Enemy, Occurrence = p.Occurrence, FromImport = true }
+                    : new PhaseTrigger { Kind = TriggerKind.Manual },
         }).ToList();
         var phases = preset.Phases;
 

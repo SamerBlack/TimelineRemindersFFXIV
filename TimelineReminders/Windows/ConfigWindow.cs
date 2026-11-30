@@ -533,22 +533,32 @@ public class ConfigWindow : Window, IDisposable
                 }
             }
 
-            ImGui.AlignTextToFramePadding();
-            ImGui.Text("You are");
-            ImGui.SameLine(90 * scale);
-            if (ImGui.RadioButton("Main tank", premadeMainTank))
-                premadeMainTank = true;
-            ImGui.SameLine();
-            if (ImGui.RadioButton("Off tank", !premadeMainTank))
-                premadeMainTank = false;
+            // Only for plans whose tank sheets split main and off tank, and only the options they have
+            if (plan.TankRoles)
+            {
+                ImGui.AlignTextToFramePadding();
+                ImGui.Text("You are");
+                ImGui.SameLine(90 * scale);
+                if (ImGui.RadioButton("Main tank", premadeMainTank))
+                    premadeMainTank = true;
+                ImGui.SameLine();
+                if (ImGui.RadioButton("Off tank", !premadeMainTank))
+                    premadeMainTank = false;
+            }
 
-            ImGui.Checkbox("P1: alternative invulns", ref premadeAltInvuln);
-            if (ImGui.IsItemHovered())
-                ImGui.SetTooltip("The sheet's other P1 plan: the invulns go on the other Powder Mark Trail");
-            ImGui.Checkbox("P4: 7/1 Akh Morn", ref premadeSevenOne);
-            if (ImGui.IsItemHovered())
-                ImGui.SetTooltip("Adds the mits for 7/1 Akh Morn (the sheet's first choice for each tank).\n" +
-                                 "Discuss with your co-tank who takes which one.");
+            if (PremadePlans.HasOption(plan, "alt"))
+            {
+                ImGui.Checkbox("P1: alternative invulns", ref premadeAltInvuln);
+                if (ImGui.IsItemHovered())
+                    ImGui.SetTooltip("The sheet's other P1 plan: the invulns go on the other Powder Mark Trail");
+            }
+            if (PremadePlans.HasOption(plan, "71"))
+            {
+                ImGui.Checkbox("P4: 7/1 Akh Morn", ref premadeSevenOne);
+                if (ImGui.IsItemHovered())
+                    ImGui.SetTooltip("Adds the mits for 7/1 Akh Morn (the sheet's first choice for each tank).\n" +
+                                     "Discuss with your co-tank who takes which one.");
+            }
 
             tankChoice = new PremadePlans.TankChoice(premadeCoTank, premadeMainTank, premadeAltInvuln, premadeSevenOne);
         }
