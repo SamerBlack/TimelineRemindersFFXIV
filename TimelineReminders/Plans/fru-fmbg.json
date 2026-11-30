@@ -1,0 +1,2742 @@
+{
+    "Name":  "FRU - FMBG",
+    "DutyName":  "Futures Rewritten",
+    "Phases":  [
+                   {
+                       "Name":  "Fatebreaker",
+                       "Length":  159
+                   },
+                   {
+                       "Name":  "Usurper of Frost",
+                       "Length":  278,
+                       "Enemy":  "Usurper of Frost",
+                       "Occurrence":  1
+                   },
+                   {
+                       "Name":  "Oracle of Darkness",
+                       "Length":  167,
+                       "Enemy":  "Oracle of Darkness",
+                       "Occurrence":  1
+                   },
+                   {
+                       "Name":  "Enter the Dragon",
+                       "Length":  252,
+                       "Enemy":  "Usurper of Frost",
+                       "Occurrence":  2
+                   },
+                   {
+                       "Name":  "Pandora",
+                       "Length":  271,
+                       "Enemy":  "Pandora",
+                       "Occurrence":  1
+                   }
+               ],
+    "Mechanics":  [
+                      {
+                          "Phase":  1,
+                          "Name":  "Cyclonic Break 1",
+                          "Hit":  15.2,
+                          "Cells":  {
+                                        "T1":  "Rep/Party Mit",
+                                        "T2":  "Party Mit|can be used prepull",
+                                        "SCH":  "Spread-Lo",
+                                        "SGE":  "EukProg/Kera",
+                                        "AST":  "CU",
+                                        "M1":  "Feint",
+                                        "PR":  "Party Mit"
+                                    }
+                      },
+                      {
+                          "Phase":  1,
+                          "Name":  "Utopian Sky",
+                          "Hit":  51.0,
+                          "Cells":  {
+                                        "SCH":  "Concit",
+                                        "SGE":  "EukProg",
+                                        "WHM":  "Confession"
+                                    }
+                      },
+                      {
+                          "Phase":  1,
+                          "Name":  "Cyclonic Break 2",
+                          "Hit":  57.3,
+                          "Cells":  {
+                                        "SCH":  "Concit/Soil/Exp",
+                                        "SGE":  "Zoe EukProg/Kera"
+                                    }
+                      },
+                      {
+                          "Phase":  1,
+                          "Name":  "Burnished Glory 1",
+                          "Hit":  87.0,
+                          "Cells":  {
+                                        "T1":  "Rep",
+                                        "T2":  "Party Mit",
+                                        "SCH":  "(Early) Soil/Spread-Lo",
+                                        "SGE":  "(Early) Kera/Holos",
+                                        "WHM":  "Bell",
+                                        "AST":  "Macro/CU",
+                                        "M2":  "Feint",
+                                        "CA":  "Addle",
+                                        "EX":  "Barrier/Dismantle"
+                                    }
+                      },
+                      {
+                          "Phase":  1,
+                          "Name":  "Fall of Faith (1/2)",
+                          "Hit":  103.0,
+                          "Cells":  {
+                                        "SCH":  "Fey/Seraph/ism",
+                                        "SGE":  "Panhaima/Sophia",
+                                        "WHM":  "Temp",
+                                        "AST":  "Neutral"
+                                    }
+                      },
+                      {
+                          "Phase":  1,
+                          "Name":  "Fall of Faith (3/4)",
+                          "Hit":  108.0,
+                          "Cells":  {
+                                        "T1":  "Party Mit",
+                                        "SCH":  "Fey/Consolation/Soil",
+                                        "SGE":  "Kera",
+                                        "WHM":  "Temp",
+                                        "AST":  "Neutral/Sun",
+                                        "PR":  "Party Mit"
+                                    }
+                      },
+                      {
+                          "Phase":  1,
+                          "Name":  "Burnished Glory 2",
+                          "Hit":  122.4,
+                          "Cells":  {
+                                        "T1":  "Party Mit",
+                                        "T2":  "(Late) Rep",
+                                        "SCH":  "Fey/Concit/Soil",
+                                        "SGE":  "EukProg/Kera",
+                                        "WHM":  "Temp/Confession/Caress",
+                                        "AST":  "Sun",
+                                        "M1":  "(Late) Feint",
+                                        "PR":  "Party Mit"
+                                    }
+                      },
+                      {
+                          "Phase":  2,
+                          "Name":  "Diamond Dust",
+                          "Hit":  31.7,
+                          "Cells":  {
+                                        "T1":  "Rep",
+                                        "T2":  "Party Mit",
+                                        "SCH":  "Concit/Soil",
+                                        "SGE":  "EukProg/Kera",
+                                        "WHM":  "Confession",
+                                        "AST":  "CU",
+                                        "M2":  "Feint@21.9|at the start of the Mirror Image cast",
+                                        "CA":  "Addle@21.9|at the start of the Mirror Image cast"
+                                    }
+                      },
+                      {
+                          "Phase":  2,
+                          "Name":  "Sinbound Holy",
+                          "Hit":  51.6,
+                          "Cells":  {
+                                        "SCH":  "Spread-Lo/Exp@37|as soon as the Frigid Stone markers appear",
+                                        "SGE":  "Zoe EukProg/Holos",
+                                        "PR":  "Party Mit@44|walking in before the knockback",
+                                        "EX":  "Barrier"
+                                    }
+                      },
+                      {
+                          "Phase":  2,
+                          "Name":  "Hallowed Ray",
+                          "Hit":  79.9,
+                          "Cells":  {
+                                        "T1":  "Party Mit",
+                                        "T2":  "Rep",
+                                        "SCH":  "Concit/Soil",
+                                        "SGE":  "EukProg/Kera",
+                                        "M1":  "Feint"
+                                    }
+                      },
+                      {
+                          "Phase":  2,
+                          "Name":  "Mirror, Mirror",
+                          "Hit":  103.9,
+                          "Cells":  {
+                                        "SCH":  "Fey/Seraph",
+                                        "SGE":  "Panhaima",
+                                        "WHM":  "Confession/Temp",
+                                        "AST":  "Neutral/Sun"
+                                    }
+                      },
+                      {
+                          "Phase":  2,
+                          "Name":  "Banish III",
+                          "Hit":  119.4,
+                          "Cells":  {
+                                        "T1":  "Rep/Short CD M1",
+                                        "T2":  "Short CD M2",
+                                        "SCH":  "Consolation/Soil",
+                                        "SGE":  "Kera",
+                                        "WHM":  "Caress",
+                                        "AST":  "Sun",
+                                        "M2":  "Feint",
+                                        "CA":  "Addle"
+                                    }
+                      },
+                      {
+                          "Phase":  2,
+                          "Name":  "Light Rampant",
+                          "Hit":  128.6,
+                          "Cells":  {
+                                        "T1":  "Rep",
+                                        "SCH":  "Concit/Soil",
+                                        "SGE":  "EukProg/Kera",
+                                        "AST":  "CU",
+                                        "M2":  "Feint",
+                                        "CA":  "Addle",
+                                        "EX":  "Dismantle"
+                                    }
+                      },
+                      {
+                          "Phase":  2,
+                          "Name":  "Powerful Light",
+                          "Hit":  145.8,
+                          "Cells":  {
+                                        "T2":  "Party Mit",
+                                        "SCH":  "Spread-Lo/Seraphism",
+                                        "SGE":  "Zoe EukProg/Sophia",
+                                        "WHM":  "Bell",
+                                        "AST":  "Macro",
+                                        "PR":  "Party Mit"
+                                    }
+                      },
+                      {
+                          "Phase":  2,
+                          "Name":  "Banish III (2)",
+                          "Hit":  157.9,
+                          "Cells":  {
+                                        "SCH":  "Concit/Exp/Soil@150|right after walking to the middle tower soak",
+                                        "SGE":  "EukProg/Kera@150|right after walking to the middle tower soak"
+                                    }
+                      },
+                      {
+                          "Phase":  2,
+                          "Name":  "House of Light",
+                          "Hit":  166.9,
+                          "Cells":  {
+                                        "T2":  "Rep",
+                                        "SCH":  "Concit/Exp",
+                                        "SGE":  "Holos"
+                                    }
+                      },
+                      {
+                          "Phase":  2,
+                          "Name":  "Absolute Zero",
+                          "Hit":  186.1,
+                          "Cells":  {
+                                        "T1":  "Rep/Party Mit",
+                                        "SCH":  "Concit/Soil",
+                                        "SGE":  "EukProg/Kera",
+                                        "WHM":  "Confession",
+                                        "AST":  "CU",
+                                        "M1":  "Feint",
+                                        "EX":  "Barrier"
+                                    }
+                      },
+                      {
+                          "Phase":  2,
+                          "Name":  "Junction (transition)",
+                          "Hit":  263.5,
+                          "Cells":  {
+                                        "T2":  "Party Mit",
+                                        "SCH":  "Concit/Soil",
+                                        "SGE":  "EukProg/Kera",
+                                        "AST":  "CU"
+                                    }
+                      },
+                      {
+                          "Phase":  3,
+                          "Name":  "Ultimate Relativity",
+                          "Hit":  18.0,
+                          "Cells":  {
+                                        "T1":  "Rep@5|just after Hell\u0027s Judgment/Party Mit",
+                                        "SCH":  "Concit/Soil@5|just after Hell\u0027s Judgment",
+                                        "SGE":  "EukProg/Kera@5|just after Hell\u0027s Judgment",
+                                        "M1":  "Feint",
+                                        "CA":  "Addle"
+                                    }
+                      },
+                      {
+                          "Phase":  3,
+                          "Name":  "Fire/Dark Set 1/2",
+                          "Hit":  30.2,
+                          "Cells":  {
+                                        "SCH":  "Spread-Lo/Seraph/Soil@35|again as soon as it\u0027s back",
+                                        "SGE":  "EukProg/Holos/Panhaima/Kera@35|again as soon as it\u0027s back",
+                                        "WHM":  "Temp/Confession",
+                                        "AST":  "Neutral",
+                                        "PR":  "Party Mit"
+                                    }
+                      },
+                      {
+                          "Phase":  3,
+                          "Name":  "Set 3 and Rewind",
+                          "Hit":  50.2,
+                          "Cells":  {
+                                        "T2":  "Rep",
+                                        "SCH":  "Concit/Seraphism",
+                                        "SGE":  "EukProg/Philosophia",
+                                        "WHM":  "Caress/Bell",
+                                        "AST":  "Macro/Sun",
+                                        "EX":  "Barrier"
+                                    }
+                      },
+                      {
+                          "Phase":  3,
+                          "Name":  "Shell Crusher",
+                          "Hit":  66.6,
+                          "Cells":  {
+                                        "T1":  "Rep@65|as soon as it\u0027s back",
+                                        "T2":  "Party Mit",
+                                        "SCH":  "Soil",
+                                        "SGE":  "Kera",
+                                        "AST":  "CU",
+                                        "M2":  "Feint"
+                                    }
+                      },
+                      {
+                          "Phase":  3,
+                          "Name":  "Shockwave Pulsar 1",
+                          "Hit":  74.5,
+                          "Cells":  {
+                                        "T1":  "Rep",
+                                        "SCH":  "Concit/Soil",
+                                        "SGE":  "EukProg/Kera",
+                                        "M2":  "Feint",
+                                        "EX":  "Dismantle"
+                                    }
+                      },
+                      {
+                          "Phase":  3,
+                          "Name":  "Dark Water 1",
+                          "Hit":  111.1,
+                          "Cells":  {
+                                        "SCH":  "Exp/Soil",
+                                        "SGE":  "Kera"
+                                    }
+                      },
+                      {
+                          "Phase":  3,
+                          "Name":  "Dark Eruption",
+                          "Hit":  124.2,
+                          "Cells":  {
+                                        "T2":  "Rep",
+                                        "SCH":  "Exp/Spread-Lo",
+                                        "SGE":  "EukProg",
+                                        "WHM":  "Confession"
+                                    }
+                      },
+                      {
+                          "Phase":  3,
+                          "Name":  "Dark Water 3",
+                          "Hit":  139.1,
+                          "Cells":  {
+                                        "EX":  "Barrier"
+                                    }
+                      },
+                      {
+                          "Phase":  3,
+                          "Name":  "Shockwave Pulsar 2",
+                          "Hit":  144.0,
+                          "Cells":  {
+                                        "T1":  "Rep@140|at the P in Pulsar/Party Mit",
+                                        "SCH":  "Concit/Soil",
+                                        "SGE":  "EukProg/Kera",
+                                        "M1":  "Feint@140|at the P in Pulsar",
+                                        "PR":  "Party Mit@140|at the P in Pulsar",
+                                        "CA":  "Addle@140|at the P in Pulsar"
+                                    }
+                      },
+                      {
+                          "Phase":  3,
+                          "Name":  "Memory\u0027s End",
+                          "Hit":  158.1,
+                          "Cells":  {
+                                        "T1":  "Rep",
+                                        "SCH":  "Concit/Soil",
+                                        "SGE":  "(Early) Holos/Kera",
+                                        "AST":  "CU",
+                                        "M1":  "Feint",
+                                        "PR":  "Party Mit",
+                                        "CA":  "Addle"
+                                    }
+                      },
+                      {
+                          "Phase":  4,
+                          "Name":  "Darklit Dragonsong",
+                          "Hit":  33.6,
+                          "Cells":  {
+                                        "T2":  "Rep/Party Mit",
+                                        "SCH":  "Recit Concit/Soil",
+                                        "SGE":  "Zoe EukProg/Kera",
+                                        "WHM":  "Temp",
+                                        "AST":  "Neutral",
+                                        "EX":  "Dismantle/Barrier"
+                                    }
+                      },
+                      {
+                          "Phase":  4,
+                          "Name":  "The Path of Light",
+                          "Hit":  46.0,
+                          "Cells":  {
+                                        "T2":  "Rep",
+                                        "SCH":  "Soil",
+                                        "SGE":  "Kera",
+                                        "WHM":  "Temp/Caress/Confession",
+                                        "AST":  "Neutral/Sun"
+                                    }
+                      },
+                      {
+                          "Phase":  4,
+                          "Name":  "Akh Morn / Morn Afah 1",
+                          "Hit":  70.8,
+                          "Cells":  {
+                                        "T1":  "Rep",
+                                        "SCH":  "Concit/Seraph/Soil@61|after the 2nd Somber Dance",
+                                        "SGE":  "EukProg/Panhaima/Kera@61|after the 2nd Somber Dance",
+                                        "M1":  "Feint|on Shiva",
+                                        "PR":  "Party Mit"
+                                    }
+                      },
+                      {
+                          "Phase":  4,
+                          "Name":  "Crystallize Time",
+                          "Hit":  95.3,
+                          "Cells":  {
+                                        "T1":  "Party Mit",
+                                        "T2":  "Rep",
+                                        "SCH":  "Concit/Soil",
+                                        "SGE":  "EukProg/Kera",
+                                        "WHM":  "Confession",
+                                        "AST":  "CU",
+                                        "M2":  "Feint|on Gaia",
+                                        "CA":  "Addle|on Gaia"
+                                    }
+                      },
+                      {
+                          "Phase":  4,
+                          "Name":  "Crystallize Time mechanic",
+                          "Hit":  108.5,
+                          "Cells":  {
+                                        "SCH":  "Spread-Lo/Exp/Seraphism",
+                                        "SGE":  "EukProg/Holos/Sophia",
+                                        "WHM":  "Bell@96|right after the Crystallize Time cast",
+                                        "AST":  "Macro@96|right after the Crystallize Time cast"
+                                    }
+                      },
+                      {
+                          "Phase":  4,
+                          "Name":  "Hallowed Wings",
+                          "Hit":  138.3,
+                          "Cells":  {
+                                        "T2":  "Party Mit",
+                                        "SCH":  "Concit/Soil@128|right after the rewinds are placed",
+                                        "SGE":  "EukProg/Kera@128|right after the rewinds are placed",
+                                        "PR":  "Party Mit"
+                                    }
+                      },
+                      {
+                          "Phase":  4,
+                          "Name":  "Akh Morn / Morn Afah 2",
+                          "Hit":  153.2,
+                          "Cells":  {
+                                        "T1":  "Rep",
+                                        "SCH":  "Concit/Soil",
+                                        "SGE":  "EukProg/Kera",
+                                        "WHM":  "Confession/Temp/Caress",
+                                        "AST":  "Neutral/Sun/CU",
+                                        "M1":  "Feint|on Shiva",
+                                        "PR":  "Party Mit",
+                                        "EX":  "Dismantle/Barrier"
+                                    }
+                      },
+                      {
+                          "Phase":  5,
+                          "Name":  "Fulgent Blade 1",
+                          "Hit":  10.9,
+                          "Cells":  {
+                                        "T1":  "Rep",
+                                        "SCH":  "Concit/Soil",
+                                        "SGE":  "EukProg/Kera",
+                                        "WHM":  "Confession",
+                                        "AST":  "CU",
+                                        "M1":  "Feint"
+                                    }
+                      },
+                      {
+                          "Phase":  5,
+                          "Name":  "Akh Morn 1",
+                          "Hit":  38.2,
+                          "Cells":  {
+                                        "T1":  "Party Mit",
+                                        "T2":  "Rep",
+                                        "SCH":  "Spread-Lo/Soil",
+                                        "SGE":  "Holos@23|right after dodging the first Exaline/EukProg/Kera",
+                                        "M2":  "Feint",
+                                        "CA":  "Addle",
+                                        "EX":  "Dismantle/Barrier"
+                                    }
+                      },
+                      {
+                          "Phase":  5,
+                          "Name":  "Polarizing Strikes 1",
+                          "Hit":  78.2,
+                          "Cells":  {
+                                        "T1":  "Rep",
+                                        "T2":  "Party Mit",
+                                        "SCH":  "Seraph/Fey/Exp/Soil",
+                                        "SGE":  "Panhaima/Kera",
+                                        "WHM":  "Temp/Caress",
+                                        "AST":  "Neutral/Sun",
+                                        "PR":  "Party Mit"
+                                    }
+                      },
+                      {
+                          "Phase":  5,
+                          "Name":  "Pandora\u0027s Box",
+                          "Hit":  112.0,
+                          "Cells":  {
+                                        "T1":  "Tank LB|priority WAR \u003e PLD \u003e GNB \u003e DRK",
+                                        "T2":  "Rep@101|on the B in Box",
+                                        "SCH":  "Concit/Soil@101|on the B in Box",
+                                        "SGE":  "EukProg/Kera@101|on the B in Box",
+                                        "M1":  "Feint@101|on the B in Box"
+                                    }
+                      },
+                      {
+                          "Phase":  5,
+                          "Name":  "Fulgent Blade 2",
+                          "Hit":  124.2,
+                          "Cells":  {
+                                        "T2":  "Rep",
+                                        "SCH":  "Concit/Soil",
+                                        "SGE":  "EukProg/Kera",
+                                        "WHM":  "Confession",
+                                        "AST":  "CU",
+                                        "M1":  "Feint"
+                                    }
+                      },
+                      {
+                          "Phase":  5,
+                          "Name":  "Akh Morn 2",
+                          "Hit":  151.4,
+                          "Cells":  {
+                                        "T1":  "Rep/Party Mit",
+                                        "SCH":  "Spread-Lo/Soil",
+                                        "SGE":  "Holos/EukProg/Kera",
+                                        "M2":  "Feint",
+                                        "CA":  "Addle"
+                                    }
+                      },
+                      {
+                          "Phase":  5,
+                          "Name":  "Polarizing Strikes 2",
+                          "Hit":  190.4,
+                          "Cells":  {
+                                        "T2":  "Party Mit",
+                                        "SCH":  "Seraph/ism/Exp/Fey",
+                                        "SGE":  "Panhaima/Sophia",
+                                        "WHM":  "Temp/Bell/Caress",
+                                        "AST":  "Neutral/Sun/Macro",
+                                        "PR":  "Party Mit",
+                                        "EX":  "Barrier"
+                                    }
+                      },
+                      {
+                          "Phase":  5,
+                          "Name":  "Fulgent Blade 3",
+                          "Hit":  215.0,
+                          "Cells":  {
+                                        "T2":  "Rep",
+                                        "SCH":  "Concit/Soil",
+                                        "SGE":  "EukProg/Kera",
+                                        "WHM":  "Temp/Confession",
+                                        "AST":  "Neutral/CU",
+                                        "M1":  "Feint",
+                                        "EX":  "Dismantle"
+                                    }
+                      },
+                      {
+                          "Phase":  5,
+                          "Name":  "Akh Morn 3",
+                          "Hit":  242.3,
+                          "Cells":  {
+                                        "T1":  "Rep/Party Mit",
+                                        "SCH":  "Spread-Lo/Soil",
+                                        "SGE":  "Zoe EukProg/Kera",
+                                        "M2":  "Feint",
+                                        "CA":  "Addle"
+                                    }
+                      }
+                  ],
+    "BossCasts":  [
+                      {
+                          "Phase":  1,
+                          "Start":  15.2,
+                          "Cast":  0,
+                          "Id":  40145,
+                          "Name":  "Cyclonic Break",
+                          "Hit":  8,
+                          "Big":  95000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  17.3,
+                          "Cast":  0,
+                          "Id":  40147,
+                          "Name":  "Sinsmoke",
+                          "Hit":  8,
+                          "Big":  136000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  20.1,
+                          "Cast":  4.7,
+                          "Id":  40168,
+                          "Name":  "Powder Mark Trail",
+                          "Hit":  1,
+                          "Big":  695000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  41.2,
+                          "Cast":  0,
+                          "Id":  40169,
+                          "Name":  "Burn Mark",
+                          "Hit":  2,
+                          "Big":  289000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  51,
+                          "Cast":  0,
+                          "Id":  40159,
+                          "Name":  "Sinbound Fire III",
+                          "Hit":  8,
+                          "Big":  126000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  57.3,
+                          "Cast":  0,
+                          "Id":  40145,
+                          "Name":  "Cyclonic Break",
+                          "Hit":  8,
+                          "Big":  94000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  59.4,
+                          "Cast":  0,
+                          "Id":  40149,
+                          "Name":  "Sinsmite",
+                          "Hit":  8,
+                          "Big":  90000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  79.7,
+                          "Cast":  0,
+                          "Id":  40167,
+                          "Name":  "Sinsmoke",
+                          "Hit":  8,
+                          "Big":  118000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  82.3,
+                          "Cast":  4.7,
+                          "Id":  40170,
+                          "Name":  "Burnished Glory",
+                          "Hit":  8,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  106.9,
+                          "Cast":  0,
+                          "Id":  40142,
+                          "Name":  "Sinsmite",
+                          "Hit":  2,
+                          "Big":  116000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  107.2,
+                          "Cast":  0,
+                          "Id":  40143,
+                          "Name":  "Bow Shock",
+                          "Hit":  6,
+                          "Big":  122000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  109.9,
+                          "Cast":  0,
+                          "Id":  40142,
+                          "Name":  "Sinsmite",
+                          "Hit":  2,
+                          "Big":  109000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  110.3,
+                          "Cast":  0,
+                          "Id":  40143,
+                          "Name":  "Bow Shock",
+                          "Hit":  6,
+                          "Big":  123000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  112.4,
+                          "Cast":  0,
+                          "Id":  40142,
+                          "Name":  "Sinsmite",
+                          "Hit":  2,
+                          "Big":  123000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  112.7,
+                          "Cast":  0,
+                          "Id":  40143,
+                          "Name":  "Bow Shock",
+                          "Hit":  6,
+                          "Big":  123000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  114.9,
+                          "Cast":  0,
+                          "Id":  40142,
+                          "Name":  "Sinsmite",
+                          "Hit":  1,
+                          "Big":  123000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  115.2,
+                          "Cast":  0,
+                          "Id":  40143,
+                          "Name":  "Bow Shock",
+                          "Hit":  3,
+                          "Big":  123000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  117.7,
+                          "Cast":  4.7,
+                          "Id":  40170,
+                          "Name":  "Burnished Glory",
+                          "Hit":  8,
+                          "Big":  148000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  126.2,
+                          "Cast":  4.8,
+                          "Id":  40168,
+                          "Name":  "Powder Mark Trail",
+                          "Hit":  1,
+                          "Big":  655000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  136.3,
+                          "Cast":  10.2,
+                          "Id":  40135,
+                          "Name":  "Explosion",
+                          "Hit":  2,
+                          "Big":  43000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  136.3,
+                          "Cast":  10.2,
+                          "Id":  40127,
+                          "Name":  "Explosion",
+                          "Hit":  4,
+                          "Big":  48000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  146.8,
+                          "Cast":  0,
+                          "Id":  40135,
+                          "Name":  "Explosion",
+                          "Hit":  2,
+                          "Big":  43000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  147.3,
+                          "Cast":  0,
+                          "Id":  40169,
+                          "Name":  "Burn Mark",
+                          "Hit":  2,
+                          "Big":  291000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  6.2,
+                          "Cast":  4.7,
+                          "Id":  40191,
+                          "Name":  "Quadruple Slap",
+                          "Hit":  1,
+                          "Big":  529000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  12.9,
+                          "Cast":  2.2,
+                          "Id":  40192,
+                          "Name":  "Quadruple Slap",
+                          "Hit":  1,
+                          "Big":  545000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  27,
+                          "Cast":  4.7,
+                          "Id":  40197,
+                          "Name":  "Diamond Dust",
+                          "Hit":  8,
+                          "Big":  203000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  41.7,
+                          "Cast":  0,
+                          "Id":  40206,
+                          "Name":  "The House of Light",
+                          "Hit":  4,
+                          "Big":  121000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  43.2,
+                          "Cast":  0,
+                          "Id":  40199,
+                          "Name":  "Frigid Stone",
+                          "Hit":  4,
+                          "Big":  117000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  47.5,
+                          "Cast":  0,
+                          "Id":  40207,
+                          "Name":  "Heavenly Strike",
+                          "Hit":  8,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  51.6,
+                          "Cast":  0,
+                          "Id":  40209,
+                          "Name":  "Sinbound Holy",
+                          "Hit":  8,
+                          "Big":  108000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  53.2,
+                          "Cast":  0,
+                          "Id":  40209,
+                          "Name":  "Sinbound Holy",
+                          "Hit":  8,
+                          "Big":  132000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  54.7,
+                          "Cast":  0,
+                          "Id":  40209,
+                          "Name":  "Sinbound Holy",
+                          "Hit":  8,
+                          "Big":  132000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  56.3,
+                          "Cast":  0,
+                          "Id":  40209,
+                          "Name":  "Sinbound Holy",
+                          "Hit":  8,
+                          "Big":  132000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  60,
+                          "Cast":  0,
+                          "Id":  40185,
+                          "Name":  "Shining Armor",
+                          "Hit":  8,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  79.9,
+                          "Cast":  0,
+                          "Id":  40211,
+                          "Name":  "Hallowed Ray",
+                          "Hit":  8,
+                          "Big":  191000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  103.9,
+                          "Cast":  0,
+                          "Id":  40206,
+                          "Name":  "The House of Light",
+                          "Hit":  8,
+                          "Big":  123000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  113.9,
+                          "Cast":  0,
+                          "Id":  40206,
+                          "Name":  "The House of Light",
+                          "Hit":  8,
+                          "Big":  120000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  119.4,
+                          "Cast":  0,
+                          "Id":  40223,
+                          "Name":  "Banish III Divided",
+                          "Hit":  8,
+                          "Big":  77000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  123.9,
+                          "Cast":  4.7,
+                          "Id":  40212,
+                          "Name":  "Light Rampant",
+                          "Hit":  8,
+                          "Big":  202000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  136.8,
+                          "Cast":  0,
+                          "Id":  40218,
+                          "Name":  "Luminous Hammer",
+                          "Hit":  2,
+                          "Big":  23000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  138.3,
+                          "Cast":  0,
+                          "Id":  40218,
+                          "Name":  "Luminous Hammer",
+                          "Hit":  3,
+                          "Big":  23000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  139.9,
+                          "Cast":  0,
+                          "Id":  40218,
+                          "Name":  "Luminous Hammer",
+                          "Hit":  3,
+                          "Big":  23000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  140.1,
+                          "Cast":  0,
+                          "Id":  40213,
+                          "Name":  "Bright Hunger",
+                          "Hit":  6,
+                          "Big":  47000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  141.4,
+                          "Cast":  0,
+                          "Id":  40218,
+                          "Name":  "Luminous Hammer",
+                          "Hit":  3,
+                          "Big":  23000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  143,
+                          "Cast":  0,
+                          "Id":  40218,
+                          "Name":  "Luminous Hammer",
+                          "Hit":  3,
+                          "Big":  23000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  145.8,
+                          "Cast":  0,
+                          "Id":  40217,
+                          "Name":  "Powerful Light",
+                          "Hit":  8,
+                          "Big":  137000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  154.7,
+                          "Cast":  0,
+                          "Id":  40213,
+                          "Name":  "Bright Hunger",
+                          "Hit":  4,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  157.9,
+                          "Cast":  0,
+                          "Id":  40223,
+                          "Name":  "Banish III Divided",
+                          "Hit":  8,
+                          "Big":  92000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  166.9,
+                          "Cast":  0,
+                          "Id":  40188,
+                          "Name":  "The House of Light",
+                          "Hit":  8,
+                          "Big":  121000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  186.1,
+                          "Cast":  0,
+                          "Id":  40333,
+                          "Name":  "Absolute Zero",
+                          "Hit":  8,
+                          "Big":  224000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  263.5,
+                          "Cast":  0,
+                          "Id":  40226,
+                          "Name":  "Junction",
+                          "Hit":  8,
+                          "Big":  175000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  8.3,
+                          "Cast":  9.7,
+                          "Id":  40266,
+                          "Name":  "Ultimate Relativity",
+                          "Hit":  8,
+                          "Big":  196000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  30.2,
+                          "Cast":  0,
+                          "Id":  40276,
+                          "Name":  "Dark Fire III",
+                          "Hit":  3,
+                          "Big":  151000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  30.2,
+                          "Cast":  0,
+                          "Id":  40277,
+                          "Name":  "Unholy Darkness",
+                          "Hit":  5,
+                          "Big":  119000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  35.4,
+                          "Cast":  0,
+                          "Id":  40235,
+                          "Name":  "Sinbound Meltdown",
+                          "Hit":  3,
+                          "Big":  121000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  40.3,
+                          "Cast":  0,
+                          "Id":  40277,
+                          "Name":  "Unholy Darkness",
+                          "Hit":  6,
+                          "Big":  94000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  40.3,
+                          "Cast":  0,
+                          "Id":  40276,
+                          "Name":  "Dark Fire III",
+                          "Hit":  2,
+                          "Big":  159000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  45.4,
+                          "Cast":  0,
+                          "Id":  40235,
+                          "Name":  "Sinbound Meltdown",
+                          "Hit":  3,
+                          "Big":  104000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  50.2,
+                          "Cast":  0,
+                          "Id":  40276,
+                          "Name":  "Dark Fire III",
+                          "Hit":  2,
+                          "Big":  132000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  50.2,
+                          "Cast":  0,
+                          "Id":  40277,
+                          "Name":  "Unholy Darkness",
+                          "Hit":  6,
+                          "Big":  98000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  56.4,
+                          "Cast":  0,
+                          "Id":  40235,
+                          "Name":  "Sinbound Meltdown",
+                          "Hit":  2,
+                          "Big":  121000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  62.2,
+                          "Cast":  0,
+                          "Id":  40274,
+                          "Name":  "Dark Eruption",
+                          "Hit":  4,
+                          "Big":  75000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  62.2,
+                          "Cast":  0,
+                          "Id":  40278,
+                          "Name":  "Shadoweye",
+                          "Hit":  8,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  62.2,
+                          "Cast":  0,
+                          "Id":  40271,
+                          "Name":  "Dark Water III",
+                          "Hit":  4,
+                          "Big":  78000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  66.6,
+                          "Cast":  0,
+                          "Id":  40287,
+                          "Name":  "Shell Crusher",
+                          "Hit":  8,
+                          "Big":  125000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  69.8,
+                          "Cast":  4.7,
+                          "Id":  40282,
+                          "Name":  "Shockwave Pulsar",
+                          "Hit":  8,
+                          "Big":  163000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  77.9,
+                          "Cast":  4.7,
+                          "Id":  40290,
+                          "Name":  "Black Halo",
+                          "Hit":  1,
+                          "Big":  802000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  111.1,
+                          "Cast":  0,
+                          "Id":  40271,
+                          "Name":  "Dark Water III",
+                          "Hit":  8,
+                          "Big":  76000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  113,
+                          "Cast":  0,
+                          "Id":  40289,
+                          "Name":  "Spirit Taker",
+                          "Hit":  1,
+                          "Big":  42000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  124.2,
+                          "Cast":  0,
+                          "Id":  40274,
+                          "Name":  "Dark Eruption",
+                          "Hit":  8,
+                          "Big":  76000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  130.1,
+                          "Cast":  0,
+                          "Id":  40271,
+                          "Name":  "Dark Water III",
+                          "Hit":  8,
+                          "Big":  78000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  132.2,
+                          "Cast":  0,
+                          "Id":  40182,
+                          "Name":  "Darkest Dance",
+                          "Hit":  1,
+                          "Big":  710000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  135,
+                          "Cast":  0,
+                          "Id":  40183,
+                          "Name":  "Darkest Dance",
+                          "Hit":  8,
+                          "Big":  16000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  139.1,
+                          "Cast":  0,
+                          "Id":  40271,
+                          "Name":  "Dark Water III",
+                          "Hit":  8,
+                          "Big":  102000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  139.3,
+                          "Cast":  4.7,
+                          "Id":  40282,
+                          "Name":  "Shockwave Pulsar",
+                          "Hit":  8,
+                          "Big":  163000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  158.1,
+                          "Cast":  0,
+                          "Id":  40335,
+                          "Name":  "Memory\u0027s End",
+                          "Hit":  6,
+                          "Big":  193000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  19.4,
+                          "Cast":  4.7,
+                          "Id":  40174,
+                          "Name":  "Edge of Oblivion",
+                          "Hit":  8,
+                          "Big":  60000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  28.9,
+                          "Cast":  4.7,
+                          "Id":  40239,
+                          "Name":  "Darklit Dragonsong",
+                          "Hit":  8,
+                          "Big":  199000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  45.1,
+                          "Cast":  0,
+                          "Id":  40213,
+                          "Name":  "Bright Hunger",
+                          "Hit":  4,
+                          "Big":  47000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  46,
+                          "Cast":  0,
+                          "Id":  40190,
+                          "Name":  "The Path of Light",
+                          "Hit":  4,
+                          "Big":  119000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  48.6,
+                          "Cast":  0,
+                          "Id":  40289,
+                          "Name":  "Spirit Taker",
+                          "Hit":  1,
+                          "Big":  73000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  53.1,
+                          "Cast":  0,
+                          "Id":  40271,
+                          "Name":  "Dark Water III",
+                          "Hit":  8,
+                          "Big":  82000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  56.6,
+                          "Cast":  0,
+                          "Id":  40284,
+                          "Name":  "Somber Dance",
+                          "Hit":  1,
+                          "Big":  281000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  58.4,
+                          "Cast":  4.7,
+                          "Id":  40174,
+                          "Name":  "Edge of Oblivion",
+                          "Hit":  8,
+                          "Big":  62000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  59.9,
+                          "Cast":  0,
+                          "Id":  40285,
+                          "Name":  "Somber Dance",
+                          "Hit":  1,
+                          "Big":  8614000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  70.8,
+                          "Cast":  0,
+                          "Id":  40303,
+                          "Name":  "Akh Morn",
+                          "Hit":  1,
+                          "Big":  208000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  70.8,
+                          "Cast":  0,
+                          "Id":  40248,
+                          "Name":  "Akh Morn",
+                          "Hit":  7,
+                          "Big":  43000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  71.8,
+                          "Cast":  0,
+                          "Id":  40303,
+                          "Name":  "Akh Morn",
+                          "Hit":  1,
+                          "Big":  208000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  71.8,
+                          "Cast":  0,
+                          "Id":  40248,
+                          "Name":  "Akh Morn",
+                          "Hit":  7,
+                          "Big":  43000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  72.9,
+                          "Cast":  0,
+                          "Id":  40303,
+                          "Name":  "Akh Morn",
+                          "Hit":  1,
+                          "Big":  208000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  72.9,
+                          "Cast":  0,
+                          "Id":  40248,
+                          "Name":  "Akh Morn",
+                          "Hit":  7,
+                          "Big":  43000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  74,
+                          "Cast":  0,
+                          "Id":  40303,
+                          "Name":  "Akh Morn",
+                          "Hit":  1,
+                          "Big":  181000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  74,
+                          "Cast":  0,
+                          "Id":  40248,
+                          "Name":  "Akh Morn",
+                          "Hit":  7,
+                          "Big":  43000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  80.9,
+                          "Cast":  0,
+                          "Id":  40250,
+                          "Name":  "Morn Afah",
+                          "Hit":  8,
+                          "Big":  187000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  85.6,
+                          "Cast":  9.7,
+                          "Id":  40298,
+                          "Name":  "Crystallize Time",
+                          "Hit":  8,
+                          "Big":  183000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  96.6,
+                          "Cast":  4.7,
+                          "Id":  40174,
+                          "Name":  "Edge of Oblivion",
+                          "Hit":  8,
+                          "Big":  62000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  108.5,
+                          "Cast":  0,
+                          "Id":  40271,
+                          "Name":  "Dark Water III",
+                          "Hit":  4,
+                          "Big":  73000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  110.1,
+                          "Cast":  0,
+                          "Id":  40241,
+                          "Name":  "Longing of the Lost",
+                          "Hit":  2,
+                          "Big":  108000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  110.5,
+                          "Cast":  0,
+                          "Id":  40274,
+                          "Name":  "Dark Eruption",
+                          "Hit":  1,
+                          "Big":  78000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  110.5,
+                          "Cast":  0,
+                          "Id":  40280,
+                          "Name":  "Dark Aero III",
+                          "Hit":  5,
+                          "Big":  27000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  113.5,
+                          "Cast":  0,
+                          "Id":  40277,
+                          "Name":  "Unholy Darkness",
+                          "Hit":  5,
+                          "Big":  122000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  114.6,
+                          "Cast":  0,
+                          "Id":  40241,
+                          "Name":  "Longing of the Lost",
+                          "Hit":  2,
+                          "Big":  109000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  127.5,
+                          "Cast":  0,
+                          "Id":  40281,
+                          "Name":  "Quietus",
+                          "Hit":  8,
+                          "Big":  58000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  133.1,
+                          "Cast":  0,
+                          "Id":  40289,
+                          "Name":  "Spirit Taker",
+                          "Hit":  1,
+                          "Big":  69000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  138.1,
+                          "Cast":  0.2,
+                          "Id":  40332,
+                          "Name":  "Hallowed Wings",
+                          "Hit":  8,
+                          "Big":  65000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  142.6,
+                          "Cast":  0.2,
+                          "Id":  40332,
+                          "Name":  "Hallowed Wings",
+                          "Hit":  8,
+                          "Big":  149000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  153.2,
+                          "Cast":  0,
+                          "Id":  40303,
+                          "Name":  "Akh Morn",
+                          "Hit":  7,
+                          "Big":  41000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  153.2,
+                          "Cast":  0,
+                          "Id":  40248,
+                          "Name":  "Akh Morn",
+                          "Hit":  1,
+                          "Big":  179000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  154.3,
+                          "Cast":  0,
+                          "Id":  40303,
+                          "Name":  "Akh Morn",
+                          "Hit":  7,
+                          "Big":  41000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  154.3,
+                          "Cast":  0,
+                          "Id":  40248,
+                          "Name":  "Akh Morn",
+                          "Hit":  1,
+                          "Big":  179000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  155.3,
+                          "Cast":  0,
+                          "Id":  40303,
+                          "Name":  "Akh Morn",
+                          "Hit":  7,
+                          "Big":  41000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  155.3,
+                          "Cast":  0,
+                          "Id":  40248,
+                          "Name":  "Akh Morn",
+                          "Hit":  1,
+                          "Big":  179000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  155.4,
+                          "Cast":  4.7,
+                          "Id":  40174,
+                          "Name":  "Edge of Oblivion",
+                          "Hit":  8,
+                          "Big":  63000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  156.4,
+                          "Cast":  0,
+                          "Id":  40303,
+                          "Name":  "Akh Morn",
+                          "Hit":  7,
+                          "Big":  41000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  156.4,
+                          "Cast":  0,
+                          "Id":  40248,
+                          "Name":  "Akh Morn",
+                          "Hit":  1,
+                          "Big":  179000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  163.3,
+                          "Cast":  0,
+                          "Id":  40250,
+                          "Name":  "Morn Afah",
+                          "Hit":  8,
+                          "Big":  190000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  3.8,
+                          "Cast":  0,
+                          "Id":  40115,
+                          "Name":  "unknown_9cb3",
+                          "Hit":  2,
+                          "Big":  64000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  5.2,
+                          "Cast":  5.7,
+                          "Id":  40306,
+                          "Name":  "Fulgent Blade",
+                          "Hit":  8,
+                          "Big":  198000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  15.1,
+                          "Cast":  0,
+                          "Id":  40115,
+                          "Name":  "unknown_9cb3",
+                          "Hit":  2,
+                          "Big":  65000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  18.2,
+                          "Cast":  0,
+                          "Id":  40115,
+                          "Name":  "unknown_9cb3",
+                          "Hit":  2,
+                          "Big":  62000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  21.4,
+                          "Cast":  0,
+                          "Id":  40115,
+                          "Name":  "unknown_9cb3",
+                          "Hit":  2,
+                          "Big":  62000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  24.6,
+                          "Cast":  0,
+                          "Id":  40115,
+                          "Name":  "unknown_9cb3",
+                          "Hit":  2,
+                          "Big":  62000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  27.7,
+                          "Cast":  0,
+                          "Id":  40115,
+                          "Name":  "unknown_9cb3",
+                          "Hit":  2,
+                          "Big":  62000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  38.2,
+                          "Cast":  0,
+                          "Id":  40311,
+                          "Name":  "Akh Morn",
+                          "Hit":  4,
+                          "Big":  189000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  38.2,
+                          "Cast":  0,
+                          "Id":  40312,
+                          "Name":  "Akh Morn",
+                          "Hit":  4,
+                          "Big":  201000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  42,
+                          "Cast":  0,
+                          "Id":  40115,
+                          "Name":  "unknown_9cb3",
+                          "Hit":  2,
+                          "Big":  60000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  56.8,
+                          "Cast":  0,
+                          "Id":  40315,
+                          "Name":  "Wings Dark and Light",
+                          "Hit":  1,
+                          "Big":  470000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  56.8,
+                          "Cast":  0,
+                          "Id":  40320,
+                          "Name":  "Explosion",
+                          "Hit":  4,
+                          "Big":  47000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  57.6,
+                          "Cast":  0,
+                          "Id":  39880,
+                          "Name":  "Wings Dark and Light",
+                          "Hit":  1,
+                          "Big":  458000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  60.4,
+                          "Cast":  0,
+                          "Id":  40320,
+                          "Name":  "Explosion",
+                          "Hit":  4,
+                          "Big":  47000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  60.6,
+                          "Cast":  0,
+                          "Id":  40314,
+                          "Name":  "Wings Dark and Light",
+                          "Hit":  1,
+                          "Big":  495000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  61.4,
+                          "Cast":  0,
+                          "Id":  39879,
+                          "Name":  "Wings Dark and Light",
+                          "Hit":  1,
+                          "Big":  493000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  63.9,
+                          "Cast":  0,
+                          "Id":  40320,
+                          "Name":  "Explosion",
+                          "Hit":  2,
+                          "Big":  47000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  66.9,
+                          "Cast":  0,
+                          "Id":  40115,
+                          "Name":  "unknown_9cb3",
+                          "Hit":  2,
+                          "Big":  62000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  70.1,
+                          "Cast":  0,
+                          "Id":  40115,
+                          "Name":  "unknown_9cb3",
+                          "Hit":  2,
+                          "Big":  62000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  78,
+                          "Cast":  0.2,
+                          "Id":  40317,
+                          "Name":  "Cruel Path of Light",
+                          "Hit":  4,
+                          "Big":  119000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  78,
+                          "Cast":  0.2,
+                          "Id":  40318,
+                          "Name":  "Cruel Path of Darkness",
+                          "Hit":  4,
+                          "Big":  119000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  82.7,
+                          "Cast":  0.2,
+                          "Id":  40318,
+                          "Name":  "Cruel Path of Darkness",
+                          "Hit":  4,
+                          "Big":  117000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  82.7,
+                          "Cast":  0.2,
+                          "Id":  40317,
+                          "Name":  "Cruel Path of Light",
+                          "Hit":  4,
+                          "Big":  113000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  87.3,
+                          "Cast":  0.2,
+                          "Id":  40317,
+                          "Name":  "Cruel Path of Light",
+                          "Hit":  4,
+                          "Big":  116000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  87.3,
+                          "Cast":  0.2,
+                          "Id":  40318,
+                          "Name":  "Cruel Path of Darkness",
+                          "Hit":  4,
+                          "Big":  113000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  91.9,
+                          "Cast":  0.2,
+                          "Id":  40318,
+                          "Name":  "Cruel Path of Darkness",
+                          "Hit":  4,
+                          "Big":  103000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  91.9,
+                          "Cast":  0.2,
+                          "Id":  40317,
+                          "Name":  "Cruel Path of Light",
+                          "Hit":  4,
+                          "Big":  102000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  94.7,
+                          "Cast":  0,
+                          "Id":  40115,
+                          "Name":  "unknown_9cb3",
+                          "Hit":  2,
+                          "Big":  64000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  97.9,
+                          "Cast":  0,
+                          "Id":  40115,
+                          "Name":  "unknown_9cb3",
+                          "Hit":  2,
+                          "Big":  64000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  100.3,
+                          "Cast":  11.7,
+                          "Id":  40326,
+                          "Name":  "Pandora\u0027s Box",
+                          "Hit":  8,
+                          "Big":  778000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  118.5,
+                          "Cast":  5.7,
+                          "Id":  40306,
+                          "Name":  "Fulgent Blade",
+                          "Hit":  8,
+                          "Big":  200000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  128.3,
+                          "Cast":  0,
+                          "Id":  40115,
+                          "Name":  "unknown_9cb3",
+                          "Hit":  2,
+                          "Big":  64000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  131.4,
+                          "Cast":  0,
+                          "Id":  40115,
+                          "Name":  "unknown_9cb3",
+                          "Hit":  2,
+                          "Big":  64000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  134.6,
+                          "Cast":  0,
+                          "Id":  40115,
+                          "Name":  "unknown_9cb3",
+                          "Hit":  2,
+                          "Big":  65000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  137.8,
+                          "Cast":  0,
+                          "Id":  40115,
+                          "Name":  "unknown_9cb3",
+                          "Hit":  2,
+                          "Big":  65000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  140.9,
+                          "Cast":  0,
+                          "Id":  40115,
+                          "Name":  "unknown_9cb3",
+                          "Hit":  2,
+                          "Big":  63000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  151.4,
+                          "Cast":  0,
+                          "Id":  40311,
+                          "Name":  "Akh Morn",
+                          "Hit":  4,
+                          "Big":  194000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  151.4,
+                          "Cast":  0,
+                          "Id":  40312,
+                          "Name":  "Akh Morn",
+                          "Hit":  4,
+                          "Big":  201000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  155.2,
+                          "Cast":  0,
+                          "Id":  40115,
+                          "Name":  "unknown_9cb3",
+                          "Hit":  2,
+                          "Big":  64000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  158.4,
+                          "Cast":  0,
+                          "Id":  40115,
+                          "Name":  "unknown_9cb3",
+                          "Hit":  2,
+                          "Big":  64000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  174.2,
+                          "Cast":  0,
+                          "Id":  40320,
+                          "Name":  "Explosion",
+                          "Hit":  4,
+                          "Big":  46000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  174.3,
+                          "Cast":  0,
+                          "Id":  40314,
+                          "Name":  "Wings Dark and Light",
+                          "Hit":  1,
+                          "Big":  399000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  175.1,
+                          "Cast":  0,
+                          "Id":  39879,
+                          "Name":  "Wings Dark and Light",
+                          "Hit":  1,
+                          "Big":  470000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  177.7,
+                          "Cast":  0,
+                          "Id":  40320,
+                          "Name":  "Explosion",
+                          "Hit":  4,
+                          "Big":  46000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  178,
+                          "Cast":  0,
+                          "Id":  40315,
+                          "Name":  "Wings Dark and Light",
+                          "Hit":  1,
+                          "Big":  490000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  178.8,
+                          "Cast":  0,
+                          "Id":  39880,
+                          "Name":  "Wings Dark and Light",
+                          "Hit":  1,
+                          "Big":  460000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  181.2,
+                          "Cast":  0,
+                          "Id":  40320,
+                          "Name":  "Explosion",
+                          "Hit":  2,
+                          "Big":  44000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  190.2,
+                          "Cast":  0.2,
+                          "Id":  40317,
+                          "Name":  "Cruel Path of Light",
+                          "Hit":  4,
+                          "Big":  113000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  190.2,
+                          "Cast":  0.2,
+                          "Id":  40318,
+                          "Name":  "Cruel Path of Darkness",
+                          "Hit":  4,
+                          "Big":  119000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  194.8,
+                          "Cast":  0.2,
+                          "Id":  40318,
+                          "Name":  "Cruel Path of Darkness",
+                          "Hit":  4,
+                          "Big":  121000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  194.8,
+                          "Cast":  0.2,
+                          "Id":  40317,
+                          "Name":  "Cruel Path of Light",
+                          "Hit":  4,
+                          "Big":  133000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  199.4,
+                          "Cast":  0.2,
+                          "Id":  40317,
+                          "Name":  "Cruel Path of Light",
+                          "Hit":  4,
+                          "Big":  112000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  199.4,
+                          "Cast":  0.2,
+                          "Id":  40318,
+                          "Name":  "Cruel Path of Darkness",
+                          "Hit":  4,
+                          "Big":  112000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  202.1,
+                          "Cast":  0,
+                          "Id":  40120,
+                          "Name":  "Cruel Path of Darkness",
+                          "Hit":  1,
+                          "Big":  87000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  204.1,
+                          "Cast":  0.2,
+                          "Id":  40318,
+                          "Name":  "Cruel Path of Darkness",
+                          "Hit":  4,
+                          "Big":  910000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  204.1,
+                          "Cast":  0.2,
+                          "Id":  40317,
+                          "Name":  "Cruel Path of Light",
+                          "Hit":  4,
+                          "Big":  121000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  206.8,
+                          "Cast":  0,
+                          "Id":  40115,
+                          "Name":  "unknown_9cb3",
+                          "Hit":  2,
+                          "Big":  104000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  209.3,
+                          "Cast":  5.7,
+                          "Id":  40306,
+                          "Name":  "Fulgent Blade",
+                          "Hit":  8,
+                          "Big":  178000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  219.1,
+                          "Cast":  0,
+                          "Id":  40115,
+                          "Name":  "unknown_9cb3",
+                          "Hit":  2,
+                          "Big":  62000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  222.3,
+                          "Cast":  0,
+                          "Id":  40115,
+                          "Name":  "unknown_9cb3",
+                          "Hit":  2,
+                          "Big":  63000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  225.4,
+                          "Cast":  0,
+                          "Id":  40115,
+                          "Name":  "unknown_9cb3",
+                          "Hit":  2,
+                          "Big":  63000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  228.6,
+                          "Cast":  0,
+                          "Id":  40115,
+                          "Name":  "unknown_9cb3",
+                          "Hit":  2,
+                          "Big":  65000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  231.8,
+                          "Cast":  0,
+                          "Id":  40115,
+                          "Name":  "unknown_9cb3",
+                          "Hit":  2,
+                          "Big":  65000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  232.5,
+                          "Cast":  0,
+                          "Id":  40309,
+                          "Name":  "The Path of Darkness",
+                          "Hit":  1,
+                          "Big":  94000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  234.5,
+                          "Cast":  0,
+                          "Id":  40309,
+                          "Name":  "The Path of Darkness",
+                          "Hit":  1,
+                          "Big":  94000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  242.3,
+                          "Cast":  0,
+                          "Id":  40311,
+                          "Name":  "Akh Morn",
+                          "Hit":  4,
+                          "Big":  192000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  242.3,
+                          "Cast":  0,
+                          "Id":  40312,
+                          "Name":  "Akh Morn",
+                          "Hit":  4,
+                          "Big":  1448000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  246.1,
+                          "Cast":  0,
+                          "Id":  40115,
+                          "Name":  "unknown_9cb3",
+                          "Hit":  2,
+                          "Big":  102000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  249.2,
+                          "Cast":  0,
+                          "Id":  40115,
+                          "Name":  "unknown_9cb3",
+                          "Hit":  2,
+                          "Big":  102000
+                      }
+                  ],
+    "TankMechanics":  [
+                          {
+                              "Phase":  1,
+                              "Name":  "Powder Mark Trail 1",
+                              "Hit":  24.8,
+                              "Option":  "standard",
+                              "Cells":  {
+                                            "WAR/GNB MT":  "Holmgang",
+                                            "GNB/WAR MT":  "Bolide",
+                                            "WAR/PLD MT":  "Holmgang",
+                                            "PLD/WAR MT":  "Hallowed",
+                                            "WAR/DRK MT":  "Holmgang",
+                                            "DRK/WAR MT":  "Living Dead",
+                                            "GNB/DRK MT":  "Bolide",
+                                            "DRK/GNB MT":  "Living Dead",
+                                            "GNB/PLD MT":  "Bolide",
+                                            "PLD/GNB MT":  "Hallowed",
+                                            "PLD/DRK MT":  "Hallowed",
+                                            "DRK/PLD MT":  "Living Dead"
+                                        }
+                          },
+                          {
+                              "Phase":  1,
+                              "Name":  "Powder Mark Trail 1",
+                              "Hit":  24.8,
+                              "Option":  "alt",
+                              "Cells":  {
+                                            "WAR/GNB MT":  "Damnation/(Late) Rampart/Thrill/Bloodwhetting",
+                                            "WAR/GNB OT":  "Provoke",
+                                            "GNB/WAR MT":  "Great Nebula/(Late) Rampart/(Late) Camo/HoC",
+                                            "GNB/WAR OT":  "Provoke",
+                                            "WAR/PLD MT":  "Damnation/(Late) Rampart/Thrill/Bloodwhetting",
+                                            "WAR/PLD OT":  "Provoke",
+                                            "PLD/WAR MT":  "Guardian/(Late) Rampart/Bulwark/Sheltron",
+                                            "PLD/WAR OT":  "Provoke",
+                                            "WAR/DRK MT":  "Damnation/(Late) Rampart/Thrill/Bloodwhetting",
+                                            "WAR/DRK OT":  "Provoke",
+                                            "DRK/WAR MT":  "Shadowed Vigil/(Late) Rampart/Dark Mind/TBN",
+                                            "DRK/WAR OT":  "Provoke",
+                                            "GNB/DRK MT":  "Great Nebula/(Late) Rampart/(Late) Camo/HoC",
+                                            "GNB/DRK OT":  "Provoke",
+                                            "DRK/GNB MT":  "Shadowed Vigil/(Late) Rampart/Dark Mind/TBN",
+                                            "DRK/GNB OT":  "Provoke",
+                                            "GNB/PLD MT":  "Great Nebula/(Late) Rampart/(Late) Camo/HoC",
+                                            "GNB/PLD OT":  "Provoke",
+                                            "PLD/GNB MT":  "Guardian/(Late) Rampart/Bulwark/Sheltron",
+                                            "PLD/GNB OT":  "Provoke",
+                                            "PLD/DRK MT":  "Guardian/(Late) Rampart/Bulwark/Sheltron",
+                                            "PLD/DRK OT":  "Provoke",
+                                            "DRK/PLD MT":  "Shadowed Vigil/Dark Mind/(Late) Rampart/TBN",
+                                            "DRK/PLD OT":  "Provoke"
+                                        }
+                          },
+                          {
+                              "Phase":  1,
+                              "Name":  "Burn Mark 1",
+                              "Hit":  41.2,
+                              "Option":  "standard",
+                              "Cells":  {
+                                            "WAR/GNB MT":  "Rampart/Thrill/Bloodwhetting",
+                                            "WAR/GNB OT":  "Rampart/Camo/HoC",
+                                            "GNB/WAR MT":  "Rampart/Camo/HoC",
+                                            "GNB/WAR OT":  "Rampart/Thrill/Bloodwhetting",
+                                            "WAR/PLD MT":  "Rampart/Thrill/Bloodwhetting",
+                                            "WAR/PLD OT":  "Rampart/Bulwark/Sheltron",
+                                            "PLD/WAR MT":  "Rampart/Bulwark/Sheltron",
+                                            "PLD/WAR OT":  "Rampart/Thrill/Bloodwhetting",
+                                            "WAR/DRK MT":  "Rampart/Thrill/Bloodwhetting",
+                                            "WAR/DRK OT":  "Rampart/Dark Mind/TBN",
+                                            "DRK/WAR MT":  "Rampart/Dark Mind/TBN",
+                                            "DRK/WAR OT":  "Rampart/Thrill/Bloodwhetting",
+                                            "GNB/DRK MT":  "Rampart/Camo/HoC",
+                                            "GNB/DRK OT":  "Rampart/Dark Mind/TBN",
+                                            "DRK/GNB MT":  "Rampart/Dark Mind/TBN",
+                                            "DRK/GNB OT":  "Rampart/Camo/HoC",
+                                            "GNB/PLD MT":  "Rampart/Camo/HoC",
+                                            "GNB/PLD OT":  "Rampart/Bulwark",
+                                            "PLD/GNB MT":  "Rampart/Bulwark/Sheltron",
+                                            "PLD/GNB OT":  "Rampart/Camo/HoC",
+                                            "PLD/DRK MT":  "Rampart/Bulwark/Sheltron",
+                                            "PLD/DRK OT":  "Rampart/Dark Mind/TBN",
+                                            "DRK/PLD MT":  "Rampart/Dark Mind/TBN",
+                                            "DRK/PLD OT":  "Rampart/Bulwark/Sheltron"
+                                        }
+                          },
+                          {
+                              "Phase":  1,
+                              "Name":  "Burn Mark 1",
+                              "Hit":  41.2,
+                              "Option":  "alt",
+                              "Cells":  {
+                                            "WAR/GNB MT":  "Rampart",
+                                            "WAR/GNB OT":  "Rampart/Camo/HoC|on your co-tank",
+                                            "GNB/WAR MT":  "Rampart/Camo",
+                                            "GNB/WAR OT":  "Rampart/Thrill/Nascent|on your co-tank",
+                                            "WAR/PLD MT":  "Rampart",
+                                            "WAR/PLD OT":  "Rampart/Bulwark/Sheltron/Intervention|on your co-tank",
+                                            "PLD/WAR MT":  "Rampart/Sheltron",
+                                            "PLD/WAR OT":  "Rampart/Thrill/Bloodwhetting",
+                                            "WAR/DRK MT":  "Rampart",
+                                            "WAR/DRK OT":  "Rampart/Dark Mind/Oblation/TBN|on your co-tank",
+                                            "DRK/WAR MT":  "Rampart/TBN",
+                                            "DRK/WAR OT":  "Rampart/Thrill/Bloodwhetting",
+                                            "GNB/DRK MT":  "Rampart/Camo",
+                                            "GNB/DRK OT":  "Rampart/Dark Mind/Oblation/TBN|on your co-tank",
+                                            "DRK/GNB MT":  "Rampart/TBN",
+                                            "DRK/GNB OT":  "Rampart/Camo/HoC",
+                                            "GNB/PLD MT":  "Rampart/Camo",
+                                            "GNB/PLD OT":  "Rampart/Bulwark/Sheltron/Intervention|on your co-tank",
+                                            "PLD/GNB MT":  "Rampart/Sheltron",
+                                            "PLD/GNB OT":  "Rampart/Camo/HoC",
+                                            "PLD/DRK MT":  "Rampart/Sheltron",
+                                            "PLD/DRK OT":  "Rampart/Dark Mind/Oblation/TBN|on your co-tank",
+                                            "DRK/PLD MT":  "Rampart/TBN",
+                                            "DRK/PLD OT":  "Rampart/Bulwark/Sheltron"
+                                        }
+                          },
+                          {
+                              "Phase":  1,
+                              "Name":  "Powder Mark Trail 2",
+                              "Hit":  131,
+                              "Option":  "alt",
+                              "Cells":  {
+                                            "WAR/GNB MT":  "Holmgang",
+                                            "GNB/WAR MT":  "Bolide",
+                                            "WAR/PLD MT":  "Holmgang",
+                                            "PLD/WAR MT":  "Hallowed",
+                                            "WAR/DRK MT":  "Holmgang",
+                                            "DRK/WAR MT":  "Living Dead",
+                                            "GNB/DRK MT":  "Bolide",
+                                            "DRK/GNB MT":  "Living Dead",
+                                            "GNB/PLD MT":  "Bolide",
+                                            "PLD/GNB MT":  "Hallowed",
+                                            "PLD/DRK MT":  "Hallowed",
+                                            "DRK/PLD MT":  "Living Dead"
+                                        }
+                          },
+                          {
+                              "Phase":  1,
+                              "Name":  "Powder Mark Trail 2",
+                              "Hit":  131,
+                              "Option":  "standard",
+                              "Cells":  {
+                                            "WAR/GNB MT":  "Damnation@119|before Burnished Glory 2, so it covers that too/(Late) Rampart/Thrill/Bloodwhetting",
+                                            "WAR/GNB OT":  "Provoke",
+                                            "GNB/WAR MT":  "Great Nebula@119|before Burnished Glory 2, so it covers that too/(Late) Rampart/(Late) Camo/HoC",
+                                            "GNB/WAR OT":  "Provoke",
+                                            "WAR/PLD MT":  "Damnation@119|before Burnished Glory 2, so it covers that too/(Late) Rampart/Thrill/Bloodwhetting",
+                                            "WAR/PLD OT":  "Provoke/Intervention|on your co-tank",
+                                            "PLD/WAR MT":  "Guardian@119|before Burnished Glory 2, so it covers that too/(Late) Rampart/Bulwark/Sheltron",
+                                            "PLD/WAR OT":  "Provoke",
+                                            "WAR/DRK MT":  "Damnation@119|before Burnished Glory 2, so it covers that too/(Late) Rampart/Thrill/Bloodwhetting",
+                                            "WAR/DRK OT":  "Provoke/Oblation|on your co-tank/TBN|on your co-tank",
+                                            "DRK/WAR MT":  "Shadowed Vigil@119|before Burnished Glory 2, so it covers that too/(Late) Rampart/Dark Mind/TBN",
+                                            "DRK/WAR OT":  "Provoke",
+                                            "GNB/DRK MT":  "Great Nebula@119|before Burnished Glory 2, so it covers that too/(Late) Rampart/(Late) Camo/HoC",
+                                            "GNB/DRK OT":  "Provoke/Oblation|on your co-tank/TBN|on your co-tank",
+                                            "DRK/GNB MT":  "Shadowed Vigil@119|before Burnished Glory 2, so it covers that too/(Late) Rampart/Dark Mind/TBN",
+                                            "DRK/GNB OT":  "Provoke",
+                                            "GNB/PLD MT":  "Great Nebula@119|before Burnished Glory 2, so it covers that too/(Late) Rampart/(Late) Camo/HoC",
+                                            "GNB/PLD OT":  "Provoke/Intervention|on your co-tank",
+                                            "PLD/GNB MT":  "Guardian@119|before Burnished Glory 2, so it covers that too/(Late) Rampart/Bulwark/Sheltron",
+                                            "PLD/GNB OT":  "Provoke",
+                                            "PLD/DRK MT":  "Guardian@119|before Burnished Glory 2, so it covers that too/Bulwark/(Late) Rampart/Sheltron",
+                                            "PLD/DRK OT":  "Provoke/Oblation|on your co-tank/TBN|on your co-tank",
+                                            "DRK/PLD MT":  "Shadowed Vigil/Dark Mind/(Late) Rampart/TBN",
+                                            "DRK/PLD OT":  "Provoke/Intervention|on your co-tank"
+                                        }
+                          },
+                          {
+                              "Phase":  1,
+                              "Name":  "Burn Mark 2",
+                              "Hit":  147.3,
+                              "Option":  "alt",
+                              "Cells":  {
+                                            "WAR/GNB MT":  "Kitchen Sink",
+                                            "WAR/GNB OT":  "Kitchen Sink",
+                                            "GNB/WAR MT":  "Kitchen Sink",
+                                            "GNB/WAR OT":  "Kitchen Sink",
+                                            "WAR/PLD MT":  "Kitchen Sink",
+                                            "WAR/PLD OT":  "Kitchen Sink",
+                                            "PLD/WAR MT":  "Kitchen Sink",
+                                            "PLD/WAR OT":  "Kitchen Sink",
+                                            "WAR/DRK MT":  "Kitchen Sink",
+                                            "WAR/DRK OT":  "Kitchen Sink",
+                                            "DRK/WAR MT":  "Kitchen Sink",
+                                            "DRK/WAR OT":  "Kitchen Sink",
+                                            "GNB/DRK MT":  "Kitchen Sink",
+                                            "GNB/DRK OT":  "Kitchen Sink",
+                                            "DRK/GNB MT":  "Kitchen Sink",
+                                            "DRK/GNB OT":  "Kitchen Sink",
+                                            "GNB/PLD MT":  "Kitchen Sink",
+                                            "GNB/PLD OT":  "Kitchen Sink",
+                                            "PLD/GNB MT":  "Kitchen Sink",
+                                            "PLD/GNB OT":  "Kitchen Sink",
+                                            "PLD/DRK MT":  "Kitchen Sink",
+                                            "PLD/DRK OT":  "Kitchen Sink",
+                                            "DRK/PLD MT":  "Kitchen Sink",
+                                            "DRK/PLD OT":  "Kitchen Sink"
+                                        }
+                          },
+                          {
+                              "Phase":  1,
+                              "Name":  "Burn Mark 2",
+                              "Hit":  147.3,
+                              "Option":  "standard",
+                              "Cells":  {
+                                            "WAR/GNB MT":  "Rampart",
+                                            "WAR/GNB OT":  "Great Nebula/Rampart/Camo/HoC|on your co-tank",
+                                            "GNB/WAR MT":  "Rampart/Camo",
+                                            "GNB/WAR OT":  "Damnation/Rampart/Thrill/Nascent|on your co-tank",
+                                            "WAR/PLD MT":  "Rampart",
+                                            "WAR/PLD OT":  "Guardian/Rampart/Bulwark/Intervention|on your co-tank",
+                                            "PLD/WAR MT":  "Rampart/Sheltron",
+                                            "PLD/WAR OT":  "Damnation/Rampart/Thrill/Nascent|on your co-tank",
+                                            "WAR/DRK MT":  "Rampart",
+                                            "WAR/DRK OT":  "Shadowed Vigil/Rampart/Dark Mind/TBN|on your co-tank/Oblation|on your co-tank",
+                                            "DRK/WAR MT":  "Rampart/TBN",
+                                            "DRK/WAR OT":  "Damnation/Rampart/Thrill/Nascent|on your co-tank",
+                                            "GNB/DRK MT":  "Rampart/Camo",
+                                            "GNB/DRK OT":  "Shadowed Vigil/Rampart/Dark Mind/TBN|on your co-tank/Oblation|on your co-tank",
+                                            "DRK/GNB MT":  "Rampart/TBN",
+                                            "DRK/GNB OT":  "Great Nebula/Rampart/Camo/HoC|on your co-tank",
+                                            "GNB/PLD MT":  "Rampart/Camo",
+                                            "GNB/PLD OT":  "Guardian/Rampart/Bulwark/Intervention|on your co-tank",
+                                            "PLD/GNB MT":  "Rampart/Sheltron",
+                                            "PLD/GNB OT":  "Great Nebula/Rampart/Camo/HoC|on your co-tank",
+                                            "PLD/DRK MT":  "Rampart/Sheltron",
+                                            "PLD/DRK OT":  "Shadowed Vigil/Rampart/Dark Mind/TBN|on your co-tank/Oblation|on your co-tank",
+                                            "DRK/PLD MT":  "Rampart/TBN",
+                                            "DRK/PLD OT":  "Guardian/Rampart/Bulwark/Intervention|on your co-tank"
+                                        }
+                          },
+                          {
+                              "Phase":  2,
+                              "Name":  "Quadruple Slap",
+                              "Hit":  10.9,
+                              "Option":  null,
+                              "Cells":  {
+                                            "WAR/GNB OT":  "Bolide",
+                                            "GNB/WAR OT":  "Holmgang",
+                                            "WAR/PLD OT":  "Hallowed",
+                                            "PLD/WAR OT":  "Holmgang",
+                                            "WAR/DRK OT":  "Living Dead",
+                                            "DRK/WAR OT":  "Holmgang",
+                                            "GNB/DRK OT":  "Living Dead",
+                                            "DRK/GNB OT":  "Bolide",
+                                            "GNB/PLD OT":  "Hallowed",
+                                            "PLD/GNB OT":  "Bolide",
+                                            "PLD/DRK OT":  "Living Dead",
+                                            "DRK/PLD OT":  "Hallowed Ground"
+                                        }
+                          },
+                          {
+                              "Phase":  3,
+                              "Name":  "Black Halo",
+                              "Hit":  82.6,
+                              "Option":  null,
+                              "Cells":  {
+                                            "WAR/GNB MT":  "Kitchen Sink",
+                                            "WAR/GNB OT":  "HoC|on your co-tank",
+                                            "GNB/WAR MT":  "Kitchen Sink",
+                                            "GNB/WAR OT":  "Nascent|on your co-tank",
+                                            "WAR/PLD MT":  "Kitchen Sink",
+                                            "WAR/PLD OT":  "Intervention|on your co-tank",
+                                            "PLD/WAR MT":  "Kitchen Sink",
+                                            "PLD/WAR OT":  "Nascent|on your co-tank",
+                                            "WAR/DRK MT":  "Kitchen Sink",
+                                            "WAR/DRK OT":  "TBN|on your co-tank/Oblation|on your co-tank",
+                                            "DRK/WAR MT":  "Kitchen Sink",
+                                            "DRK/WAR OT":  "Nascent|on your co-tank",
+                                            "GNB/DRK MT":  "Bolide|only if you invulned a Powder Mark and the DRK isn\u0027t invulning Darkest Dance/Kitchen Sink",
+                                            "GNB/DRK OT":  "TBN|on your co-tank/Oblation|on your co-tank",
+                                            "DRK/GNB MT":  "Kitchen Sink",
+                                            "DRK/GNB OT":  "HoC|on your co-tank",
+                                            "GNB/PLD MT":  "Kitchen Sink",
+                                            "PLD/GNB MT":  "Kitchen Sink",
+                                            "PLD/DRK MT":  "Kitchen Sink",
+                                            "PLD/DRK OT":  "TBN|on your co-tank/Oblation|on your co-tank",
+                                            "DRK/PLD MT":  "Kitchen Sink",
+                                            "DRK/PLD OT":  "Intervention|on your co-tank"
+                                        }
+                          },
+                          {
+                              "Phase":  3,
+                              "Name":  "Darkest Dance",
+                              "Hit":  132.2,
+                              "Option":  null,
+                              "Cells":  {
+                                            "WAR/GNB OT":  "Bolide",
+                                            "GNB/WAR OT":  "Holmgang",
+                                            "WAR/PLD MT":  "Nascent|on your co-tank",
+                                            "WAR/PLD OT":  "Kitchen Sink",
+                                            "PLD/WAR MT":  "Intervention|on your co-tank",
+                                            "PLD/WAR OT":  "Kitchen Sink",
+                                            "WAR/DRK OT":  "Living Dead",
+                                            "DRK/WAR OT":  "Holmgang",
+                                            "GNB/DRK MT":  "HoC|on your co-tank",
+                                            "GNB/DRK OT":  "Kitchen Sink",
+                                            "DRK/GNB MT":  "TBN|on your co-tank",
+                                            "DRK/GNB OT":  "Kitchen Sink",
+                                            "GNB/PLD MT":  "HoC|on your co-tank",
+                                            "GNB/PLD OT":  "Kitchen Sink",
+                                            "PLD/GNB MT":  "Intervention|on your co-tank",
+                                            "PLD/GNB OT":  "Kitchen Sink",
+                                            "PLD/DRK MT":  "Intervention|on your co-tank",
+                                            "PLD/DRK OT":  "Kitchen Sink",
+                                            "DRK/PLD MT":  "TBN|on your co-tank",
+                                            "DRK/PLD OT":  "Kitchen Sink"
+                                        }
+                          },
+                          {
+                              "Phase":  4,
+                              "Name":  "Somber Dance",
+                              "Hit":  56.6,
+                              "Option":  null,
+                              "Cells":  {
+                                            "WAR/GNB MT":  "Holmgang",
+                                            "GNB/WAR MT":  "Bolide",
+                                            "WAR/PLD MT":  "Holmgang",
+                                            "PLD/WAR OT":  "Holmgang",
+                                            "WAR/DRK MT":  "Holmgang",
+                                            "DRK/WAR MT":  "Living Dead",
+                                            "GNB/DRK OT":  "Living Dead",
+                                            "DRK/GNB MT":  "Living Dead",
+                                            "GNB/PLD MT":  "Bolide",
+                                            "PLD/GNB OT":  "Bolide",
+                                            "PLD/DRK OT":  "Living Dead",
+                                            "DRK/PLD MT":  "Living Dead"
+                                        }
+                          },
+                          {
+                              "Phase":  4,
+                              "Name":  "7/1 Akh Morn 1",
+                              "Hit":  70.8,
+                              "Option":  "71",
+                              "Cells":  {
+                                            "WAR/GNB MT":  "Nascent|on your co-tank",
+                                            "WAR/GNB OT":  "Rampart@57.5|right after the 1st Somber Dance/Camo@57.5|right after the 1st Somber Dance/HoC@57.5|right after the 1st Somber Dance",
+                                            "GNB/WAR MT":  "HoC|on your co-tank",
+                                            "GNB/WAR OT":  "Rampart@57.5|right after the 1st Somber Dance/Bloodwhetting@57.5|right after the 1st Somber Dance",
+                                            "WAR/PLD MT":  "Nascent|on your co-tank",
+                                            "WAR/PLD OT":  "Rampart@57.5|right after the 1st Somber Dance/Bulwark@57.5|right after the 1st Somber Dance/Sheltron@57.5|right after the 1st Somber Dance",
+                                            "PLD/WAR MT":  "Rampart@57.5|right after the 1st Somber Dance/Bulwark@57.5|right after the 1st Somber Dance/Sheltron@57.5|right after the 1st Somber Dance",
+                                            "PLD/WAR OT":  "Nascent|on your co-tank",
+                                            "WAR/DRK MT":  "Nascent|on your co-tank",
+                                            "WAR/DRK OT":  "Rampart@57.5|right after the 1st Somber Dance/Dark Mind@57.5|right after the 1st Somber Dance/TBN@57.5|right after the 1st Somber Dance/Oblation@57.5|right after the 1st Somber Dance",
+                                            "DRK/WAR MT":  "Oblation|on your co-tank/TBN|on your co-tank",
+                                            "DRK/WAR OT":  "Rampart@57.5|right after the 1st Somber Dance/Bloodwhetting@57.5|right after the 1st Somber Dance",
+                                            "GNB/DRK MT":  "Rampart@57.5|right after the 1st Somber Dance/Camo@57.5|right after the 1st Somber Dance/HoC@57.5|right after the 1st Somber Dance",
+                                            "GNB/DRK OT":  "TBN|on your co-tank/Oblation|on your co-tank",
+                                            "DRK/GNB MT":  "TBN|on your co-tank/Oblation|on your co-tank",
+                                            "DRK/GNB OT":  "Rampart@57.5|right after the 1st Somber Dance/Camo@57.5|right after the 1st Somber Dance/HoC@57.5|right after the 1st Somber Dance",
+                                            "GNB/PLD MT":  "HoC|on your co-tank",
+                                            "GNB/PLD OT":  "Rampart@57.5|right after the 1st Somber Dance/Bulwark@57.5|right after the 1st Somber Dance/Sheltron@57.5|right after the 1st Somber Dance",
+                                            "PLD/GNB MT":  "Rampart@57.5|right after the 1st Somber Dance/Bulwark@57.5|right after the 1st Somber Dance/Sheltron@57.5|right after the 1st Somber Dance",
+                                            "PLD/GNB OT":  "HoC|on your co-tank",
+                                            "PLD/DRK MT":  "Rampart@57.5|right after the 1st Somber Dance/Sheltron@57.5|right after the 1st Somber Dance/Bulwark@57.5|right after the 1st Somber Dance",
+                                            "PLD/DRK OT":  "TBN|on your co-tank/Oblation|on your co-tank",
+                                            "DRK/PLD MT":  "TBN|on your co-tank/Oblation|on your co-tank",
+                                            "DRK/PLD OT":  "Rampart@57.5|right after the 1st Somber Dance/Sheltron@57.5|right after the 1st Somber Dance/Bulwark@57.5|right after the 1st Somber Dance"
+                                        }
+                          },
+                          {
+                              "Phase":  4,
+                              "Name":  "Hallowed Wings",
+                              "Hit":  138.3,
+                              "Option":  null,
+                              "Cells":  {
+                                            "WAR/GNB MT":  "Damnation/Thrill",
+                                            "WAR/GNB OT":  "Great Nebula",
+                                            "GNB/WAR MT":  "Great Nebula",
+                                            "GNB/WAR OT":  "Damnation/Thrill",
+                                            "WAR/PLD MT":  "Damnation/Thrill",
+                                            "WAR/PLD OT":  "Guardian",
+                                            "PLD/WAR MT":  "Guardian",
+                                            "PLD/WAR OT":  "Damnation/Thrill",
+                                            "WAR/DRK MT":  "Damnation/Thrill",
+                                            "WAR/DRK OT":  "Shadowed Vigil/Dark Mind",
+                                            "DRK/WAR MT":  "Shadowed Vigil/Dark Mind",
+                                            "DRK/WAR OT":  "Damnation/Thrill",
+                                            "GNB/DRK MT":  "Great Nebula",
+                                            "GNB/DRK OT":  "Shadowed Vigil/Dark Mind",
+                                            "DRK/GNB MT":  "Shadowed Vigil/Dark Mind",
+                                            "DRK/GNB OT":  "Great Nebula",
+                                            "GNB/PLD MT":  "Great Nebula",
+                                            "GNB/PLD OT":  "Guardian",
+                                            "PLD/GNB MT":  "Guardian",
+                                            "PLD/GNB OT":  "Great Nebula",
+                                            "PLD/DRK MT":  "Guardian",
+                                            "PLD/DRK OT":  "Shadowed Vigil/Dark Mind",
+                                            "DRK/PLD MT":  "Shadowed Vigil/Dark Mind",
+                                            "DRK/PLD OT":  "Guardian"
+                                        }
+                          },
+                          {
+                              "Phase":  4,
+                              "Name":  "7/1 Akh Morn 2",
+                              "Hit":  153.2,
+                              "Option":  "71",
+                              "Cells":  {
+                                            "WAR/GNB MT":  "Rampart/Bloodwhetting",
+                                            "WAR/GNB OT":  "HoC|on your co-tank",
+                                            "GNB/WAR MT":  "Rampart/Camo/HoC",
+                                            "GNB/WAR OT":  "Nascent|on your co-tank",
+                                            "WAR/PLD MT":  "Rampart/Bloodwhetting",
+                                            "WAR/PLD OT":  "Intervention|on your co-tank",
+                                            "PLD/WAR MT":  "Intervention|on your co-tank",
+                                            "PLD/WAR OT":  "Rampart/Bloodwhetting",
+                                            "WAR/DRK MT":  "Rampart/Bloodwhetting",
+                                            "WAR/DRK OT":  "TBN|on your co-tank/Oblation|on your co-tank",
+                                            "DRK/WAR MT":  "Rampart/Oblation/TBN",
+                                            "DRK/WAR OT":  "Nascent|on your co-tank",
+                                            "GNB/DRK MT":  "HoC|on your co-tank",
+                                            "GNB/DRK OT":  "Rampart/TBN/Oblation",
+                                            "DRK/GNB MT":  "Rampart/TBN/Oblation",
+                                            "DRK/GNB OT":  "HoC|on your co-tank",
+                                            "GNB/PLD MT":  "Rampart/Camo/HoC",
+                                            "GNB/PLD OT":  "Intervention|on your co-tank",
+                                            "PLD/GNB MT":  "Intervention|on your co-tank",
+                                            "PLD/GNB OT":  "Rampart/Camo/HoC",
+                                            "PLD/DRK MT":  "Intervention|on your co-tank",
+                                            "PLD/DRK OT":  "Rampart/TBN/Oblation",
+                                            "DRK/PLD MT":  "Rampart/TBN/Oblation",
+                                            "DRK/PLD OT":  "Intervention|on your co-tank"
+                                        }
+                          },
+                          {
+                              "Phase":  5,
+                              "Name":  "Wings Dark and Light 1",
+                              "Hit":  56.8,
+                              "Option":  null,
+                              "Cells":  {
+                                            "WAR/GNB MT":  "Holmgang/Nascent@57.6|on your co-tank, 2nd hit",
+                                            "WAR/GNB OT":  "Kitchen Sink",
+                                            "GNB/WAR MT":  "Kitchen Sink",
+                                            "GNB/WAR OT":  "Holmgang/Nascent@57.6|on your co-tank, 2nd hit",
+                                            "WAR/PLD MT":  "Holmgang/Nascent@57.6|on your co-tank, 2nd hit",
+                                            "WAR/PLD OT":  "Kitchen Sink",
+                                            "PLD/WAR MT":  "Kitchen Sink",
+                                            "PLD/WAR OT":  "Holmgang/Nascent@57.6|on your co-tank, 2nd hit",
+                                            "WAR/DRK MT":  "Holmgang/Nascent@57.6|on your co-tank, 2nd hit",
+                                            "WAR/DRK OT":  "Kitchen Sink/TBN@57.6|2nd hit",
+                                            "DRK/WAR MT":  "Kitchen Sink/TBN@57.6|2nd hit",
+                                            "DRK/WAR OT":  "Holmgang/Nascent@57.6|on your co-tank, 2nd hit",
+                                            "GNB/DRK MT":  "Bolide/HoC@57.6|on your co-tank, 2nd hit",
+                                            "GNB/DRK OT":  "Kitchen Sink/TBN@57.6|2nd hit",
+                                            "DRK/GNB MT":  "Kitchen Sink/TBN@57.6|2nd hit",
+                                            "DRK/GNB OT":  "Bolide/HoC@57.6|on your co-tank, 2nd hit",
+                                            "GNB/PLD MT":  "Kitchen Sink",
+                                            "GNB/PLD OT":  "Hallowed Ground/Intervention@57.6|on your co-tank, 2nd hit",
+                                            "PLD/GNB MT":  "Hallowed Ground/Intervention@57.6|on your co-tank, 2nd hit",
+                                            "PLD/GNB OT":  "Kitchen Sink",
+                                            "PLD/DRK MT":  "Hallowed/Intervention@57.6|on your co-tank, 2nd hit",
+                                            "PLD/DRK OT":  "Kitchen Sink/TBN@57.6|2nd hit",
+                                            "DRK/PLD MT":  "Kitchen Sink/TBN@57.6|2nd hit",
+                                            "DRK/PLD OT":  "Hallowed/Intervention@57.6|on your co-tank, 2nd hit"
+                                        }
+                          },
+                          {
+                              "Phase":  5,
+                              "Name":  "Wings Dark and Light 2",
+                              "Hit":  174.3,
+                              "Option":  null,
+                              "Cells":  {
+                                            "WAR/GNB MT":  "Kitchen Sink",
+                                            "WAR/GNB OT":  "Bolide/HoC@175|on your co-tank, 2nd hit",
+                                            "GNB/WAR MT":  "Bolide/HoC@175|on your co-tank, 2nd hit",
+                                            "GNB/WAR OT":  "Kitchen Sink",
+                                            "WAR/PLD MT":  "Kitchen Sink",
+                                            "WAR/PLD OT":  "Hallowed/Intervention@175|on your co-tank, 2nd hit",
+                                            "PLD/WAR MT":  "Hallowed/Intervention@175|on your co-tank, 2nd hit",
+                                            "PLD/WAR OT":  "Kitchen Sink",
+                                            "WAR/DRK MT":  "Kitchen Sink",
+                                            "WAR/DRK OT":  "Living Dead/TBN@175|on your co-tank, 2nd hit/Oblation@175|on your co-tank, 2nd hit",
+                                            "DRK/WAR MT":  "Living Dead/TBN@175|on your co-tank, 2nd hit/Oblation@175|on your co-tank, 2nd hit",
+                                            "DRK/WAR OT":  "Kitchen Sink",
+                                            "GNB/DRK MT":  "Kitchen Sink",
+                                            "GNB/DRK OT":  "Living Dead/TBN@175|on your co-tank, 2nd hit/Oblation@175|on your co-tank, 2nd hit",
+                                            "DRK/GNB MT":  "Living Dead/TBN@175|on your co-tank, 2nd hit/Oblation@175|on your co-tank, 2nd hit",
+                                            "DRK/GNB OT":  "Kitchen Sink",
+                                            "GNB/PLD MT":  "Bolide/HoC@175|on your co-tank, 2nd hit",
+                                            "GNB/PLD OT":  "Kitchen Sink",
+                                            "PLD/GNB MT":  "Kitchen Sink",
+                                            "PLD/GNB OT":  "Bolide/HoC@175|on your co-tank, 2nd hit",
+                                            "PLD/DRK MT":  "Kitchen Sink",
+                                            "PLD/DRK OT":  "Living Dead/TBN@175|on your co-tank, 2nd hit/Oblation@175|on your co-tank, 2nd hit",
+                                            "DRK/PLD MT":  "Living Dead/TBN@175|on your co-tank, 2nd hit/Oblation@175|on your co-tank, 2nd hit",
+                                            "DRK/PLD OT":  "Kitchen Sink"
+                                        }
+                          }
+                      ]
+}

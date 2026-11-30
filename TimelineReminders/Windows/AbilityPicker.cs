@@ -51,6 +51,29 @@ public static class GameData
         return usable;
     }
 
+    private static readonly Dictionary<(string Name, string Job), uint> IdByName = new();
+
+    // The player ability with this English name that a job can use (0 if none)
+    public static uint ActionIdFor(string englishName, string jobAbbr)
+    {
+        if (IdByName.TryGetValue((englishName, jobAbbr), out var cached))
+            return cached;
+
+        uint found = 0;
+        foreach (var row in Plugin.DataManager.GetExcelSheet<LAction>(Dalamud.Game.ClientLanguage.English))
+        {
+            if (row.IsPvP || !row.Name.ToString().Equals(englishName, StringComparison.OrdinalIgnoreCase))
+                continue;
+            if (AbilityPicker.UsableBy(row, jobAbbr))
+            {
+                found = row.RowId;
+                break;
+            }
+        }
+        IdByName[(englishName, jobAbbr)] = found;
+        return found;
+    }
+
     public static uint? ActionIcon(uint id)
     {
         if (id == 0)

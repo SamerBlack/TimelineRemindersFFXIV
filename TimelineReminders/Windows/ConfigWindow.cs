@@ -403,6 +403,208 @@ public class ConfigWindow : Window, IDisposable
                 : 0;
             ImGui.OpenPopup("NewPreset");
         }
+
+        ImGui.SameLine();
+        if (ImGui.Button("Premade plan"))
+        {
+            var playerJob = Plugin.PlayerState.IsLoaded && Plugin.PlayerState.ClassJob.IsValid
+                ? Plugin.PlayerState.ClassJob.Value.Abbreviation.ToString()
+                : "WAR";
+            premadeJob = playerJob;
+            premadeSlot = PremadePlans.SlotsFor(playerJob).Select(s => s.Key).FirstOrDefault() ?? "T1";
+            if (!PremadePlans.JobsFor(premadeSlot).Contains(premadeJob))
+                premadeJob = PremadePlans.JobsFor(premadeSlot)[0];
+            premadeConfirm = false;
+            premadeStatus = string.Empty;
+            premadeMainTank = premadeSlot != "T2";
+            ImGui.OpenPopup("PremadePlan");
+        }
+        if (ImGui.IsItemHovered())
+            ImGui.SetTooltip("Start from a mitigation plan that comes with the plugin (e.g. FRU - FMBG)");
+        DrawPremadePopup(scale);
+    }
+
+    // "Premade plan" popup: pick a plan, your slot and job, and get a ready-made preset
+    private int premadeIndex;
+    private string premadeSlot = "T1";
+    private string premadeJob = "WAR";
+    private bool premadeConfirm;
+    private string premadeStatus = string.Empty;
+    private string premadeCoTank = string.Empty;
+    private bool premadeMainTank = true;
+    private bool premadeAltInvuln;
+    private bool premadeSevenOne;
+
+    private void DrawPremadePopup(float scale)
+    {
+        using var popup = ImRaii.Popup("PremadePlan");
+        if (!popup.Success)
+            return;
+
+        var plans = PremadePlans.All();
+        if (plans.Count == 0)
+        {
+            ImGui.TextDisabled("No premade plans found.");
+            return;
+        }
+        premadeIndex = Math.Clamp(premadeIndex, 0, plans.Count - 1);
+
+        void Label(string text)
+        {
+            ImGui.AlignTextToFramePadding();
+            ImGui.Text(text);
+            ImGui.SameLine(90 * scale);
+            ImGui.SetNextItemWidth(220 * scale);
+        }
+
+        Label("Plan");
+        using (var combo = ImRaii.Combo("##premadePlan", plans[premadeIndex].Name))
+        {
+            if (combo.Success)
+            {
+                for (var i = 0; i < plans.Count; i++)
+                {
+                    if (ImGui.Selectable($"{plans[i].Name}##plan{i}", i == premadeIndex))
+                    {
+                        premadeIndex = i;
+                        premadeConfirm = false;
+                    }
+                }
+            }
+        }
+
+        Label("Your slot");
+        var slotLabel = PremadePlans.Slots.FirstOrDefault(s => s.Key == premadeSlot).Label ?? premadeSlot;
+        using (var combo = ImRaii.Combo("##premadeSlot", slotLabel))
+        {
+            if (combo.Success)
+            {
+                foreach (var (key, label) in PremadePlans.Slots)
+                {
+                    if (ImGui.Selectable(label, key == premadeSlot))
+                    {
+                        premadeSlot = key;
+                        premadeMainTank = key != "T2";   // Tank 1 usually main tanks
+                        if (!PremadePlans.JobsFor(key).Contains(premadeJob))
+                            premadeJob = PremadePlans.JobsFor(key)[0];
+                        premadeConfirm = false;
+                    }
+                }
+            }
+        }
+
+        Label("Your job");
+        using (var combo = ImRaii.Combo("##premadeJob", premadeJob))
+        {
+            if (combo.Success)
+            {
+                foreach (var abbr in PremadePlans.JobsFor(premadeSlot))
+                {
+                    if (ImGui.Selectable(abbr, abbr == premadeJob))
+                    {
+                        premadeJob = abbr;
+                        premadeConfirm = false;
+                    }
+                }
+            }
+        }
+
+        var plan = plans[premadeIndex];
+
+        // Tanks: personal cooldowns depend on the co-tank's job and who's main tank
+        PremadePlans.TankChoice? tankChoice = null;
+        var isTank = premadeSlot is "T1" or "T2";
+        var coTanks = isTank ? PremadePlans.CoTanksFor(plan, premadeJob).ToList() : new List<string>();
+        if (coTanks.Count > 0)
+        {
+            if (!coTanks.Contains(premadeCoTank))
+                premadeCoTank = coTanks[0];
+
+            Label("Co-tank");
+            using (var combo = ImRaii.Combo("##premadeCoTank", premadeCoTank))
+            {
+                if (combo.Success)
+                {
+                    foreach (var abbr in coTanks)
+                    {
+                        if (ImGui.Selectable(abbr, abbr == premadeCoTank))
+                            premadeCoTank = abbr;
+                    }
+                }
+            }
+
+            ImGui.AlignTextToFramePadding();
+            ImGui.Text("You are");
+            ImGui.SameLine(90 * scale);
+            if (ImGui.RadioButton("Main tank", premadeMainTank))
+                premadeMainTank = true;
+            ImGui.SameLine();
+            if (ImGui.RadioButton("Off tank", !premadeMainTank))
+                premadeMainTank = false;
+
+            ImGui.Checkbox("P1: alternative invulns", ref premadeAltInvuln);
+            if (ImGui.IsItemHovered())
+                ImGui.SetTooltip("The sheet's other P1 plan: the invulns go on the other Powder Mark Trail");
+            ImGui.Checkbox("P4: 7/1 Akh Morn", ref premadeSevenOne);
+            if (ImGui.IsItemHovered())
+                ImGui.SetTooltip("Adds the mits for 7/1 Akh Morn (the sheet's first choice for each tank).\n" +
+                                 "Discuss with your co-tank who takes which one.");
+
+            tankChoice = new PremadePlans.TankChoice(premadeCoTank, premadeMainTank, premadeAltInvuln, premadeSevenOne);
+        }
+        else if (isTank)
+        {
+            ImGui.TextDisabled("This plan has no personal cooldowns for this tank.");
+        }
+
+        var (dutyId, territoryId, dutyName) = PremadePlans.DutyOf(plan);
+        var jobId = GetJobs().FirstOrDefault(j => j.Abbr == premadeJob).Id;
+        var existing = configuration.Presets.FindIndex(p => p.DutyId == dutyId && p.TerritoryId == territoryId && p.JobId == jobId);
+
+        ImGui.Spacing();
+        if (dutyId == 0)
+        {
+            ImGui.TextColored(new Vector4(1f, 0.4f, 0.4f, 1f), $"Couldn't find the duty \"{plan.DutyName}\" in the game data.");
+            return;
+        }
+        ImGui.TextDisabled($"{dutyName} - {premadeJob}");
+        if (existing >= 0)
+            ImGui.TextColored(new Vector4(1f, 0.8f, 0.3f, 1f),
+                "You already have a preset for this fight and job.\nUsing the plan replaces its phases, boss abilities and reminders.");
+
+        var buttonText = existing < 0 ? "Create preset" : premadeConfirm ? "Click again to replace it" : "Replace my preset";
+        if (ImGui.Button(buttonText))
+        {
+            if (existing >= 0 && !premadeConfirm)
+            {
+                premadeConfirm = true;
+            }
+            else
+            {
+                Preset preset;
+                if (existing >= 0)
+                {
+                    preset = configuration.Presets[existing];
+                }
+                else
+                {
+                    preset = new Preset { TerritoryId = territoryId, DutyId = dutyId, JobId = jobId, FightName = dutyName };
+                    configuration.Presets.Add(preset);
+                    existing = configuration.Presets.Count - 1;
+                }
+
+                var count = PremadePlans.Apply(plan, preset, premadeSlot, premadeJob, tankChoice);
+                selected = existing;
+                confirmDelete = false;
+                premadeConfirm = false;
+                dirty = true;
+                premadeStatus = $"Made {count} reminders for {slotLabel} ({premadeJob}).";
+                ImGui.CloseCurrentPopup();
+            }
+        }
+        ImGui.SameLine();
+        if (ImGui.Button("Cancel"))
+            ImGui.CloseCurrentPopup();
     }
 
     private void DrawPresetEditor(Preset preset, float scale)
