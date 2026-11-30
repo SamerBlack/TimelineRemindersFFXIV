@@ -169,6 +169,77 @@ public class TimelineView
         return dirty;
     }
 
+    // Removes a phase with its reminders and boss abilities. If it was the first, the next one starts on the pull.
+    private void DeletePhase(Preset preset, int index)
+    {
+        var phases = preset.EnsurePhases();
+        if (phases.Count < 2 || index < 0 || index >= phases.Count)
+            return;
+
+        var removed = phases[index];
+        preset.Entries.RemoveAll(e => preset.PhaseIndexOf(e) == index);
+        preset.BossCasts.RemoveAll(c => c.PhaseId == removed.Id);
+        phases.RemoveAt(index);
+        if (index == 0)
+            phases[0].Trigger = new PhaseTrigger { Kind = TriggerKind.Pull };
+
+        shownPhase = Math.Clamp(index - 1, 0, phases.Count - 1);
+        confirmDeletePhase = false;
+    }
+
+    // Right-click menu on a phase tab: rename or delete it
+    private string renameBuffer = string.Empty;
+    private int confirmDeleteFromMenu = -1;
+
+    private bool DrawPhaseTabMenu(Preset preset, List<Phase> phases, int index)
+    {
+        var dirty = false;
+        if (ImGui.BeginPopupContextItem($"##phaseMenu{index}"))
+        {
+            if (ImGui.IsWindowAppearing())
+            {
+                renameBuffer = phases[index].Name;
+                confirmDeleteFromMenu = -1;
+            }
+
+            ImGui.TextDisabled($"P{index + 1}");
+            ImGui.SetNextItemWidth(200 * Dalamud.Interface.Utility.ImGuiHelpers.GlobalScale);
+            if (ImGui.InputText("Name##renamePhase", ref renameBuffer, 48, ImGuiInputTextFlags.EnterReturnsTrue))
+            {
+                phases[index].Name = renameBuffer.Trim().Length > 0 ? renameBuffer.Trim() : phases[index].Name;
+                dirty = true;
+                ImGui.CloseCurrentPopup();
+            }
+            if (ImGui.Button("Rename"))
+            {
+                phases[index].Name = renameBuffer.Trim().Length > 0 ? renameBuffer.Trim() : phases[index].Name;
+                dirty = true;
+                ImGui.CloseCurrentPopup();
+            }
+
+            if (phases.Count > 1)
+            {
+                ImGui.SameLine();
+                var count = preset.Entries.Count(e => preset.PhaseIndexOf(e) == index);
+                if (ImGui.Button(confirmDeleteFromMenu == index ? $"Click again to delete it and {count} reminder(s)" : "Delete phase"))
+                {
+                    if (confirmDeleteFromMenu == index)
+                    {
+                        DeletePhase(preset, index);
+                        dirty = true;
+                        ImGui.CloseCurrentPopup();
+                    }
+                    else
+                    {
+                        confirmDeleteFromMenu = index;
+                    }
+                }
+            }
+            ImGui.EndPopup();
+        }
+        return dirty;
+    }
+
     // Phase tabs, "+ Add phase", and the settings of the phase being shown
     private bool DrawPhaseBar(Preset preset, List<Phase> phases, float scale)
     {
@@ -200,6 +271,10 @@ public class TimelineView
                     confirmDeletePhase = false;
                 }
             }
+            if (ImGui.IsItemHovered())
+                ImGui.SetTooltip("Right-click to rename or delete this phase");
+            if (DrawPhaseTabMenu(preset, phases, i))
+                dirty = true;
             ImGui.SameLine();
         }
 
@@ -312,7 +387,7 @@ public class TimelineView
                 ImGui.SetTooltip("Choose this phase's trigger from something the fight recorder saw");
         }
 
-        if (shownPhase > 0)
+        if (phases.Count > 1)
         {
             // Every reminder in the phase, including other jobs' ones hidden in an "Any job" preset
             var count = preset.Entries.Count(e => preset.PhaseIndexOf(e) == shownPhase);
@@ -323,11 +398,7 @@ public class TimelineView
             {
                 if (confirmDeletePhase)
                 {
-                    var removed = phase;
-                    preset.Entries.RemoveAll(e => preset.PhaseIndexOf(e) == shownPhase);
-                    phases.Remove(removed);
-                    shownPhase = Math.Max(0, shownPhase - 1);
-                    confirmDeletePhase = false;
+                    DeletePhase(preset, shownPhase);
                     dirty = true;
                 }
                 else
@@ -335,6 +406,8 @@ public class TimelineView
                     confirmDeletePhase = true;
                 }
             }
+            if (ImGui.IsItemHovered() && shownPhase == 0)
+                ImGui.SetTooltip("P2 becomes the first phase and starts on the pull");
         }
 
         ImGui.Separator();

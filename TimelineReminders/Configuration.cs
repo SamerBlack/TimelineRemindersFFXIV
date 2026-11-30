@@ -136,7 +136,31 @@ public class Preset
     // ClassJob row ID. 0 = any job
     public uint JobId { get; set; }
 
+    // The preset's name in the list (starts as the fight's name; can be renamed)
     public string FightName { get; set; } = string.Empty;
+
+    // Not used in fights: a copy kept aside. Only one preset per fight and job is used at a time.
+    public bool Inactive { get; set; }
+
+    // A full, separate copy (its phases get new IDs, and its reminders and boss abilities follow them)
+    public Preset Copy()
+    {
+        var json = Newtonsoft.Json.JsonConvert.SerializeObject(this);
+        var copy = Newtonsoft.Json.JsonConvert.DeserializeObject<Preset>(json)!;
+
+        var newIds = new Dictionary<Guid, Guid>();
+        foreach (var phase in copy.Phases)
+        {
+            var id = Guid.NewGuid();
+            newIds[phase.Id] = id;
+            phase.Id = id;
+        }
+        foreach (var entry in copy.Entries)
+            entry.PhaseId = newIds.GetValueOrDefault(entry.PhaseId, entry.PhaseId);
+        foreach (var cast in copy.BossCasts)
+            cast.PhaseId = newIds.GetValueOrDefault(cast.PhaseId, cast.PhaseId);
+        return copy;
+    }
 
     public List<MitigationEntry> Entries { get; set; } = new();
 

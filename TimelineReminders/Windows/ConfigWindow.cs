@@ -120,7 +120,7 @@ public class ConfigWindow : Window, IDisposable
             return;
 
         var match = configuration.Presets.FindIndex(p =>
-            p.TerritoryId == current.TerritoryId && p.DutyId == current.DutyId && p.JobId == job);
+            p.TerritoryId == current.TerritoryId && p.DutyId == current.DutyId && p.JobId == job && !p.Inactive);
         if (match >= 0)
         {
             selected = match;
@@ -559,7 +559,7 @@ public class ConfigWindow : Window, IDisposable
 
         var (dutyId, territoryId, dutyName) = PremadePlans.DutyOf(plan);
         var jobId = GetJobs().FirstOrDefault(j => j.Abbr == premadeJob).Id;
-        var existing = configuration.Presets.FindIndex(p => p.DutyId == dutyId && p.TerritoryId == territoryId && p.JobId == jobId);
+        var existing = configuration.Presets.FindIndex(p => p.DutyId == dutyId && p.TerritoryId == territoryId && p.JobId == jobId && !p.Inactive);
 
         ImGui.Spacing();
         if (dutyId == 0)
@@ -607,10 +607,64 @@ public class ConfigWindow : Window, IDisposable
             ImGui.CloseCurrentPopup();
     }
 
+    // Rename the preset, copy it, and choose whether it's the one used in fights
+    private void DrawNameAndCopy(Preset preset, float scale)
+    {
+        ImGui.AlignTextToFramePadding();
+        ImGui.Text("Name");
+        ImGui.SameLine();
+        var name = preset.FightName;
+        ImGui.SetNextItemWidth(300 * scale);
+        if (ImGui.InputText("##presetName", ref name, 80))
+        {
+            preset.FightName = name;
+            dirty = true;
+        }
+
+        ImGui.SameLine();
+        if (ImGui.Button("Make a copy"))
+        {
+            var copy = preset.Copy();
+            copy.FightName = $"{preset.FightName} (copy)";
+            copy.Inactive = true;   // the original stays the one used in fights
+            configuration.Presets.Insert(selected + 1, copy);
+            selected++;
+            confirmDelete = false;
+            dirty = true;
+        }
+        if (ImGui.IsItemHovered())
+            ImGui.SetTooltip("Copies everything: phases, triggers, reminders and boss abilities.\n" +
+                             "Edit the copy freely; the original stays the one used in fights.");
+
+        // Several presets for the same fight and job: pick the one the fight uses
+        var siblings = configuration.Presets.Where(p => p != preset && SameSlot(p, preset)).ToList();
+        if (siblings.Count > 0 || preset.Inactive)
+        {
+            ImGui.SameLine();
+            var used = !preset.Inactive;
+            if (ImGui.Checkbox("Use in fights", ref used))
+            {
+                preset.Inactive = !used;
+                if (used)
+                    foreach (var other in siblings)
+                        other.Inactive = true;
+                dirty = true;
+            }
+            if (ImGui.IsItemHovered())
+                ImGui.SetTooltip("You have more than one preset for this fight and job.\n" +
+                                 "Only the one ticked here gives reminders in the fight.");
+        }
+    }
+
+    // Same fight and job (so only one of them can be used in fights)
+    private static bool SameSlot(Preset a, Preset b) =>
+        a.TerritoryId == b.TerritoryId && a.DutyId == b.DutyId && a.JobId == b.JobId;
+
     private void DrawPresetEditor(Preset preset, float scale)
     {
         // (The timeline offset is now set per phase, on the Timeline tab.)
 
+        DrawNameAndCopy(preset, scale);
         DrawDutyChoice(preset, scale);
 
         // Which level this plan is for: decides which abilities and ranks are offered
@@ -1000,6 +1054,6 @@ public class ConfigWindow : Window, IDisposable
     private static string PresetLabel(Preset p)
     {
         var fight = string.IsNullOrEmpty(p.FightName) ? "Any zone" : p.FightName;
-        return $"{fight} - {JobAbbr(p.JobId)}";
+        return p.Inactive ? $"{fight} - {JobAbbr(p.JobId)} (not used)" : $"{fight} - {JobAbbr(p.JobId)}";
     }
 }

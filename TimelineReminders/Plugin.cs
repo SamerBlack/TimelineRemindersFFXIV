@@ -268,6 +268,9 @@ public sealed class Plugin : IDalamudPlugin
         var bestScore = -1;
         foreach (var p in Configuration.Presets)
         {
+            // Copies kept aside aren't used in fights
+            if (p.Inactive) continue;
+
             // Same zone and same duty (so Savage and Normal plans stay apart)
             var zoneExact = Duty.IsHere(p);
             if (p.TerritoryId != 0 && !zoneExact) continue;
