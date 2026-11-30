@@ -28,6 +28,9 @@ public static class PremadePlans
 
         // How far into the phase the trigger happens, so the clock still matches the reference log
         public double Offset { get; set; }
+
+        // When the phase's enrage hits (0 = none known)
+        public double Enrage { get; set; }
     }
 
     public sealed class Mechanic
@@ -36,6 +39,11 @@ public static class PremadePlans
         public string Name { get; set; } = string.Empty;
         public double Hit { get; set; }           // seconds into the phase
         public string? Option { get; set; }       // tank rows: "standard"/"alt" (P1 invulns), "71" (7/1 Akh Morn)
+
+        // Tank rows split by job priority instead of main/off tank: the tank whose job comes first
+        // in this list takes the "First" column, the other one the "Second"
+        public List<string>? Priority { get; set; }
+
         public Dictionary<string, string> Cells { get; set; } = new();
     }
 
@@ -184,12 +192,28 @@ public static class PremadePlans
         ["Horo"] = Any("Horoscope"),
         ["Physis"] = Any("Physis"),
         ["Equilibrium"] = Any("Equilibrium"),
+
+        // Generic tank cooldowns ("Omnitank" sheets), one per tank job
+        ["Invuln"] = new() { ["WAR"] = "Holmgang", ["PLD"] = "Hallowed Ground", ["DRK"] = "Living Dead", ["GNB"] = "Superbolide" },
+        ["40%"] = new() { ["WAR"] = "Vengeance", ["PLD"] = "Sentinel", ["DRK"] = "Shadow Wall", ["GNB"] = "Nebula" },
+        ["90s"] = new() { ["WAR"] = "Thrill of Battle", ["PLD"] = "Bulwark", ["DRK"] = "Dark Mind", ["GNB"] = "Camouflage" },
+        ["Short Mit"] = new() { ["WAR"] = "Raw Intuition", ["PLD"] = "Sheltron", ["DRK"] = "The Blackest Night", ["GNB"] = "Heart of Stone" },
+        ["Buddy"] = new() { ["WAR"] = "Nascent Flash", ["PLD"] = "Intervention", ["DRK"] = "The Blackest Night", ["GNB"] = "Heart of Stone" },
     };
 
     // Codes that are only a note (no ability), shown as text
     private static readonly HashSet<string> TextOnly = new(StringComparer.OrdinalIgnoreCase)
     {
-        "Tank LB", "Healer LB", "Kitchen Sink", "Everything", "Buddy Mit", "Personals M1", "Personals M2",
+        "Tank LB", "Healer LB", "Everything", "Buddy Mit", "Personals M1", "Personals M2", "Assist Tanks",
+    };
+
+    // "Kitchen Sink": every personal mitigation the tank has, used on themselves (not the invuln)
+    private static readonly Dictionary<string, string[]> KitchenSink = new()
+    {
+        ["WAR"] = new[] { "Rampart", "Vengeance", "Thrill of Battle", "Raw Intuition" },
+        ["PLD"] = new[] { "Rampart", "Sentinel", "Bulwark", "Sheltron" },
+        ["DRK"] = new[] { "Rampart", "Shadow Wall", "Dark Mind", "The Blackest Night", "Oblation" },
+        ["GNB"] = new[] { "Rampart", "Nebula", "Camouflage", "Heart of Stone" },
     };
 
     // Short labels for codes whose ability name doesn't say what to do
@@ -203,19 +227,30 @@ public static class PremadePlans
         ["Buddy Mit"] = "Buddy mit on your co-tank",
         ["Personals M1"] = "Personal mits on Melee 1",
         ["Personals M2"] = "Personal mits on Melee 2",
+        ["Assist Tanks"] = "Help the tanks",
     };
 
     // Does the plan have tank rows with this option? ("alt", "71")
     public static bool HasOption(Plan plan, string option) => plan.TankMechanics.Any(m => m.Option == option);
 
     // The tank jobs a plan has personal cooldowns for, as a co-tank of `job`
-    public static IEnumerable<string> CoTanksFor(Plan plan, string job) =>
-        plan.TankMechanics.SelectMany(m => m.Cells.Keys)
+    public static IEnumerable<string> CoTanksFor(Plan plan, string job)
+    {
+        if (!Tanks.Contains(job))
+            return Enumerable.Empty<string>();
+
+        // Generic tank sheets (main/off tank or priority columns) work with any co-tank
+        var keys = plan.TankMechanics.SelectMany(m => m.Cells.Keys).ToList();
+        if (keys.Any(k => !k.Contains('/')))
+            return Tanks.OrderBy(j => j);
+
+        return keys
             .Select(k => k.Split(' ')[0].Split('/'))
             .Where(p => p.Length == 2 && (p[0] == job || p[1] == job))
             .Select(p => p[0] == job ? p[1] : p[0])
             .Distinct()
             .OrderBy(j => j);
+    }
 
     private static Dictionary<string, string> Any(string name) => new() { ["*"] = name };
 
@@ -273,6 +308,7 @@ public static class PremadePlans
             Name = p.Name,
             LengthSeconds = p.Length,
             OffsetSeconds = p.Offset,
+            EnrageSeconds = p.Enrage,
             Trigger = i == 0
                 ? new PhaseTrigger { Kind = TriggerKind.Pull }
                 : p.CastId != 0
@@ -318,7 +354,7 @@ public static class PremadePlans
                 .Select(m => new Mechanic
                 {
                     Phase = m.Phase, Name = m.Name, Hit = m.Hit,
-                    Cells = m.Cells.TryGetValue(tankKey, out var cell) ? new() { [slot] = cell } : new(),
+                    Cells = TankCell(m, tankKey, jobAbbr, tank!) is { } cell ? new() { [slot] = cell } : new(),
                 });
 
         foreach (var mechanic in plan.Mechanics.Concat(tankRows).OrderBy(m => m.Phase).ThenBy(m => m.Hit))
@@ -332,9 +368,51 @@ public static class PremadePlans
                 if (!mechanic.Cells.TryGetValue(column, out var cell))
                     continue;
 
-                foreach (var (code, time, hint) in Parse(cell, mechanic.Hit))
+                foreach (var (fullCode, time, hint) in Parse(cell, mechanic.Hit))
                 {
+                    // "Party Mit~GNB,DRK": only for those jobs
+                    var code = fullCode;
+                    var tilde = code.IndexOf('~');
+                    if (tilde >= 0)
+                    {
+                        var jobs = code[(tilde + 1)..].Split(',', StringSplitOptions.TrimEntries);
+                        code = code[..tilde].Trim();
+                        if (!jobs.Contains(jobAbbr, StringComparer.OrdinalIgnoreCase))
+                            continue;
+                    }
+
                     var label = Labels.GetValueOrDefault(code);
+
+                    // Kitchen sink: a reminder for each personal mit, all on yourself
+                    if (code.Equals("Kitchen Sink", StringComparison.OrdinalIgnoreCase))
+                    {
+                        if (!KitchenSink.TryGetValue(jobAbbr, out var personals))
+                        {
+                            entries.Add(Entry(phaseId, time, 0, Text("Every personal mit", mechanic.Name, hint)));
+                            continue;
+                        }
+                        // Abilities the cell also lists on their own (e.g. "TBN on the 2nd hit") keep their own timing
+                        var listedSeparately = Parse(cell, mechanic.Hit)
+                            .Select(p => NameFor(p.Code.Split('~')[0].Trim(), jobAbbr))
+                            .Where(n => n != null)
+                            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+                        foreach (var personal in personals)
+                        {
+                            if (listedSeparately.Contains(personal))
+                                continue;
+                            var id = GameData.ActionIdFor(personal, jobAbbr);
+                            if (id == 0)
+                                continue;
+                            if (lastUse.TryGetValue((mechanic.Phase, id), out var used) && time - used < StillActive)
+                                continue;
+                            lastUse[(mechanic.Phase, id)] = time;
+                            var shown = GameData.ActionName(AbilityRanks.ForLevel(id, level)) ?? personal;
+                            entries.Add(Entry(phaseId, time, id, Text(shown, mechanic.Name, hint ?? "on yourself")));
+                        }
+                        continue;
+                    }
+
                     if (TextOnly.Contains(code))
                     {
                         entries.Add(Entry(phaseId, time, 0, Text(label ?? code, mechanic.Name, hint)));
@@ -370,6 +448,25 @@ public static class PremadePlans
 
         preset.Entries = entries.OrderBy(e => preset.Phases.FindIndex(p => p.Id == e.PhaseId)).ThenBy(e => e.TimeSeconds).ToList();
         return entries.Count;
+    }
+
+    // A tank row's cell for this tank: the exact combo first, then the generic main/off tank column,
+    // then (for rows split by job priority) the "First" or "Second" column
+    private static string? TankCell(Mechanic row, string comboKey, string job, TankChoice tank)
+    {
+        if (row.Cells.TryGetValue(comboKey, out var cell))
+            return cell;
+        if (row.Cells.TryGetValue(tank.MainTank ? "MT" : "OT", out cell))
+            return cell;
+        if (row.Priority is { Count: > 0 } order)
+        {
+            var mine = order.IndexOf(job);
+            var theirs = order.IndexOf(tank.CoTank);
+            var first = mine >= 0 && (theirs < 0 || mine < theirs || (mine == theirs && tank.MainTank));
+            if (row.Cells.TryGetValue(first ? "First" : "Second", out cell))
+                return cell;
+        }
+        return null;
     }
 
     private static MitigationEntry Entry(Guid phaseId, double time, uint actionId, string text) => new()

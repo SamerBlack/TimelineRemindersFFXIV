@@ -1,0 +1,2941 @@
+{
+    "Name":  "DMU - Dancing Mad",
+    "DutyName":  "Dancing Mad",
+    "TankRoles":  true,
+    "Phases":  [
+                   {
+                       "Name":  "Kefka",
+                       "Length":  209
+                   },
+                   {
+                       "Name":  "Forsaken Kefka",
+                       "Length":  219,
+                       "CastId":  49740,
+                       "CastName":  "Ultimate Embrace",
+                       "Offset":  7.3
+                   },
+                   {
+                       "Name":  "Exdeath and Chaos",
+                       "Length":  297,
+                       "CastId":  49891,
+                       "CastName":  "the Decisive Battle",
+                       "Offset":  0.1
+                   },
+                   {
+                       "Name":  "Kefka Says",
+                       "Length":  163,
+                       "CastId":  49884,
+                       "CastName":  "Kefka Says",
+                       "Offset":  5.2
+                   },
+                   {
+                       "Name":  "Ultima Kefka",
+                       "Length":  224,
+                       "CastId":  47936,
+                       "CastName":  "Ultima Repeater",
+                       "Offset":  3.1,
+                       "Enrage":  220.2
+                   }
+               ],
+    "Mechanics":  [
+                      {
+                          "Phase":  1,
+                          "Name":  "Mystery Magic",
+                          "Hit":  38.7,
+                          "Cells":  {
+                                        "T1":  "Party Mit~GNB,DRK",
+                                        "T2":  "Rep/Party Mit@27|as Kefka re-centres for the first Graven Image (WAR or PLD: after Revolting Ruin III)",
+                                        "WHM":  "Temp",
+                                        "AST":  "Neutral/Sun",
+                                        "SCH":  "Spread-Lo/Exp",
+                                        "SGE":  "Kera@29.5|after the Graven Image cast/Zoe EukProg",
+                                        "M1":  "Feint",
+                                        "PR":  "Party Mit@27|as Kefka re-centres for the first Graven Image (WAR or PLD: after Revolting Ruin III)"
+                                    }
+                      },
+                      {
+                          "Phase":  1,
+                          "Name":  "Wave Cannon",
+                          "Hit":  43,
+                          "Cells":  {
+                                        "T1":  "Party Mit~WAR,PLD",
+                                        "WHM":  "Caress",
+                                        "SGE":  "Holos"
+                                    }
+                      },
+                      {
+                          "Phase":  1,
+                          "Name":  "Double-Trouble Trap",
+                          "Hit":  50.2,
+                          "Cells":  {
+                                        "SCH":  "Soil",
+                                        "CA":  "Addle"
+                                    }
+                      },
+                      {
+                          "Phase":  1,
+                          "Name":  "Light of Judgment",
+                          "Hit":  63,
+                          "Cells":  {
+                                        "T1":  "(Late) Rep",
+                                        "WHM":  "(Late) Confession",
+                                        "AST":  "(Late) CU",
+                                        "SGE":  "(Late) Kera",
+                                        "M2":  "(Late) Feint"
+                                    }
+                      },
+                      {
+                          "Phase":  1,
+                          "Name":  "Gravitas II (Part I)",
+                          "Hit":  88.4,
+                          "Cells":  {
+                                        "AST":  "Macro",
+                                        "SCH":  "Soil/Seraphism"
+                                    }
+                      },
+                      {
+                          "Phase":  1,
+                          "Name":  "Gravitas II (Part II)",
+                          "Hit":  106.9,
+                          "Cells":  {
+                                        "WHM":  "Bell",
+                                        "SCH":  "Seraph/Fey",
+                                        "SGE":  "Kera/Philosophia"
+                                    }
+                      },
+                      {
+                          "Phase":  1,
+                          "Name":  "Double-Trouble Trap",
+                          "Hit":  118.9,
+                          "Cells":  {
+                                        "T2":  "Rep/Party Mit",
+                                        "SCH":  "Spread-Lo/Soil",
+                                        "SGE":  "Panhaima/Zoe EukProg",
+                                        "PR":  "Party Mit"
+                                    }
+                      },
+                      {
+                          "Phase":  1,
+                          "Name":  "Light of Judgment",
+                          "Hit":  133,
+                          "Cells":  {
+                                        "T1":  "(Late) Rep/(Late) Party Mit",
+                                        "WHM":  "(Late) Confession",
+                                        "AST":  "(Late) CU",
+                                        "SGE":  "(Late) Kera",
+                                        "M1":  "(Late) Feint"
+                                    }
+                      },
+                      {
+                          "Phase":  1,
+                          "Name":  "Double-Trouble Trap",
+                          "Hit":  163.4,
+                          "Cells":  {
+                                        "WHM":  "Temp",
+                                        "AST":  "Neutral",
+                                        "SCH":  "Exp"
+                                    }
+                      },
+                      {
+                          "Phase":  1,
+                          "Name":  "Indulgent Will",
+                          "Hit":  174.5,
+                          "Cells":  {
+                                        "WHM":  "Caress",
+                                        "AST":  "Sun",
+                                        "SCH":  "Soil",
+                                        "SGE":  "Kera"
+                                    }
+                      },
+                      {
+                          "Phase":  1,
+                          "Name":  "Mystery Magic",
+                          "Hit":  187.6,
+                          "Cells":  {
+                                        "T2":  "Rep"
+                                    }
+                      },
+                      {
+                          "Phase":  2,
+                          "Name":  "Ultimate Embrace",
+                          "Hit":  12,
+                          "Cells":  {
+                                        "WHM":  "Assist Tanks|single-target mits and GCD shields on both tanks",
+                                        "SCH":  "Spread-Lo|on the OT shortly before, or the MT during Ultimate Embrace",
+                                        "SGE":  "Holos|during the first Ultimate Embrace, so it\u0027s back for Light of Judgement",
+                                        "M2":  "Feint"
+                                    }
+                      },
+                      {
+                          "Phase":  2,
+                          "Name":  "Forsaken",
+                          "Hit":  27.1,
+                          "Cells":  {
+                                        "T1":  "Rep",
+                                        "T2":  "Party Mit",
+                                        "WHM":  "Confession",
+                                        "AST":  "CU",
+                                        "SCH":  "Soil",
+                                        "SGE":  "Kera/Zoe EukProg",
+                                        "M1":  "Feint",
+                                        "PR":  "Party Mit",
+                                        "CA":  "Addle"
+                                    }
+                      },
+                      {
+                          "Phase":  2,
+                          "Name":  "Towers I",
+                          "Hit":  41.3,
+                          "Cells":  {
+                                        "T2":  "Party Mit~GNB,DRK",
+                                        "SCH":  "Seraph/Fey",
+                                        "SGE":  "Panhaima"
+                                    }
+                      },
+                      {
+                          "Phase":  2,
+                          "Name":  "Towers II (Past/Future\u0027s End)",
+                          "Hit":  51.3,
+                          "Cells":  {
+                                        "SCH":  "Seraph"
+                                    }
+                      },
+                      {
+                          "Phase":  2,
+                          "Name":  "Towers III (All Things Ending)",
+                          "Hit":  61.7,
+                          "Cells":  {
+                                        "T1":  "Party Mit",
+                                        "T2":  "Rep",
+                                        "AST":  "Macro",
+                                        "SCH":  "Soil",
+                                        "SGE":  "Kera"
+                                    }
+                      },
+                      {
+                          "Phase":  2,
+                          "Name":  "Towers V (All Things Ending)",
+                          "Hit":  82.8,
+                          "Cells":  {
+                                        "WHM":  "Temp/Caress",
+                                        "AST":  "Neutral",
+                                        "SCH":  "Exp"
+                                    }
+                      },
+                      {
+                          "Phase":  2,
+                          "Name":  "Towers VI (Past/Future\u0027s End)",
+                          "Hit":  92.8,
+                          "Cells":  {
+                                        "T1":  "Rep",
+                                        "WHM":  "Confession",
+                                        "AST":  "CU",
+                                        "SCH":  "Seraphism",
+                                        "SGE":  "Philosophia"
+                                    }
+                      },
+                      {
+                          "Phase":  2,
+                          "Name":  "Towers VII (All Things Ending)",
+                          "Hit":  103.8,
+                          "Cells":  {
+                                        "WHM":  "Bell",
+                                        "AST":  "Sun",
+                                        "SCH":  "Soil",
+                                        "SGE":  "Kera"
+                                    }
+                      },
+                      {
+                          "Phase":  2,
+                          "Name":  "Light of Judgement",
+                          "Hit":  133,
+                          "Cells":  {
+                                        "T2":  "Rep/Party Mit",
+                                        "SCH":  "Spread-Lo/Soil",
+                                        "SGE":  "Kera/Holos/Zoe EukProg",
+                                        "M1":  "Feint",
+                                        "PR":  "Party Mit",
+                                        "CA":  "Addle"
+                                    }
+                      },
+                      {
+                          "Phase":  2,
+                          "Name":  "Wings of Destruction",
+                          "Hit":  161.9,
+                          "Cells":  {
+                                        "T1":  "Rep/(Early) Party Mit|early, so WAR doesn\u0027t shake it off",
+                                        "WHM":  "Confession",
+                                        "AST":  "CU",
+                                        "SCH":  "Soil/Fey/Seraph",
+                                        "SGE":  "Kera/Panhaima",
+                                        "M2":  "Feint"
+                                    }
+                      },
+                      {
+                          "Phase":  3,
+                          "Name":  "Bowels of Agony (Chaos)",
+                          "Hit":  22.3,
+                          "Cells":  {
+                                        "T1":  "Rep",
+                                        "WHM":  "Confession",
+                                        "AST":  "CU",
+                                        "SCH":  "Soil@10|after Kefka says \u0027Oh! What other toys can I throw in here...\u0027",
+                                        "SGE":  "Kera@10|after Kefka says \u0027Oh! What other toys can I throw in here...\u0027",
+                                        "M1":  "Feint|on Chaos"
+                                    }
+                      },
+                      {
+                          "Phase":  3,
+                          "Name":  "Stray Flames/Tsunami",
+                          "Hit":  41.7,
+                          "Cells":  {
+                                        "T1":  "Party Mit",
+                                        "SCH":  "Spread-Lo@24|right after Bowels of Agony/Soil",
+                                        "SGE":  "Zoe EukProg@24|right after Bowels of Agony/Kera"
+                                    }
+                      },
+                      {
+                          "Phase":  3,
+                          "Name":  "Thunder III (1st Set)",
+                          "Hit":  51,
+                          "Cells":  {
+                                        "T2":  "Rep",
+                                        "SCH":  "Exp|small window to cover both Thunder III hits and the next Stray Flames or Tsunami",
+                                        "SGE":  "Holos|small window to cover both Thunder III hits and the next Stray Flames or Tsunami",
+                                        "CA":  "Addle|on Exdeath"
+                                    }
+                      },
+                      {
+                          "Phase":  3,
+                          "Name":  "Stray Flames/Tsunami",
+                          "Hit":  69.7,
+                          "Cells":  {
+                                        "T2":  "Party Mit",
+                                        "WHM":  "Temp",
+                                        "AST":  "Neutral",
+                                        "SCH":  "Seraph"
+                                    }
+                      },
+                      {
+                          "Phase":  3,
+                          "Name":  "Ultima Blaster",
+                          "Hit":  79.9,
+                          "Cells":  {
+                                        "T1":  "Rep",
+                                        "AST":  "Sun",
+                                        "SCH":  "Soil/Fey/Seraphism",
+                                        "SGE":  "Kera/Panhaima",
+                                        "M2":  "Feint|on Chaos",
+                                        "PR":  "Party Mit"
+                                    }
+                      },
+                      {
+                          "Phase":  3,
+                          "Name":  "Vacuum Wave",
+                          "Hit":  86,
+                          "Cells":  {
+                                        "T1":  "Tank LB|at the W of Vacuum Wave; either tank, discuss beforehand",
+                                        "T2":  "Tank LB|at the W of Vacuum Wave; either tank, discuss beforehand",
+                                        "WHM":  "Confession",
+                                        "AST":  "CU"
+                                    }
+                      },
+                      {
+                          "Phase":  3,
+                          "Name":  "Cyclone",
+                          "Hit":  91,
+                          "Cells":  {
+                                        "WHM":  "Caress",
+                                        "AST":  "Sun"
+                                    }
+                      },
+                      {
+                          "Phase":  3,
+                          "Name":  "The Decisive Battle",
+                          "Hit":  118,
+                          "Cells":  {
+                                        "T2":  "Rep|on Exdeath",
+                                        "SCH":  "Spread-Lo|on the tanks, WAR \u003e DRK \u003e GNB or PLD",
+                                        "SGE":  "Zoe EukProg"
+                                    }
+                      },
+                      {
+                          "Phase":  3,
+                          "Name":  "Earthquake",
+                          "Hit":  130,
+                          "Cells":  {
+                                        "T1":  "Party Mit~GNB,DRK",
+                                        "AST":  "Macro",
+                                        "SCH":  "Soil",
+                                        "SGE":  "Kera/Philosophia|after both Accretions resolve",
+                                        "M1":  "Feint|on Chaos"
+                                    }
+                      },
+                      {
+                          "Phase":  3,
+                          "Name":  "Shocking Impact/Shockwave",
+                          "Hit":  150.8,
+                          "Cells":  {
+                                        "T1":  "Rep/Party Mit~WAR,PLD",
+                                        "WHM":  "Confession",
+                                        "AST":  "CU"
+                                    }
+                      },
+                      {
+                          "Phase":  3,
+                          "Name":  "Shocking Impact/Shockwave",
+                          "Hit":  181.2,
+                          "Cells":  {
+                                        "T2":  "Party Mit~GNB,DRK",
+                                        "WHM":  "Bell",
+                                        "SCH":  "Exp/Seraph/Soil",
+                                        "SGE":  "Holos/Kera"
+                                    }
+                      },
+                      {
+                          "Phase":  3,
+                          "Name":  "Black Holes II (3rd Tether Set)",
+                          "Hit":  188.8,
+                          "Cells":  {
+                                        "T2":  "Party Mit~WAR,PLD",
+                                        "SCH":  "Seraph"
+                                    }
+                      },
+                      {
+                          "Phase":  3,
+                          "Name":  "Black Holes II (5th Tether Set)",
+                          "Hit":  199,
+                          "Cells":  {
+                                        "SCH":  "Fey"
+                                    }
+                      },
+                      {
+                          "Phase":  3,
+                          "Name":  "Thunder III (5th Set)",
+                          "Hit":  209.9,
+                          "Cells":  {
+                                        "T1":  "Rep",
+                                        "WHM":  "Temp|or send it for the 6th tether set if holding",
+                                        "AST":  "Neutral|or send it for the 6th tether set if holding",
+                                        "SCH":  "Spread-Lo/Soil",
+                                        "SGE":  "Zoe EukProg/Panhaima|or send it for the 6th tether set if holding/Kera",
+                                        "M2":  "Feint|on Chaos",
+                                        "CA":  "Addle|on Exdeath"
+                                    }
+                      },
+                      {
+                          "Phase":  3,
+                          "Name":  "Black Holes III (6th Tether Set)",
+                          "Hit":  223.1,
+                          "Cells":  {
+                                        "WHM":  "Caress",
+                                        "AST":  "Sun",
+                                        "PR":  "Party Mit"
+                                    }
+                      },
+                      {
+                          "Phase":  3,
+                          "Name":  "Shocking Impact/Shockwave",
+                          "Hit":  249.3,
+                          "Cells":  {
+                                        "WHM":  "Confession",
+                                        "AST":  "CU",
+                                        "SCH":  "Soil",
+                                        "SGE":  "Kera"
+                                    }
+                      },
+                      {
+                          "Phase":  3,
+                          "Name":  "Stomp-a-Mole + Knock Down",
+                          "Hit":  278,
+                          "Cells":  {
+                                        "T1":  "Rep|if holding Chaos; otherwise at the start of P4 for autos/Party Mit",
+                                        "T2":  "Rep|if holding Chaos; otherwise at the start of P4 for autos",
+                                        "SCH":  "Seraphism/Soil",
+                                        "SGE":  "Kera",
+                                        "M1":  "Feint|on Chaos"
+                                    }
+                      },
+                      {
+                          "Phase":  4,
+                          "Name":  "Grand Cross",
+                          "Hit":  23.8,
+                          "Cells":  {
+                                        "WHM":  "Confession",
+                                        "AST":  "CU",
+                                        "SCH":  "Spread-Lo/Soil",
+                                        "SGE":  "Kera/Philosophia/Holos",
+                                        "M2":  "Feint@6|at the start of the phase, for autos"
+                                    }
+                      },
+                      {
+                          "Phase":  4,
+                          "Name":  "Inferno/Tsunami",
+                          "Hit":  28.9,
+                          "Cells":  {
+                                        "PR":  "Party Mit"
+                                    }
+                      },
+                      {
+                          "Phase":  4,
+                          "Name":  "Grand Cross",
+                          "Hit":  38.8,
+                          "Cells":  {
+                                        "WHM":  "Temp",
+                                        "AST":  "Neutral",
+                                        "SCH":  "Exp/Fey",
+                                        "SGE":  "Panhaima"
+                                    }
+                      },
+                      {
+                          "Phase":  4,
+                          "Name":  "Inferno/Tsunami",
+                          "Hit":  43.9,
+                          "Cells":  {
+                                        "T2":  "Party Mit~GNB,DRK",
+                                        "AST":  "Sun",
+                                        "SCH":  "Seraph"
+                                    }
+                      },
+                      {
+                          "Phase":  4,
+                          "Name":  "Grand Cross",
+                          "Hit":  53.7,
+                          "Cells":  {
+                                        "T2":  "Party Mit~WAR,PLD",
+                                        "WHM":  "Caress",
+                                        "SCH":  "Seraph",
+                                        "SGE":  "Zoe EukProg"
+                                    }
+                      },
+                      {
+                          "Phase":  4,
+                          "Name":  "Flood of Naught",
+                          "Hit":  66.3,
+                          "Cells":  {
+                                        "WHM":  "Bell",
+                                        "AST":  "Macro",
+                                        "SCH":  "Soil@61|when Neo Exdeath reappears to cast Flood of Naught",
+                                        "SGE":  "Kera@61|when Neo Exdeath reappears to cast Flood of Naught"
+                                    }
+                      },
+                      {
+                          "Phase":  4,
+                          "Name":  "Death Bolt/Wave",
+                          "Hit":  75.1,
+                          "Cells":  {
+                                        "T1":  "Party Mit"
+                                    }
+                      },
+                      {
+                          "Phase":  4,
+                          "Name":  "Ultima Upsurge",
+                          "Hit":  93,
+                          "Cells":  {
+                                        "T1":  "Rep",
+                                        "WHM":  "Confession",
+                                        "AST":  "CU",
+                                        "SCH":  "Soil",
+                                        "SGE":  "Kera",
+                                        "M1":  "Feint",
+                                        "CA":  "Addle"
+                                    }
+                      },
+                      {
+                          "Phase":  4,
+                          "Name":  "Ultima Upsurge",
+                          "Hit":  131.8,
+                          "Cells":  {
+                                        "T2":  "Rep",
+                                        "SCH":  "Soil",
+                                        "SGE":  "Kera"
+                                    }
+                      },
+                      {
+                          "Phase":  5,
+                          "Name":  "Ultima Repeater",
+                          "Hit":  8.2,
+                          "Cells":  {
+                                        "T1":  "Rep",
+                                        "T2":  "Party Mit|when Kefka\u0027s text box is halfway through \u0027I\u0027ll raze to the ground with a smile!\u0027",
+                                        "WHM":  "Confession",
+                                        "AST":  "CU",
+                                        "SCH":  "Spread-Lo/Soil",
+                                        "SGE":  "Zoe EukProg/Holos/Kera",
+                                        "PR":  "Party Mit|when Kefka\u0027s text box is halfway through \u0027I\u0027ll raze to the ground with a smile!\u0027"
+                                    }
+                      },
+                      {
+                          "Phase":  5,
+                          "Name":  "Chaotic Flood",
+                          "Hit":  25.7,
+                          "Cells":  {
+                                        "WHM":  "Temp",
+                                        "AST":  "Neutral",
+                                        "SCH":  "Exp",
+                                        "SGE":  "Panhaima"
+                                    }
+                      },
+                      {
+                          "Phase":  5,
+                          "Name":  "Maddening Orchestra",
+                          "Hit":  38.7,
+                          "Cells":  {
+                                        "T2":  "Rep",
+                                        "WHM":  "Caress",
+                                        "AST":  "Sun",
+                                        "SCH":  "Soil/Fey",
+                                        "SGE":  "Kera",
+                                        "M2":  "Feint"
+                                    }
+                      },
+                      {
+                          "Phase":  5,
+                          "Name":  "Celestriad",
+                          "Hit":  68.7,
+                          "Cells":  {
+                                        "T1":  "Party Mit",
+                                        "SCH":  "Seraph@55|during the Celestriad cast"
+                                    }
+                      },
+                      {
+                          "Phase":  5,
+                          "Name":  "Ultima Repeater",
+                          "Hit":  90.8,
+                          "Cells":  {
+                                        "T1":  "Rep",
+                                        "T2":  "Party Mit|when Kefka\u0027s text box is halfway through \u0027I\u0027ll raze to the ground with a smile!\u0027",
+                                        "WHM":  "Confession",
+                                        "AST":  "CU",
+                                        "SCH":  "Soil",
+                                        "SGE":  "Kera",
+                                        "M1":  "Feint@81|after the third towers in Celestriad resolve",
+                                        "PR":  "Party Mit|when Kefka\u0027s text box is halfway through \u0027I\u0027ll raze to the ground with a smile!\u0027",
+                                        "CA":  "Addle@81|after the third towers in Celestriad resolve"
+                                    }
+                      },
+                      {
+                          "Phase":  5,
+                          "Name":  "Stray Entropy",
+                          "Hit":  121.6,
+                          "Cells":  {
+                                        "T2":  "Rep@121|two GCDs after the Stray Apocalypse cast, so it\u0027s back for Forsaken"
+                                    }
+                      },
+                      {
+                          "Phase":  5,
+                          "Name":  "Maddening Orchestra",
+                          "Hit":  130.8,
+                          "Cells":  {
+                                        "SCH":  "Soil",
+                                        "SGE":  "Kera"
+                                    }
+                      },
+                      {
+                          "Phase":  5,
+                          "Name":  "Fell Forces (3x)",
+                          "Hit":  142.1,
+                          "Cells":  {
+                                        "WHM":  "Assist Tanks|watch the tanks; burst-heal WAR or DRK after their invuln"
+                                    }
+                      },
+                      {
+                          "Phase":  5,
+                          "Name":  "Forsaken (1st Hit)",
+                          "Hit":  159.4,
+                          "Cells":  {
+                                        "T1":  "(Late) Rep/(Late) Party Mit",
+                                        "WHM":  "(Late) Temp/(Late) Bell",
+                                        "AST":  "(Late) Neutral/(Late) CU",
+                                        "SCH":  "(Late) Spread-Lo/(Late) Fey/(Late) Soil",
+                                        "SGE":  "(Late) Zoe EukProg/(Late) Holos/(Late) Kera",
+                                        "M2":  "(Late) Feint"
+                                    }
+                      },
+                      {
+                          "Phase":  5,
+                          "Name":  "Forsaken Bonds (2nd Hit)",
+                          "Hit":  164.8,
+                          "Cells":  {
+                                        "SCH":  "(Late) Seraphism",
+                                        "SGE":  "(Late) Philosophia"
+                                    }
+                      },
+                      {
+                          "Phase":  5,
+                          "Name":  "Forsaken (3rd Hit)",
+                          "Hit":  167.9,
+                          "Cells":  {
+                                        "AST":  "(Late) Macro",
+                                        "SCH":  "(Late) Exp",
+                                        "SGE":  "(Late) Panhaima"
+                                    }
+                      },
+                      {
+                          "Phase":  5,
+                          "Name":  "Forsaken (5th Hit)",
+                          "Hit":  176,
+                          "Cells":  {
+                                        "T2":  "(Late) Rep/(Late) Party Mit",
+                                        "WHM":  "(Late) Caress",
+                                        "AST":  "(Late) Sun",
+                                        "M1":  "(Late) Feint",
+                                        "PR":  "(Late) Party Mit",
+                                        "CA":  "(Late) Addle"
+                                    }
+                      },
+                      {
+                          "Phase":  5,
+                          "Name":  "Forsaken Bonds (6th Hit)",
+                          "Hit":  181,
+                          "Cells":  {
+                                        "WHM":  "(Late) Confession"
+                                    }
+                      },
+                      {
+                          "Phase":  5,
+                          "Name":  "Forsaken (7th Hit)",
+                          "Hit":  184.1,
+                          "Cells":  {
+                                        "SCH":  "(Late) Seraph"
+                                    }
+                      },
+                      {
+                          "Phase":  5,
+                          "Name":  "Forsaken Bonds (8th Hit)",
+                          "Hit":  189.2,
+                          "Cells":  {
+                                        "SCH":  "(Late) Seraph/(Late) Soil",
+                                        "SGE":  "(Late) Kera"
+                                    }
+                      }
+                  ],
+    "TankMechanics":  [
+                          {
+                              "Phase":  1,
+                              "Name":  "Revolting Ruin III 1",
+                              "Hit":  15.6,
+                              "Cells":  {
+                                            "MT":  "Kitchen Sink",
+                                            "OT":  "Buddy|on your co-tank/Provoke@11|during the Revolting Ruin III cast"
+                                        }
+                          },
+                          {
+                              "Phase":  1,
+                              "Name":  "Hyperdrive 1",
+                              "Hit":  66.4,
+                              "Cells":  {
+                                            "MT":  "Buddy|on your co-tank",
+                                            "OT":  "Kitchen Sink"
+                                        }
+                          },
+                          {
+                              "Phase":  1,
+                              "Name":  "Revolting Ruin III 2",
+                              "Hit":  97.9,
+                              "Cells":  {
+                                            "MT":  "Provoke@94|during the Revolting Ruin III cast",
+                                            "OT":  "Invuln"
+                                        }
+                          },
+                          {
+                              "Phase":  1,
+                              "Name":  "Hyperdrive 2",
+                              "Hit":  136,
+                              "Cells":  {
+                                            "MT":  "Invuln|WAR can instead kitchen sink this and Holmgang the first Ultimate Embrace"
+                                        }
+                          },
+                          {
+                              "Phase":  2,
+                              "Name":  "Ultimate Embrace 1",
+                              "Hit":  12,
+                              "Cells":  {
+                                            "MT":  "Kitchen Sink",
+                                            "OT":  "Kitchen Sink"
+                                        }
+                          },
+                          {
+                              "Phase":  2,
+                              "Name":  "Wings of Destruction",
+                              "Hit":  161.9,
+                              "Cells":  {
+                                            "MT":  "Rampart@151.4|end of the first Wings cast (close hit)/40%@156|two GCDs later/90s@161|end of the second Wings cast",
+                                            "OT":  "Rampart@151.4|end of the first Wings cast (far hit)/40%@156|two GCDs later/90s@161|end of the second Wings cast"
+                                        }
+                          },
+                          {
+                              "Phase":  2,
+                              "Name":  "Ultimate Embrace 2",
+                              "Hit":  168.7,
+                              "Cells":  {
+                                            "MT":  "Short Mit@167|before Ultimate Embrace finishes casting",
+                                            "OT":  "Short Mit@167|before Ultimate Embrace finishes casting"
+                                        }
+                          },
+                          {
+                              "Phase":  3,
+                              "Name":  "Thunder III 1",
+                              "Hit":  51,
+                              "Cells":  {
+                                            "First":  "Rampart|also covers Stray Flames/90s/Short Mit",
+                                            "Second":  "Rampart@51.1|also covers Stray Flames; 2nd hit/90s@51.1|2nd hit/Short Mit@51.1|2nd hit"
+                                        },
+                              "Priority":  [
+                                               "WAR",
+                                               "DRK",
+                                               "GNB",
+                                               "PLD"
+                                           ]
+                          },
+                          {
+                              "Phase":  3,
+                              "Name":  "Thunder III 2",
+                              "Hit":  109.4,
+                              "Cells":  {
+                                            "First":  "Invuln"
+                                        },
+                              "Priority":  [
+                                               "WAR",
+                                               "DRK",
+                                               "GNB",
+                                               "PLD"
+                                           ]
+                          },
+                          {
+                              "Phase":  3,
+                              "Name":  "Thunder III 3",
+                              "Hit":  127,
+                              "Cells":  {
+                                            "First":  "40%@127|2nd hit/Short Mit@127|2nd hit",
+                                            "Second":  "40%/Short Mit"
+                                        },
+                              "Priority":  [
+                                               "WAR",
+                                               "DRK",
+                                               "GNB",
+                                               "PLD"
+                                           ]
+                          },
+                          {
+                              "Phase":  3,
+                              "Name":  "Thunder III 4",
+                              "Hit":  168.2,
+                              "Cells":  {
+                                            "Second":  "Invuln"
+                                        },
+                              "Priority":  [
+                                               "WAR",
+                                               "DRK",
+                                               "GNB",
+                                               "PLD"
+                                           ]
+                          },
+                          {
+                              "Phase":  3,
+                              "Name":  "Thunder III 5",
+                              "Hit":  209.9,
+                              "Cells":  {
+                                            "First":  "Rampart@209.9|2nd hit/90s@209.9|2nd hit/Short Mit@209.9|2nd hit",
+                                            "Second":  "Rampart/90s/Short Mit"
+                                        },
+                              "Priority":  [
+                                               "WAR",
+                                               "DRK",
+                                               "GNB",
+                                               "PLD"
+                                           ]
+                          },
+                          {
+                              "Phase":  3,
+                              "Name":  "Black Holes IV (10th tether set)",
+                              "Hit":  264,
+                              "Cells":  {
+                                            "First":  "40%/Short Mit",
+                                            "Second":  "40%/Short Mit"
+                                        },
+                              "Priority":  [
+                                               "WAR",
+                                               "DRK",
+                                               "GNB",
+                                               "PLD"
+                                           ]
+                          },
+                          {
+                              "Phase":  4,
+                              "Name":  "Kefka\u0027s autos",
+                              "Hit":  9,
+                              "Cells":  {
+                                            "MT":  "Rampart|for Kefka\u0027s autos all phase/90s/Short Mit",
+                                            "OT":  "Buddy|on your co-tank, for the autos"
+                                        }
+                          },
+                          {
+                              "Phase":  5,
+                              "Name":  "Fell Forces (3x)",
+                              "Hit":  13.1,
+                              "Cells":  {
+                                            "First":  "40%@6.8|at the end of the Ultima Repeater cast/Short Mit",
+                                            "Second":  "40%@6.8|at the end of the Ultima Repeater cast/Short Mit"
+                                        },
+                              "Priority":  [
+                                               "WAR",
+                                               "DRK",
+                                               "GNB",
+                                               "PLD"
+                                           ]
+                          },
+                          {
+                              "Phase":  5,
+                              "Name":  "Maddening Orchestra 1",
+                              "Hit":  37.5,
+                              "Cells":  {
+                                            "First":  "Rampart/Short Mit/Provoke@39|as soon as Flare or Holy is applied",
+                                            "Second":  "Rampart/Short Mit"
+                                        },
+                              "Priority":  [
+                                               "WAR",
+                                               "DRK",
+                                               "GNB",
+                                               "PLD"
+                                           ]
+                          },
+                          {
+                              "Phase":  5,
+                              "Name":  "Flare/Holy 1",
+                              "Hit":  45.4,
+                              "Cells":  {
+                                            "First":  "Invuln|just before the Flare or Holy debuff ends, to cover two autos"
+                                        },
+                              "Priority":  [
+                                               "WAR",
+                                               "DRK",
+                                               "GNB",
+                                               "PLD"
+                                           ]
+                          },
+                          {
+                              "Phase":  5,
+                              "Name":  "Fell Forces (2x)",
+                              "Hit":  95,
+                              "Cells":  {
+                                            "First":  "90s/Short Mit",
+                                            "Second":  "90s/Short Mit"
+                                        },
+                              "Priority":  [
+                                               "WAR",
+                                               "DRK",
+                                               "GNB",
+                                               "PLD"
+                                           ]
+                          },
+                          {
+                              "Phase":  5,
+                              "Name":  "Maddening Orchestra 2",
+                              "Hit":  130.8,
+                              "Cells":  {
+                                            "First":  "Rampart@129|just before the cast finishes, so it lasts to the 3rd auto/40%",
+                                            "Second":  "Rampart@129|just before the cast finishes, so it lasts to the 3rd auto/40%/Short Mit~PLD,DRK/Provoke@131|as soon as Flare or Holy is applied"
+                                        },
+                              "Priority":  [
+                                               "WAR",
+                                               "DRK",
+                                               "GNB",
+                                               "PLD"
+                                           ]
+                          },
+                          {
+                              "Phase":  5,
+                              "Name":  "Flare/Holy 2",
+                              "Hit":  137.5,
+                              "Cells":  {
+                                            "Second":  "Invuln|just before the Flare or Holy debuff ends, to cover two autos"
+                                        },
+                              "Priority":  [
+                                               "WAR",
+                                               "DRK",
+                                               "GNB",
+                                               "PLD"
+                                           ]
+                          },
+                          {
+                              "Phase":  5,
+                              "Name":  "Fell Forces III (shared)",
+                              "Hit":  148.4,
+                              "Cells":  {
+                                            "First":  "Short Mit|the 3rd auto must be shared",
+                                            "Second":  "Short Mit|the 3rd auto must be shared"
+                                        },
+                              "Priority":  [
+                                               "WAR",
+                                               "DRK",
+                                               "GNB",
+                                               "PLD"
+                                           ]
+                          }
+                      ],
+    "BossCasts":  [
+                      {
+                          "Phase":  1,
+                          "Start":  10.9,
+                          "Cast":  4.7,
+                          "Id":  50179,
+                          "Name":  "Revolting Ruin III",
+                          "Hit":  1,
+                          "Big":  995000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  19.1,
+                          "Cast":  0,
+                          "Id":  50401,
+                          "Name":  "Revolting Ruin III",
+                          "Hit":  1,
+                          "Big":  1005000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  38.7,
+                          "Cast":  0,
+                          "Id":  47778,
+                          "Name":  "Flagrant Fire III",
+                          "Hit":  8,
+                          "Big":  131000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  43,
+                          "Cast":  0,
+                          "Id":  47784,
+                          "Name":  "Wave Cannon",
+                          "Hit":  4,
+                          "Big":  398000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  43.6,
+                          "Cast":  2.7,
+                          "Id":  47786,
+                          "Name":  "Explosion",
+                          "Hit":  4,
+                          "Big":  404000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  46.6,
+                          "Cast":  0,
+                          "Id":  47786,
+                          "Name":  "Explosion",
+                          "Hit":  4,
+                          "Big":  404000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  50.2,
+                          "Cast":  0,
+                          "Id":  47783,
+                          "Name":  "Double-Trouble Trap",
+                          "Hit":  6,
+                          "Big":  177000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  58.3,
+                          "Cast":  4.7,
+                          "Id":  50722,
+                          "Name":  "Light of Judgment",
+                          "Hit":  8,
+                          "Big":  300000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  66.4,
+                          "Cast":  0,
+                          "Id":  49739,
+                          "Name":  "Hyperdrive",
+                          "Hit":  1,
+                          "Big":  574000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  68.6,
+                          "Cast":  0,
+                          "Id":  49739,
+                          "Name":  "Hyperdrive",
+                          "Hit":  1,
+                          "Big":  574000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  70.7,
+                          "Cast":  0,
+                          "Id":  49739,
+                          "Name":  "Hyperdrive",
+                          "Hit":  1,
+                          "Big":  552000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  88.4,
+                          "Cast":  0,
+                          "Id":  47788,
+                          "Name":  "Gravitas",
+                          "Hit":  8,
+                          "Big":  131000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  92.4,
+                          "Cast":  0,
+                          "Id":  47792,
+                          "Name":  "Vitrophyre",
+                          "Hit":  4,
+                          "Big":  22000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  93.2,
+                          "Cast":  4.7,
+                          "Id":  50179,
+                          "Name":  "Revolting Ruin III",
+                          "Hit":  1,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  101.4,
+                          "Cast":  0,
+                          "Id":  50401,
+                          "Name":  "Revolting Ruin III",
+                          "Hit":  1,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  106.9,
+                          "Cast":  0,
+                          "Id":  47788,
+                          "Name":  "Gravitas",
+                          "Hit":  8,
+                          "Big":  105000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  110.9,
+                          "Cast":  0,
+                          "Id":  47792,
+                          "Name":  "Vitrophyre",
+                          "Hit":  4,
+                          "Big":  20000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  118.9,
+                          "Cast":  0,
+                          "Id":  47783,
+                          "Name":  "Double-Trouble Trap",
+                          "Hit":  6,
+                          "Big":  170000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  121.8,
+                          "Cast":  0,
+                          "Id":  47791,
+                          "Name":  "Gravity III",
+                          "Hit":  8,
+                          "Big":  91000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  128.3,
+                          "Cast":  4.7,
+                          "Id":  50722,
+                          "Name":  "Light of Judgment",
+                          "Hit":  8,
+                          "Big":  359000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  136.5,
+                          "Cast":  0,
+                          "Id":  49739,
+                          "Name":  "Hyperdrive",
+                          "Hit":  1,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  138.6,
+                          "Cast":  0,
+                          "Id":  49739,
+                          "Name":  "Hyperdrive",
+                          "Hit":  1,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  140.7,
+                          "Cast":  0,
+                          "Id":  49739,
+                          "Name":  "Hyperdrive",
+                          "Hit":  1,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  160.4,
+                          "Cast":  0,
+                          "Id":  47802,
+                          "Name":  "Tele-Trouncing",
+                          "Hit":  8,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  163.4,
+                          "Cast":  0,
+                          "Id":  47802,
+                          "Name":  "Tele-Trouncing",
+                          "Hit":  8,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  168.5,
+                          "Cast":  0,
+                          "Id":  47783,
+                          "Name":  "Double-Trouble Trap",
+                          "Hit":  6,
+                          "Big":  178000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  174.5,
+                          "Cast":  0,
+                          "Id":  47797,
+                          "Name":  "Indulgent Will",
+                          "Hit":  4,
+                          "Big":  218000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  174.5,
+                          "Cast":  0,
+                          "Id":  47798,
+                          "Name":  "Idyllic Will",
+                          "Hit":  4,
+                          "Big":  197000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  187.6,
+                          "Cast":  0,
+                          "Id":  47796,
+                          "Name":  "Indolent Will",
+                          "Hit":  8,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  188.1,
+                          "Cast":  0,
+                          "Id":  47779,
+                          "Name":  "Flagrant Fire III",
+                          "Hit":  8,
+                          "Big":  218000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  7.3,
+                          "Cast":  4.7,
+                          "Id":  49740,
+                          "Name":  "Ultimate Embrace",
+                          "Hit":  2,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  20.4,
+                          "Cast":  6.7,
+                          "Id":  47804,
+                          "Name":  "Forsaken",
+                          "Hit":  8,
+                          "Big":  547000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  40.6,
+                          "Cast":  0,
+                          "Id":  47806,
+                          "Name":  "The Path of Light",
+                          "Hit":  4,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  41.3,
+                          "Cast":  0,
+                          "Id":  47808,
+                          "Name":  "Spelldriver",
+                          "Hit":  6,
+                          "Big":  197000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  41.3,
+                          "Cast":  0,
+                          "Id":  47810,
+                          "Name":  "Spellwave",
+                          "Hit":  1,
+                          "Big":  189000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  41.3,
+                          "Cast":  0,
+                          "Id":  47809,
+                          "Name":  "Spellscatter",
+                          "Hit":  1,
+                          "Big":  173000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  50.2,
+                          "Cast":  0,
+                          "Id":  47833,
+                          "Name":  "Past\u0027s End",
+                          "Hit":  3,
+                          "Big":  176000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  50.3,
+                          "Cast":  0,
+                          "Id":  47831,
+                          "Name":  "Past\u0027s End",
+                          "Hit":  1,
+                          "Big":  160000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  50.6,
+                          "Cast":  0,
+                          "Id":  47806,
+                          "Name":  "The Path of Light",
+                          "Hit":  4,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  51.3,
+                          "Cast":  0,
+                          "Id":  47810,
+                          "Name":  "Spellwave",
+                          "Hit":  2,
+                          "Big":  194000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  51.3,
+                          "Cast":  0,
+                          "Id":  47809,
+                          "Name":  "Spellscatter",
+                          "Hit":  2,
+                          "Big":  177000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  61.7,
+                          "Cast":  0,
+                          "Id":  47806,
+                          "Name":  "The Path of Light",
+                          "Hit":  4,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  62.3,
+                          "Cast":  0,
+                          "Id":  47809,
+                          "Name":  "Spellscatter",
+                          "Hit":  1,
+                          "Big":  176000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  62.3,
+                          "Cast":  0,
+                          "Id":  47808,
+                          "Name":  "Spelldriver",
+                          "Hit":  6,
+                          "Big":  204000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  62.3,
+                          "Cast":  0,
+                          "Id":  47810,
+                          "Name":  "Spellwave",
+                          "Hit":  1,
+                          "Big":  178000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  71.1,
+                          "Cast":  0,
+                          "Id":  47830,
+                          "Name":  "Future\u0027s End",
+                          "Hit":  1,
+                          "Big":  104000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  71.2,
+                          "Cast":  0,
+                          "Id":  47832,
+                          "Name":  "Future\u0027s End",
+                          "Hit":  3,
+                          "Big":  169000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  71.7,
+                          "Cast":  0,
+                          "Id":  47806,
+                          "Name":  "The Path of Light",
+                          "Hit":  4,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  72.3,
+                          "Cast":  0,
+                          "Id":  47809,
+                          "Name":  "Spellscatter",
+                          "Hit":  2,
+                          "Big":  202000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  72.3,
+                          "Cast":  0,
+                          "Id":  47810,
+                          "Name":  "Spellwave",
+                          "Hit":  2,
+                          "Big":  182000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  82.8,
+                          "Cast":  0,
+                          "Id":  47806,
+                          "Name":  "The Path of Light",
+                          "Hit":  4,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  83.4,
+                          "Cast":  0,
+                          "Id":  47809,
+                          "Name":  "Spellscatter",
+                          "Hit":  1,
+                          "Big":  196000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  83.4,
+                          "Cast":  0,
+                          "Id":  47808,
+                          "Name":  "Spelldriver",
+                          "Hit":  6,
+                          "Big":  199000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  83.4,
+                          "Cast":  0,
+                          "Id":  47810,
+                          "Name":  "Spellwave",
+                          "Hit":  1,
+                          "Big":  181000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  92,
+                          "Cast":  0,
+                          "Id":  47833,
+                          "Name":  "Past\u0027s End",
+                          "Hit":  3,
+                          "Big":  170000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  92.1,
+                          "Cast":  0,
+                          "Id":  47831,
+                          "Name":  "Past\u0027s End",
+                          "Hit":  1,
+                          "Big":  163000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  92.8,
+                          "Cast":  0,
+                          "Id":  47806,
+                          "Name":  "The Path of Light",
+                          "Hit":  4,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  93.4,
+                          "Cast":  0,
+                          "Id":  47810,
+                          "Name":  "Spellwave",
+                          "Hit":  2,
+                          "Big":  176000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  93.4,
+                          "Cast":  0,
+                          "Id":  47809,
+                          "Name":  "Spellscatter",
+                          "Hit":  2,
+                          "Big":  189000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  103.8,
+                          "Cast":  0,
+                          "Id":  47806,
+                          "Name":  "The Path of Light",
+                          "Hit":  4,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  104.4,
+                          "Cast":  0,
+                          "Id":  47808,
+                          "Name":  "Spelldriver",
+                          "Hit":  6,
+                          "Big":  197000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  104.4,
+                          "Cast":  0,
+                          "Id":  47809,
+                          "Name":  "Spellscatter",
+                          "Hit":  1,
+                          "Big":  200000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  104.4,
+                          "Cast":  0,
+                          "Id":  47810,
+                          "Name":  "Spellwave",
+                          "Hit":  1,
+                          "Big":  174000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  113.1,
+                          "Cast":  0,
+                          "Id":  47831,
+                          "Name":  "Past\u0027s End",
+                          "Hit":  1,
+                          "Big":  152000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  113.2,
+                          "Cast":  0,
+                          "Id":  47833,
+                          "Name":  "Past\u0027s End",
+                          "Hit":  3,
+                          "Big":  171000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  113.8,
+                          "Cast":  0,
+                          "Id":  47806,
+                          "Name":  "The Path of Light",
+                          "Hit":  4,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  114.5,
+                          "Cast":  0,
+                          "Id":  47809,
+                          "Name":  "Spellscatter",
+                          "Hit":  2,
+                          "Big":  184000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  114.5,
+                          "Cast":  0,
+                          "Id":  47810,
+                          "Name":  "Spellwave",
+                          "Hit":  2,
+                          "Big":  194000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  128.3,
+                          "Cast":  4.7,
+                          "Id":  47805,
+                          "Name":  "Light of Judgment",
+                          "Hit":  8,
+                          "Big":  445000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  161.9,
+                          "Cast":  0,
+                          "Id":  47823,
+                          "Name":  "Wings of Destruction",
+                          "Hit":  2,
+                          "Big":  696000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  164,
+                          "Cast":  4.7,
+                          "Id":  49740,
+                          "Name":  "Ultimate Embrace",
+                          "Hit":  2,
+                          "Big":  1255000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  17.6,
+                          "Cast":  4.7,
+                          "Id":  47858,
+                          "Name":  "Bowels of Agony",
+                          "Hit":  8,
+                          "Big":  173000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  41.7,
+                          "Cast":  0,
+                          "Id":  47859,
+                          "Name":  "Stray Flames",
+                          "Hit":  3,
+                          "Big":  270000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  51,
+                          "Cast":  0,
+                          "Id":  47884,
+                          "Name":  "Thunder III",
+                          "Hit":  2,
+                          "Big":  667000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  54.1,
+                          "Cast":  0,
+                          "Id":  47884,
+                          "Name":  "Thunder III",
+                          "Hit":  1,
+                          "Big":  667000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  69.7,
+                          "Cast":  0,
+                          "Id":  47861,
+                          "Name":  "Tsunami",
+                          "Hit":  2,
+                          "Big":  276000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  79.3,
+                          "Cast":  4.7,
+                          "Id":  47872,
+                          "Name":  "Umbra Smash",
+                          "Hit":  8,
+                          "Big":  11000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  79.9,
+                          "Cast":  0,
+                          "Id":  47843,
+                          "Name":  "Ultima Blaster",
+                          "Hit":  8,
+                          "Big":  44000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  82,
+                          "Cast":  0,
+                          "Id":  47843,
+                          "Name":  "Ultima Blaster",
+                          "Hit":  8,
+                          "Big":  44000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  84,
+                          "Cast":  0,
+                          "Id":  47843,
+                          "Name":  "Ultima Blaster",
+                          "Hit":  8,
+                          "Big":  44000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  86,
+                          "Cast":  0,
+                          "Id":  47843,
+                          "Name":  "Ultima Blaster",
+                          "Hit":  8,
+                          "Big":  44000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  88,
+                          "Cast":  0,
+                          "Id":  47843,
+                          "Name":  "Ultima Blaster",
+                          "Hit":  8,
+                          "Big":  43000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  90,
+                          "Cast":  0,
+                          "Id":  47843,
+                          "Name":  "Ultima Blaster",
+                          "Hit":  8,
+                          "Big":  43000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  91,
+                          "Cast":  0,
+                          "Id":  47864,
+                          "Name":  "Cyclone",
+                          "Hit":  8,
+                          "Big":  323000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  92,
+                          "Cast":  0,
+                          "Id":  47843,
+                          "Name":  "Ultima Blaster",
+                          "Hit":  8,
+                          "Big":  44000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  94,
+                          "Cast":  0,
+                          "Id":  47843,
+                          "Name":  "Ultima Blaster",
+                          "Hit":  8,
+                          "Big":  44000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  102.1,
+                          "Cast":  0,
+                          "Id":  47844,
+                          "Name":  "Ultima Blaster",
+                          "Hit":  8,
+                          "Big":  165000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  102.8,
+                          "Cast":  0,
+                          "Id":  47844,
+                          "Name":  "Ultima Blaster",
+                          "Hit":  8,
+                          "Big":  165000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  103.4,
+                          "Cast":  0,
+                          "Id":  47844,
+                          "Name":  "Ultima Blaster",
+                          "Hit":  8,
+                          "Big":  165000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  109.7,
+                          "Cast":  0,
+                          "Id":  47884,
+                          "Name":  "Thunder III",
+                          "Hit":  1,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  112.7,
+                          "Cast":  0,
+                          "Id":  47884,
+                          "Name":  "Thunder III",
+                          "Hit":  1,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  127,
+                          "Cast":  0,
+                          "Id":  47884,
+                          "Name":  "Thunder III",
+                          "Hit":  2,
+                          "Big":  583000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  130,
+                          "Cast":  0,
+                          "Id":  47884,
+                          "Name":  "Thunder III",
+                          "Hit":  1,
+                          "Big":  569000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  140.7,
+                          "Cast":  0,
+                          "Id":  47866,
+                          "Name":  "Earthquake",
+                          "Hit":  8,
+                          "Big":  90000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  142.8,
+                          "Cast":  0,
+                          "Id":  47866,
+                          "Name":  "Earthquake",
+                          "Hit":  7,
+                          "Big":  90000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  150.8,
+                          "Cast":  0,
+                          "Id":  47851,
+                          "Name":  "Shockwave",
+                          "Hit":  8,
+                          "Big":  225000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  158.2,
+                          "Cast":  0,
+                          "Id":  47868,
+                          "Name":  "Nothingness",
+                          "Hit":  1,
+                          "Big":  20000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  165.3,
+                          "Cast":  0,
+                          "Id":  47868,
+                          "Name":  "Nothingness",
+                          "Hit":  2,
+                          "Big":  21000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  168.6,
+                          "Cast":  0,
+                          "Id":  47884,
+                          "Name":  "Thunder III",
+                          "Hit":  1,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  171.6,
+                          "Cast":  0,
+                          "Id":  47884,
+                          "Name":  "Thunder III",
+                          "Hit":  1,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  181.2,
+                          "Cast":  0,
+                          "Id":  47851,
+                          "Name":  "Shockwave",
+                          "Hit":  8,
+                          "Big":  220000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  188.8,
+                          "Cast":  0,
+                          "Id":  47868,
+                          "Name":  "Nothingness",
+                          "Hit":  3,
+                          "Big":  10000000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  190.3,
+                          "Cast":  0,
+                          "Id":  47866,
+                          "Name":  "Earthquake",
+                          "Hit":  7,
+                          "Big":  88000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  193.9,
+                          "Cast":  0,
+                          "Id":  47868,
+                          "Name":  "Nothingness",
+                          "Hit":  3,
+                          "Big":  10000000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  195.4,
+                          "Cast":  0,
+                          "Id":  47866,
+                          "Name":  "Earthquake",
+                          "Hit":  7,
+                          "Big":  87000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  199,
+                          "Cast":  0,
+                          "Id":  47868,
+                          "Name":  "Nothingness",
+                          "Hit":  3,
+                          "Big":  10000000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  200.5,
+                          "Cast":  0,
+                          "Id":  47866,
+                          "Name":  "Earthquake",
+                          "Hit":  7,
+                          "Big":  84000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  209.9,
+                          "Cast":  0,
+                          "Id":  47884,
+                          "Name":  "Thunder III",
+                          "Hit":  2,
+                          "Big":  585000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  212.9,
+                          "Cast":  0,
+                          "Id":  47884,
+                          "Name":  "Thunder III",
+                          "Hit":  1,
+                          "Big":  585000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  223.1,
+                          "Cast":  0,
+                          "Id":  47868,
+                          "Name":  "Nothingness",
+                          "Hit":  3,
+                          "Big":  10000000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  224.6,
+                          "Cast":  0,
+                          "Id":  47866,
+                          "Name":  "Earthquake",
+                          "Hit":  7,
+                          "Big":  45000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  228.2,
+                          "Cast":  0,
+                          "Id":  47868,
+                          "Name":  "Nothingness",
+                          "Hit":  3,
+                          "Big":  10000000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  229.7,
+                          "Cast":  0,
+                          "Id":  47866,
+                          "Name":  "Earthquake",
+                          "Hit":  7,
+                          "Big":  87000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  233.3,
+                          "Cast":  0,
+                          "Id":  47868,
+                          "Name":  "Nothingness",
+                          "Hit":  3,
+                          "Big":  10000000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  234.8,
+                          "Cast":  0,
+                          "Id":  47866,
+                          "Name":  "Earthquake",
+                          "Hit":  7,
+                          "Big":  86000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  239.5,
+                          "Cast":  4.7,
+                          "Id":  48486,
+                          "Name":  "White Hole",
+                          "Hit":  8,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  249.3,
+                          "Cast":  0,
+                          "Id":  47850,
+                          "Name":  "Shocking Impact",
+                          "Hit":  8,
+                          "Big":  233000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  256.7,
+                          "Cast":  0,
+                          "Id":  47868,
+                          "Name":  "Nothingness",
+                          "Hit":  2,
+                          "Big":  10000000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  258.3,
+                          "Cast":  0,
+                          "Id":  47866,
+                          "Name":  "Earthquake",
+                          "Hit":  7,
+                          "Big":  88000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  263.8,
+                          "Cast":  0,
+                          "Id":  47868,
+                          "Name":  "Nothingness",
+                          "Hit":  1,
+                          "Big":  10000000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  265.3,
+                          "Cast":  0,
+                          "Id":  47866,
+                          "Name":  "Earthquake",
+                          "Hit":  7,
+                          "Big":  89000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  276.8,
+                          "Cast":  1.2,
+                          "Id":  47856,
+                          "Name":  "Stomp-a-Mole",
+                          "Hit":  6,
+                          "Big":  233000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  278.1,
+                          "Cast":  1.2,
+                          "Id":  47856,
+                          "Name":  "Stomp-a-Mole",
+                          "Hit":  8,
+                          "Big":  233000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  278.3,
+                          "Cast":  0,
+                          "Id":  47875,
+                          "Name":  "Knock Down",
+                          "Hit":  4,
+                          "Big":  193000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  279.4,
+                          "Cast":  1.2,
+                          "Id":  47856,
+                          "Name":  "Stomp-a-Mole",
+                          "Hit":  6,
+                          "Big":  215000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  280.8,
+                          "Cast":  1.2,
+                          "Id":  47856,
+                          "Name":  "Stomp-a-Mole",
+                          "Hit":  4,
+                          "Big":  214000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  282.2,
+                          "Cast":  0,
+                          "Id":  47856,
+                          "Name":  "Stomp-a-Mole",
+                          "Hit":  2,
+                          "Big":  214000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  283.8,
+                          "Cast":  0,
+                          "Id":  47875,
+                          "Name":  "Knock Down",
+                          "Hit":  4,
+                          "Big":  209000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  15.1,
+                          "Cast":  8.7,
+                          "Id":  47892,
+                          "Name":  "Grand Cross",
+                          "Hit":  8,
+                          "Big":  308000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  20.2,
+                          "Cast":  8.7,
+                          "Id":  47905,
+                          "Name":  "Tsunami",
+                          "Hit":  8,
+                          "Big":  242000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  30.1,
+                          "Cast":  8.7,
+                          "Id":  47892,
+                          "Name":  "Grand Cross",
+                          "Hit":  8,
+                          "Big":  304000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  35.2,
+                          "Cast":  8.7,
+                          "Id":  47904,
+                          "Name":  "Inferno",
+                          "Hit":  8,
+                          "Big":  230000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  45,
+                          "Cast":  8.7,
+                          "Id":  47892,
+                          "Name":  "Grand Cross",
+                          "Hit":  8,
+                          "Big":  303000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  61.1,
+                          "Cast":  5.2,
+                          "Id":  50068,
+                          "Name":  "White Antilight",
+                          "Hit":  5,
+                          "Big":  705000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  61.1,
+                          "Cast":  5.2,
+                          "Id":  50069,
+                          "Name":  "Black Antilight",
+                          "Hit":  3,
+                          "Big":  975000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  70.5,
+                          "Cast":  0,
+                          "Id":  47900,
+                          "Name":  "Death Surge",
+                          "Hit":  8,
+                          "Big":  10000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  75.1,
+                          "Cast":  0,
+                          "Id":  47896,
+                          "Name":  "Death Bolt",
+                          "Hit":  2,
+                          "Big":  200000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  75.1,
+                          "Cast":  0,
+                          "Id":  47898,
+                          "Name":  "Death Wave",
+                          "Hit":  6,
+                          "Big":  173000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  84.2,
+                          "Cast":  0,
+                          "Id":  47895,
+                          "Name":  "Death Shriek",
+                          "Hit":  8,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  88.3,
+                          "Cast":  4.7,
+                          "Id":  49738,
+                          "Name":  "Ultima Upsurge",
+                          "Hit":  8,
+                          "Big":  229000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  100.3,
+                          "Cast":  0,
+                          "Id":  47899,
+                          "Name":  "Death Wave",
+                          "Hit":  2,
+                          "Big":  221000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  100.3,
+                          "Cast":  0,
+                          "Id":  47897,
+                          "Name":  "Death Bolt",
+                          "Hit":  6,
+                          "Big":  172000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  108.2,
+                          "Cast":  0,
+                          "Id":  47894,
+                          "Name":  "Death Shriek",
+                          "Hit":  8,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  127.1,
+                          "Cast":  4.7,
+                          "Id":  49738,
+                          "Name":  "Ultima Upsurge",
+                          "Hit":  8,
+                          "Big":  228000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  8.2,
+                          "Cast":  0,
+                          "Id":  47937,
+                          "Name":  "Ultima Repeater",
+                          "Hit":  8,
+                          "Big":  147000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  8.9,
+                          "Cast":  0,
+                          "Id":  47937,
+                          "Name":  "Ultima Repeater",
+                          "Hit":  8,
+                          "Big":  147000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  9.6,
+                          "Cast":  0,
+                          "Id":  47937,
+                          "Name":  "Ultima Repeater",
+                          "Hit":  8,
+                          "Big":  147000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  10.3,
+                          "Cast":  0,
+                          "Id":  47937,
+                          "Name":  "Ultima Repeater",
+                          "Hit":  8,
+                          "Big":  147000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  13.1,
+                          "Cast":  0,
+                          "Id":  50772,
+                          "Name":  "Fell Forces",
+                          "Hit":  2,
+                          "Big":  81000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  13.1,
+                          "Cast":  0,
+                          "Id":  50771,
+                          "Name":  "Fell Forces",
+                          "Hit":  2,
+                          "Big":  525000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  13.1,
+                          "Cast":  0,
+                          "Id":  50773,
+                          "Name":  "Fell Forces",
+                          "Hit":  4,
+                          "Big":  90000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  16.3,
+                          "Cast":  0,
+                          "Id":  50772,
+                          "Name":  "Fell Forces",
+                          "Hit":  2,
+                          "Big":  82000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  16.3,
+                          "Cast":  0,
+                          "Id":  50771,
+                          "Name":  "Fell Forces",
+                          "Hit":  2,
+                          "Big":  525000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  16.3,
+                          "Cast":  0,
+                          "Id":  50773,
+                          "Name":  "Fell Forces",
+                          "Hit":  4,
+                          "Big":  92000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  19.4,
+                          "Cast":  0,
+                          "Id":  50772,
+                          "Name":  "Fell Forces",
+                          "Hit":  2,
+                          "Big":  82000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  19.4,
+                          "Cast":  0,
+                          "Id":  50771,
+                          "Name":  "Fell Forces",
+                          "Hit":  2,
+                          "Big":  440000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  19.4,
+                          "Cast":  0,
+                          "Id":  50773,
+                          "Name":  "Fell Forces",
+                          "Hit":  4,
+                          "Big":  92000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  25.7,
+                          "Cast":  0,
+                          "Id":  47951,
+                          "Name":  "Chaotic Flood",
+                          "Hit":  8,
+                          "Big":  76000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  26.7,
+                          "Cast":  0,
+                          "Id":  47951,
+                          "Name":  "Chaotic Flood",
+                          "Hit":  8,
+                          "Big":  76000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  27.7,
+                          "Cast":  0,
+                          "Id":  47951,
+                          "Name":  "Chaotic Flood",
+                          "Hit":  8,
+                          "Big":  76000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  28.7,
+                          "Cast":  0,
+                          "Id":  47951,
+                          "Name":  "Chaotic Flood",
+                          "Hit":  8,
+                          "Big":  76000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  38.7,
+                          "Cast":  0,
+                          "Id":  47956,
+                          "Name":  "Holy",
+                          "Hit":  6,
+                          "Big":  178000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  38.7,
+                          "Cast":  0,
+                          "Id":  47954,
+                          "Name":  "Flare",
+                          "Hit":  2,
+                          "Big":  387000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  41.9,
+                          "Cast":  0,
+                          "Id":  47956,
+                          "Name":  "Holy",
+                          "Hit":  3,
+                          "Big":  165000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  41.9,
+                          "Cast":  0,
+                          "Id":  47955,
+                          "Name":  "Chaotic Flare",
+                          "Hit":  2,
+                          "Big":  362000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  45.4,
+                          "Cast":  0,
+                          "Id":  47958,
+                          "Name":  "Chaotic Holy",
+                          "Hit":  1,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  45.4,
+                          "Cast":  0,
+                          "Id":  47957,
+                          "Name":  "Flare Diffusion",
+                          "Hit":  2,
+                          "Big":  361000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  50,
+                          "Cast":  0,
+                          "Id":  50772,
+                          "Name":  "Fell Forces",
+                          "Hit":  3,
+                          "Big":  53000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  50,
+                          "Cast":  0,
+                          "Id":  50771,
+                          "Name":  "Fell Forces",
+                          "Hit":  1,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  50,
+                          "Cast":  0,
+                          "Id":  50773,
+                          "Name":  "Fell Forces",
+                          "Hit":  4,
+                          "Big":  92000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  53.1,
+                          "Cast":  0,
+                          "Id":  50772,
+                          "Name":  "Fell Forces",
+                          "Hit":  3,
+                          "Big":  53000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  53.1,
+                          "Cast":  0,
+                          "Id":  50771,
+                          "Name":  "Fell Forces",
+                          "Hit":  1,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  53.1,
+                          "Cast":  0,
+                          "Id":  50773,
+                          "Name":  "Fell Forces",
+                          "Hit":  4,
+                          "Big":  89000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  68.7,
+                          "Cast":  0,
+                          "Id":  47940,
+                          "Name":  "Blizzard III",
+                          "Hit":  4,
+                          "Big":  172000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  68.7,
+                          "Cast":  0,
+                          "Id":  47941,
+                          "Name":  "Thunder III",
+                          "Hit":  2,
+                          "Big":  167000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  68.7,
+                          "Cast":  0,
+                          "Id":  47939,
+                          "Name":  "Fire III",
+                          "Hit":  2,
+                          "Big":  158000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  74.7,
+                          "Cast":  0,
+                          "Id":  47941,
+                          "Name":  "Thunder III",
+                          "Hit":  4,
+                          "Big":  170000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  74.7,
+                          "Cast":  0,
+                          "Id":  47939,
+                          "Name":  "Fire III",
+                          "Hit":  2,
+                          "Big":  177000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  74.7,
+                          "Cast":  0,
+                          "Id":  47940,
+                          "Name":  "Blizzard III",
+                          "Hit":  2,
+                          "Big":  149000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  80.7,
+                          "Cast":  0,
+                          "Id":  47940,
+                          "Name":  "Blizzard III",
+                          "Hit":  2,
+                          "Big":  169000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  80.7,
+                          "Cast":  0,
+                          "Id":  47941,
+                          "Name":  "Thunder III",
+                          "Hit":  3,
+                          "Big":  595000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  80.7,
+                          "Cast":  0,
+                          "Id":  47939,
+                          "Name":  "Fire III",
+                          "Hit":  3,
+                          "Big":  1585000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  90.1,
+                          "Cast":  0,
+                          "Id":  47937,
+                          "Name":  "Ultima Repeater",
+                          "Hit":  7,
+                          "Big":  132000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  90.8,
+                          "Cast":  0,
+                          "Id":  47937,
+                          "Name":  "Ultima Repeater",
+                          "Hit":  7,
+                          "Big":  132000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  91.5,
+                          "Cast":  0,
+                          "Id":  47937,
+                          "Name":  "Ultima Repeater",
+                          "Hit":  7,
+                          "Big":  132000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  92.2,
+                          "Cast":  0,
+                          "Id":  47937,
+                          "Name":  "Ultima Repeater",
+                          "Hit":  7,
+                          "Big":  132000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  95,
+                          "Cast":  0,
+                          "Id":  50772,
+                          "Name":  "Fell Forces",
+                          "Hit":  2,
+                          "Big":  84000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  95,
+                          "Cast":  0,
+                          "Id":  50771,
+                          "Name":  "Fell Forces",
+                          "Hit":  2,
+                          "Big":  439000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  95,
+                          "Cast":  0,
+                          "Id":  50773,
+                          "Name":  "Fell Forces",
+                          "Hit":  4,
+                          "Big":  87000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  98.2,
+                          "Cast":  0,
+                          "Id":  50772,
+                          "Name":  "Fell Forces",
+                          "Hit":  2,
+                          "Big":  81000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  98.2,
+                          "Cast":  0,
+                          "Id":  50771,
+                          "Name":  "Fell Forces",
+                          "Hit":  2,
+                          "Big":  439000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  98.2,
+                          "Cast":  0,
+                          "Id":  50773,
+                          "Name":  "Fell Forces",
+                          "Hit":  4,
+                          "Big":  87000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  121.6,
+                          "Cast":  0,
+                          "Id":  47935,
+                          "Name":  "Stray Entropy",
+                          "Hit":  8,
+                          "Big":  175000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  130.8,
+                          "Cast":  0,
+                          "Id":  47956,
+                          "Name":  "Holy",
+                          "Hit":  6,
+                          "Big":  177000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  130.8,
+                          "Cast":  0,
+                          "Id":  47954,
+                          "Name":  "Flare",
+                          "Hit":  2,
+                          "Big":  362000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  134,
+                          "Cast":  0,
+                          "Id":  47956,
+                          "Name":  "Holy",
+                          "Hit":  3,
+                          "Big":  177000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  134,
+                          "Cast":  0,
+                          "Id":  47955,
+                          "Name":  "Chaotic Flare",
+                          "Hit":  2,
+                          "Big":  363000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  137.5,
+                          "Cast":  0,
+                          "Id":  47957,
+                          "Name":  "Flare Diffusion",
+                          "Hit":  2,
+                          "Big":  339000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  137.5,
+                          "Cast":  0,
+                          "Id":  47958,
+                          "Name":  "Chaotic Holy",
+                          "Hit":  1,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  142.1,
+                          "Cast":  0,
+                          "Id":  50772,
+                          "Name":  "Fell Forces",
+                          "Hit":  2,
+                          "Big":  83000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  142.1,
+                          "Cast":  0,
+                          "Id":  50771,
+                          "Name":  "Fell Forces",
+                          "Hit":  1,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  142.1,
+                          "Cast":  0,
+                          "Id":  50773,
+                          "Name":  "Fell Forces",
+                          "Hit":  4,
+                          "Big":  91000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  145.2,
+                          "Cast":  0,
+                          "Id":  50772,
+                          "Name":  "Fell Forces",
+                          "Hit":  2,
+                          "Big":  82000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  145.2,
+                          "Cast":  0,
+                          "Id":  50771,
+                          "Name":  "Fell Forces",
+                          "Hit":  2,
+                          "Big":  428000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  145.2,
+                          "Cast":  0,
+                          "Id":  50773,
+                          "Name":  "Fell Forces",
+                          "Hit":  4,
+                          "Big":  90000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  148.4,
+                          "Cast":  0,
+                          "Id":  50772,
+                          "Name":  "Fell Forces",
+                          "Hit":  2,
+                          "Big":  82000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  148.4,
+                          "Cast":  0,
+                          "Id":  50771,
+                          "Name":  "Fell Forces",
+                          "Hit":  2,
+                          "Big":  428000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  148.4,
+                          "Cast":  0,
+                          "Id":  50773,
+                          "Name":  "Fell Forces",
+                          "Hit":  4,
+                          "Big":  90000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  149.7,
+                          "Cast":  9.7,
+                          "Id":  47925,
+                          "Name":  "Forsaken",
+                          "Hit":  8,
+                          "Big":  433000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  164.8,
+                          "Cast":  0,
+                          "Id":  47929,
+                          "Name":  "Forsaken Bonds",
+                          "Hit":  8,
+                          "Big":  303000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  167.9,
+                          "Cast":  0,
+                          "Id":  47926,
+                          "Name":  "Forsaken",
+                          "Hit":  8,
+                          "Big":  333000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  172.9,
+                          "Cast":  0,
+                          "Id":  47929,
+                          "Name":  "Forsaken Bonds",
+                          "Hit":  8,
+                          "Big":  297000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  176,
+                          "Cast":  0,
+                          "Id":  47926,
+                          "Name":  "Forsaken",
+                          "Hit":  8,
+                          "Big":  315000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  181,
+                          "Cast":  0,
+                          "Id":  47929,
+                          "Name":  "Forsaken Bonds",
+                          "Hit":  8,
+                          "Big":  291000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  184.1,
+                          "Cast":  0,
+                          "Id":  47926,
+                          "Name":  "Forsaken",
+                          "Hit":  8,
+                          "Big":  325000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  189.2,
+                          "Cast":  0,
+                          "Id":  47929,
+                          "Name":  "Forsaken Bonds",
+                          "Hit":  8,
+                          "Big":  305000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  194.3,
+                          "Cast":  25.7,
+                          "Id":  47930,
+                          "Name":  "Forsaken Null",
+                          "Hit":  8,
+                          "Big":  10000000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  220.2,
+                          "Cast":  0,
+                          "Id":  47930,
+                          "Name":  "Forsaken Null",
+                          "Hit":  8,
+                          "Big":  10000000
+                      }
+                  ]
+}
