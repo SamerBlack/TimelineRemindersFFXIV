@@ -473,13 +473,22 @@ public class ConfigWindow : Window, IDisposable
             }
         }
 
+        // Only the slots this plan has (e.g. "Second caster" only where the sheet has that column)
+        var planSlots = PremadePlans.SlotsIn(plans[premadeIndex]).ToList();
+        if (planSlots.Count > 0 && planSlots.All(s => s.Key != premadeSlot))
+        {
+            premadeSlot = planSlots[0].Key;
+            if (!PremadePlans.JobsFor(premadeSlot).Contains(premadeJob))
+                premadeJob = PremadePlans.JobsFor(premadeSlot)[0];
+        }
+
         Label("Your slot");
         var slotLabel = PremadePlans.Slots.FirstOrDefault(s => s.Key == premadeSlot).Label ?? premadeSlot;
         using (var combo = ImRaii.Combo("##premadeSlot", slotLabel))
         {
             if (combo.Success)
             {
-                foreach (var (key, label) in PremadePlans.Slots)
+                foreach (var (key, label) in planSlots)
                 {
                     if (ImGui.Selectable(label, key == premadeSlot))
                     {

@@ -1,0 +1,3907 @@
+{
+    "Name":  "DSR - Dragonsong\u0027s Reprise",
+    "DutyName":  "Dragonsong\u0027s Reprise",
+    "TankRoles":  false,
+    "Phases":  [
+                   {
+                       "Name":  "Adelphel, Grinnaux and Charibert",
+                       "Length":  154
+                   },
+                   {
+                       "Name":  "King Thordan",
+                       "Length":  201,
+                       "CastId":  25544,
+                       "CastName":  "Ascalon\u0027s Mercy Concealed",
+                       "Offset":  9.3
+                   },
+                   {
+                       "Name":  "Nidhogg",
+                       "Length":  132,
+                       "CastId":  26381,
+                       "CastName":  "Dive from Grace",
+                       "Offset":  15.5
+                   },
+                   {
+                       "Name":  "The Eyes",
+                       "Length":  77,
+                       "CastId":  26814,
+                       "CastName":  "Hatebound",
+                       "Offset":  15.6
+                   },
+                   {
+                       "Name":  "Rewind",
+                       "Length":  80,
+                       "CastId":  25314,
+                       "CastName":  "Spear of the Fury",
+                       "Offset":  17.7
+                   },
+                   {
+                       "Name":  "King Thordan II",
+                       "Length":  187,
+                       "CastId":  27527,
+                       "CastName":  "The Dragon\u0027s Eye",
+                       "Offset":  7.1
+                   },
+                   {
+                       "Name":  "Nidhogg and Hraesvelgr",
+                       "Length":  235,
+                       "CastId":  27956,
+                       "CastName":  "Great Wyrmsbreath",
+                       "Offset":  11.3
+                   },
+                   {
+                       "Name":  "The Dragon King",
+                       "Length":  221,
+                       "CastId":  28059,
+                       "CastName":  "Exaflare\u0027s Edge",
+                       "Offset":  4.1
+                   }
+               ],
+    "Mechanics":  [
+                      {
+                          "Phase":  2,
+                          "Name":  "Strength of the Ward",
+                          "Hit":  59.0,
+                          "Cells":  {
+                                        "T1":  "Party Mit|a few seconds after the blue markers, to also catch Ancient Quaga",
+                                        "T2":  "Party Mit|a few seconds after the blue markers, to also catch Ancient Quaga",
+                                        "SCH":  "Concit/Exp/Seraph/Fey",
+                                        "SGE":  "EukProg/Holos|with a WHM, save Holos for Final Chorus",
+                                        "WHM":  "Temp",
+                                        "AST":  "Neutral/Horo",
+                                        "PR":  "Party Mit|a few seconds after the blue markers, to also catch Ancient Quaga",
+                                        "EX":  "Barrier"
+                                    }
+                      },
+                      {
+                          "Phase":  2,
+                          "Name":  "Ancient Quaga",
+                          "Hit":  69.8,
+                          "Cells":  {
+                                        "T1":  "Rep",
+                                        "SCH":  "Concit/Fey",
+                                        "SGE":  "EukProg/Kera",
+                                        "WHM":  "Confession",
+                                        "AST":  "CU",
+                                        "M1":  "Feint",
+                                        "M2":  "Feint",
+                                        "CA":  "Addle",
+                                        "EX":  "Dismantle"
+                                    }
+                      },
+                      {
+                          "Phase":  2,
+                          "Name":  "Sanctity of the Ward",
+                          "Hit":  111.3,
+                          "Cells":  {
+                                        "SCH":  "Spread-Lo@88|as the tank buster ends",
+                                        "SGE":  "EukProg/Panhaima/Kera",
+                                        "WHM":  "Bell|for the knight jumps, not the meteors",
+                                        "AST":  "Macro|for the knight jumps, not the meteors",
+                                        "PR2":  "Party Mit"
+                                    }
+                      },
+                      {
+                          "Phase":  2,
+                          "Name":  "Ultimate End",
+                          "Hit":  165.0,
+                          "Cells":  {
+                                        "T1":  "Rep/Party Mit",
+                                        "SCH":  "Concit/Soil",
+                                        "SGE":  "EukProg/Kera",
+                                        "WHM":  "Confession",
+                                        "AST":  "CU",
+                                        "M1":  "Feint",
+                                        "CA":  "Addle"
+                                    }
+                      },
+                      {
+                          "Phase":  2,
+                          "Name":  "Final Chorus (transition)",
+                          "Hit":  203.5,
+                          "Cells":  {
+                                        "T2":  "Party Mit",
+                                        "SCH":  "Spread-Lo",
+                                        "SGE":  "Zoe EukProg/Kera/Physis",
+                                        "AST":  "Neutral",
+                                        "PR":  "Party Mit",
+                                        "EX":  "Barrier"
+                                    }
+                      },
+                      {
+                          "Phase":  3,
+                          "Name":  "First Stack",
+                          "Hit":  30.5,
+                          "Cells":  {
+                                        "T2":  "Rep",
+                                        "SCH":  "Exp/Concit",
+                                        "SGE":  "EukProg/Holos/Kera@21|as the numbers go out, to catch both stacks",
+                                        "WHM":  "Temp@29|right before the stack hits, to catch both stacks",
+                                        "AST":  "Neutral",
+                                        "PR2":  "Party Mit"
+                                    }
+                      },
+                      {
+                          "Phase":  3,
+                          "Name":  "Second Stack",
+                          "Hit":  52.0,
+                          "Cells":  {
+                                        "T1":  "Rep/Party Mit",
+                                        "SCH":  "Concit/Seraph/Soil@21|as the numbers go out, to catch both stacks",
+                                        "SGE":  "EukProg/Panhaima/Kera",
+                                        "WHM":  "Confession",
+                                        "AST":  "CU",
+                                        "M2":  "Feint",
+                                        "CA2":  "Addle",
+                                        "EX":  "Dismantle"
+                                    }
+                      },
+                      {
+                          "Phase":  3,
+                          "Name":  "Soul Tether",
+                          "Hit":  84.2,
+                          "Cells":  {
+                                        "M1":  "Feint",
+                                        "CA":  "Addle"
+                                    }
+                      },
+                      {
+                          "Phase":  3,
+                          "Name":  "Resentment (The Eyes)",
+                          "Hit":  142.0,
+                          "Cells":  {
+                                        "SCH":  "Spread-Lo",
+                                        "SGE":  "Zoe EukProg/Kera",
+                                        "AST":  "Neutral",
+                                        "EX":  "Barrier"
+                                    }
+                      },
+                      {
+                          "Phase":  4,
+                          "Name":  "Orb Pops",
+                          "Hit":  26.8,
+                          "Cells":  {
+                                        "T1":  "Party Mit|if Shake It Off or Divine Veil, after the bleed falls off",
+                                        "T2":  "Party Mit|if Shake It Off or Divine Veil, after the bleed falls off",
+                                        "SCH":  "Concit/Fey/Seraph",
+                                        "SGE":  "EukProg/Kera",
+                                        "AST":  "Macro",
+                                        "PR":  "Party Mit"
+                                    }
+                      },
+                      {
+                          "Phase":  4,
+                          "Name":  "Dives",
+                          "Hit":  45.5,
+                          "Cells":  {
+                                        "SCH":  "Concit/Soil",
+                                        "SGE":  "EukProg/Holos",
+                                        "WHM":  "Confession|use it for Dive 1",
+                                        "PR2":  "Party Mit|or save it for Rewind"
+                                    }
+                      },
+                      {
+                          "Phase":  4,
+                          "Name":  "Steep in Rage",
+                          "Hit":  70.4,
+                          "Cells":  {
+                                        "T1":  "Rep",
+                                        "SCH":  "Concit/Soil",
+                                        "SGE":  "EukProg/Kera",
+                                        "AST":  "CU",
+                                        "M1":  "Feint"
+                                    }
+                      },
+                      {
+                          "Phase":  5,
+                          "Name":  "Rewind: healers",
+                          "Hit":  33.5,
+                          "Cells":  {
+                                        "SCH":  "Spread-Lo",
+                                        "SGE":  "(Late) Zoe EukProg",
+                                        "AST":  "Neutral|when you move to drop your puddle"
+                                    }
+                      },
+                      {
+                          "Phase":  5,
+                          "Name":  "Rewind: melee",
+                          "Hit":  38.6,
+                          "Cells":  {
+                                        "T1":  "Personals M1",
+                                        "T2":  "Personals M2/Rep",
+                                        "SCH":  "Exp|when you move to drop your puddle",
+                                        "SGE":  "Panhaima",
+                                        "WHM":  "Bell/Temp",
+                                        "PR2":  "Party Mit",
+                                        "CA2":  "Addle"
+                                    }
+                      },
+                      {
+                          "Phase":  5,
+                          "Name":  "Rewind: ranged",
+                          "Hit":  43.6,
+                          "Cells":  {
+                                        "T1":  "Party Mit",
+                                        "T2":  "Party Mit",
+                                        "SCH":  "Concit/Soil",
+                                        "SGE":  "EukProg/Kera",
+                                        "PR":  "Party Mit"
+                                    }
+                      },
+                      {
+                          "Phase":  5,
+                          "Name":  "Pure of Heart",
+                          "Hit":  53.7,
+                          "Cells":  {
+                                        "T1":  "Rep",
+                                        "SCH":  "Concit",
+                                        "SGE":  "EukProg",
+                                        "WHM":  "Confession",
+                                        "AST":  "CU",
+                                        "M2":  "Feint",
+                                        "CA":  "Addle",
+                                        "EX":  "Barrier/Dismantle"
+                                    }
+                      },
+                      {
+                          "Phase":  6,
+                          "Name":  "Wrath of the Heavens",
+                          "Hit":  53.6,
+                          "Cells":  {
+                                        "T1":  "Party Mit@49|a few seconds after the protean cleave",
+                                        "T2":  "Party Mit@49|a few seconds after the protean cleave",
+                                        "SCH":  "Spread-Lo/Seraph/Fey",
+                                        "SGE":  "Zoe EukProg/Holos",
+                                        "PR":  "Party Mit|while walking to the safe spot",
+                                        "PR2":  "Party Mit"
+                                    }
+                      },
+                      {
+                          "Phase":  6,
+                          "Name":  "Ancient Quaga",
+                          "Hit":  60.9,
+                          "Cells":  {
+                                        "T1":  "Rep",
+                                        "SCH":  "Concit/Soil",
+                                        "SGE":  "EukProg/Kera",
+                                        "WHM":  "Confession",
+                                        "AST":  "CU",
+                                        "M1":  "Feint",
+                                        "CA2":  "Addle"
+                                    }
+                      },
+                      {
+                          "Phase":  6,
+                          "Name":  "Death of the Heavens",
+                          "Hit":  106.3,
+                          "Cells":  {
+                                        "SCH":  "Concit/Exp",
+                                        "SGE":  "EukProg/Panhaima",
+                                        "WHM":  "Temp",
+                                        "AST":  "Neutral",
+                                        "EX":  "Barrier"
+                                    }
+                      },
+                      {
+                          "Phase":  6,
+                          "Name":  "Ancient Quaga 2",
+                          "Hit":  144.5,
+                          "Cells":  {
+                                        "T1":  "Party Mit/Rep",
+                                        "T2":  "Party Mit",
+                                        "SCH":  "Spread-Lo/Soil",
+                                        "SGE":  "EukProg/Kera",
+                                        "WHM":  "Confession",
+                                        "AST":  "CU",
+                                        "M1":  "Feint@153.5|on the 2nd Heavenly Heel, late in the cast",
+                                        "M2":  "Feint",
+                                        "PR":  "Party Mit",
+                                        "CA":  "Addle"
+                                    }
+                      },
+                      {
+                          "Phase":  7,
+                          "Name":  "Wyrmsbreath 1",
+                          "Hit":  18.4,
+                          "Cells":  {
+                                        "T2":  "Rep@14|around your 4th GCD",
+                                        "SCH":  "Concit/Seraph/Fey/Soil@12|2nd GCD of the phase (after two DoTs)",
+                                        "SGE":  "Zoe EukProg/Kera@12|2nd GCD of the phase (after two DoTs)",
+                                        "PR2":  "Party Mit"
+                                    }
+                      },
+                      {
+                          "Phase":  7,
+                          "Name":  "Akh Afah 1",
+                          "Hit":  36.9,
+                          "Cells":  {
+                                        "T1":  "Rep",
+                                        "SCH":  "Concit/Soil",
+                                        "SGE":  "EukProg/Kera",
+                                        "WHM":  "Confession",
+                                        "AST":  "CU"
+                                    }
+                      },
+                      {
+                          "Phase":  7,
+                          "Name":  "Wroth Flames",
+                          "Hit":  75.6,
+                          "Cells":  {
+                                        "T1":  "Party Mit",
+                                        "T2":  "Party Mit/Rep",
+                                        "SCH":  "Spread-Lo/Exp/(Early) Soil",
+                                        "SGE":  "EukProg/Panhaima/Holos/(Early) Kera",
+                                        "WHM":  "Temp/Bell/Confession",
+                                        "AST":  "Neutral",
+                                        "M1":  "Feint@115|on Hraesvelgr, for Hallowed Wings 2",
+                                        "M2":  "Feint",
+                                        "PR":  "Party Mit",
+                                        "CA":  "Addle",
+                                        "EX":  "Dismantle/Barrier"
+                                    }
+                      },
+                      {
+                          "Phase":  7,
+                          "Name":  "Akh Afah 2",
+                          "Hit":  106.1,
+                          "Cells":  {
+                                        "T1":  "Rep",
+                                        "SCH":  "Concit/Soil",
+                                        "SGE":  "EukProg/Kera",
+                                        "AST":  "CU"
+                                    }
+                      },
+                      {
+                          "Phase":  7,
+                          "Name":  "Wyrmsbreath 2",
+                          "Hit":  138.7,
+                          "Cells":  {
+                                        "SCH":  "Concit|single-target shield the melee/Seraph/Fey",
+                                        "SGE":  "EukProg|single-target shield the melee",
+                                        "WHM":  "Confession",
+                                        "PR2":  "Party Mit",
+                                        "CA2":  "Addle|or save it for Hallowed Wings 2"
+                                    }
+                      },
+                      {
+                          "Phase":  7,
+                          "Name":  "Cauterize",
+                          "Hit":  150.9,
+                          "Cells":  {
+                                        "T2":  "Rep",
+                                        "SCH":  "Concit/Soil/Seraph",
+                                        "SGE":  "EukProg/Kera",
+                                        "AST":  "Macro"
+                                    }
+                      },
+                      {
+                          "Phase":  7,
+                          "Name":  "Transition (Dragon King)",
+                          "Hit":  226.1,
+                          "Cells":  {
+                                        "T1":  "Party Mit|after the 2nd bleed falls off",
+                                        "T2":  "Party Mit|after the 2nd bleed falls off",
+                                        "SCH":  "Spread-Lo|after the 2nd bleed falls off/Soil",
+                                        "SGE":  "Zoe EukProg/Holos|after the 2nd bleed falls off/Kera",
+                                        "WHM":  "Confession",
+                                        "AST":  "CU",
+                                        "PR":  "Party Mit|after the 2nd bleed falls off",
+                                        "EX":  "Barrier"
+                                    }
+                      },
+                      {
+                          "Phase":  8,
+                          "Name":  "Akh Morn 1",
+                          "Hit":  31.8,
+                          "Cells":  {
+                                        "T1":  "Rep",
+                                        "SCH":  "Concit/Fey/Soil@20|early, after the 2nd melee auto",
+                                        "SGE":  "EukProg/Panhaima/Kera@20|early, after the 2nd melee auto",
+                                        "WHM":  "Temp",
+                                        "AST":  "Neutral",
+                                        "M1":  "Feint",
+                                        "PR2":  "Party Mit|with a Scholar; otherwise save it for Gigaflare 1",
+                                        "CA":  "Addle"
+                                    }
+                      },
+                      {
+                          "Phase":  8,
+                          "Name":  "Gigaflare 1",
+                          "Hit":  57.5,
+                          "Cells":  {
+                                        "T2":  "Rep",
+                                        "SCH":  "Concit/Soil/Exp/Seraph",
+                                        "SGE":  "EukProg/Kera",
+                                        "WHM":  "Bell/Confession",
+                                        "AST":  "CU",
+                                        "M2":  "Feint",
+                                        "CA2":  "Addle",
+                                        "EX":  "Dismantle"
+                                    }
+                      },
+                      {
+                          "Phase":  8,
+                          "Name":  "Akh Morn 2",
+                          "Hit":  110.7,
+                          "Cells":  {
+                                        "T1":  "Rep",
+                                        "SCH":  "Concit/Soil@100|early, after the 2nd melee auto",
+                                        "SGE":  "EukProg/Kera@100|early, after the 2nd melee auto",
+                                        "PR":  "Party Mit"
+                                    }
+                      },
+                      {
+                          "Phase":  8,
+                          "Name":  "Gigaflare 2",
+                          "Hit":  137.5,
+                          "Cells":  {
+                                        "T1":  "Party Mit@138.6|after the first hit",
+                                        "T2":  "Party Mit@138.6|after the first hit/Rep",
+                                        "SCH":  "Spread-Lo/Soil",
+                                        "SGE":  "EukProg/Holos/Kera",
+                                        "WHM":  "Temp/Confession",
+                                        "AST":  "CU/Macro",
+                                        "M1":  "Feint",
+                                        "PR2":  "Party Mit",
+                                        "CA":  "Addle",
+                                        "EX":  "Barrier"
+                                    }
+                      },
+                      {
+                          "Phase":  8,
+                          "Name":  "Akh Morn 3",
+                          "Hit":  190.7,
+                          "Cells":  {
+                                        "T1":  "Rep",
+                                        "SCH":  "Concit/Exp/Seraph/Soil/Fey",
+                                        "SGE":  "Zoe EukProg/Kera/Panhaima",
+                                        "AST":  "Neutral",
+                                        "M2":  "Feint",
+                                        "CA2":  "Addle",
+                                        "EX":  "Dismantle"
+                                    }
+                      }
+                  ],
+    "TankMechanics":  [
+                          {
+                              "Phase":  2,
+                              "Name":  "Ascalon\u0027s Might 1",
+                              "Hit":  15.4,
+                              "Cells":  {
+                                            "WAR/DRK MT":  "Holmgang",
+                                            "DRK/WAR OT":  "Holmgang",
+                                            "WAR/GNB MT":  "Holmgang",
+                                            "GNB/WAR OT":  "Holmgang",
+                                            "GNB/DRK MT":  "Nebula/HoC/Reprisal",
+                                            "DRK/GNB OT":  "Nebula/HoC/Reprisal",
+                                            "GNB/PLD MT":  "Bolide",
+                                            "PLD/GNB OT":  "Bolide",
+                                            "PLD/DRK MT":  "Rampart/Bulwark/Sheltron",
+                                            "DRK/PLD OT":  "Rampart/Bulwark/Sheltron",
+                                            "WAR/PLD MT":  "Holmgang",
+                                            "PLD/WAR OT":  "Holmgang",
+                                            "DRK/GNB MT":  "TBN|on your co-tank/Oblation|on your co-tank",
+                                            "GNB/DRK OT":  "TBN|on your co-tank/Oblation|on your co-tank",
+                                            "DRK/PLD MT":  "TBN|on your co-tank/Oblation|on your co-tank",
+                                            "PLD/DRK OT":  "TBN|on your co-tank/Oblation|on your co-tank"
+                                        }
+                          },
+                          {
+                              "Phase":  2,
+                              "Name":  "Strength of the Ward",
+                              "Hit":  59,
+                              "Cells":  {
+                                            "GNB/DRK MT":  "Rampart/Camo/HoC",
+                                            "DRK/GNB OT":  "Rampart/Camo/HoC",
+                                            "GNB/PLD MT":  "Kitchen Sink",
+                                            "PLD/GNB OT":  "Kitchen Sink",
+                                            "DRK/GNB MT":  "Kitchen Sink",
+                                            "GNB/DRK OT":  "Kitchen Sink",
+                                            "DRK/PLD MT":  "Kitchen Sink",
+                                            "PLD/DRK OT":  "Kitchen Sink",
+                                            "PLD/GNB MT":  "Kitchen Sink/Intervention|on your co-tank",
+                                            "GNB/PLD OT":  "Kitchen Sink/Intervention|on your co-tank",
+                                            "GNB/WAR MT":  "Kitchen Sink",
+                                            "WAR/GNB OT":  "Kitchen Sink",
+                                            "DRK/WAR MT":  "Kitchen Sink",
+                                            "WAR/DRK OT":  "Kitchen Sink",
+                                            "WAR/GNB MT":  "Kitchen Sink",
+                                            "GNB/WAR OT":  "Kitchen Sink",
+                                            "WAR/PLD MT":  "Kitchen Sink",
+                                            "PLD/WAR OT":  "Kitchen Sink",
+                                            "WAR/DRK MT":  "Kitchen Sink",
+                                            "DRK/WAR OT":  "Kitchen Sink",
+                                            "PLD/WAR MT":  "Kitchen Sink",
+                                            "WAR/PLD OT":  "Kitchen Sink",
+                                            "PLD/DRK MT":  "Sentinel/Sheltron",
+                                            "DRK/PLD OT":  "Sentinel/Sheltron"
+                                        }
+                          },
+                          {
+                              "Phase":  2,
+                              "Name":  "Ascalon\u0027s Might 2",
+                              "Hit":  83.4,
+                              "Cells":  {
+                                            "PLD/GNB MT":  "Hallowed Ground",
+                                            "GNB/PLD OT":  "Hallowed Ground",
+                                            "GNB/DRK MT":  "Bolide",
+                                            "DRK/GNB OT":  "Bolide",
+                                            "PLD/DRK MT":  "Hallowed Ground",
+                                            "DRK/PLD OT":  "Hallowed Ground",
+                                            "PLD/WAR MT":  "Hallowed Ground",
+                                            "WAR/PLD OT":  "Hallowed Ground",
+                                            "GNB/WAR MT":  "Bolide",
+                                            "WAR/GNB OT":  "Bolide",
+                                            "DRK/WAR MT":  "Living Dead",
+                                            "WAR/DRK OT":  "Living Dead"
+                                        }
+                          },
+                          {
+                              "Phase":  3,
+                              "Name":  "Soul Tether",
+                              "Hit":  84.2,
+                              "Cells":  {
+                                            "GNB/DRK MT":  "Kitchen Sink",
+                                            "DRK/GNB OT":  "Kitchen Sink",
+                                            "GNB/PLD MT":  "Kitchen Sink",
+                                            "PLD/GNB OT":  "Kitchen Sink",
+                                            "DRK/GNB MT":  "Living Dead/TBN|on your co-tank/Oblation|on your co-tank",
+                                            "GNB/DRK OT":  "Living Dead/TBN|on your co-tank/Oblation|on your co-tank",
+                                            "DRK/PLD MT":  "Living Dead/TBN|on your co-tank/Oblation|on your co-tank",
+                                            "PLD/DRK OT":  "Living Dead/TBN|on your co-tank/Oblation|on your co-tank",
+                                            "PLD/GNB MT":  "Kitchen Sink/Intervention|on your co-tank",
+                                            "GNB/PLD OT":  "Kitchen Sink/Intervention|on your co-tank",
+                                            "GNB/WAR MT":  "Kitchen Sink",
+                                            "WAR/GNB OT":  "Kitchen Sink",
+                                            "DRK/WAR MT":  "Kitchen Sink",
+                                            "WAR/DRK OT":  "Kitchen Sink",
+                                            "WAR/GNB MT":  "Holmgang/Nascent|on your co-tank",
+                                            "GNB/WAR OT":  "Holmgang/Nascent|on your co-tank",
+                                            "WAR/PLD MT":  "Holmgang/Nascent|on your co-tank",
+                                            "PLD/WAR OT":  "Holmgang/Nascent|on your co-tank",
+                                            "WAR/DRK MT":  "Holmgang/Nascent|on your co-tank",
+                                            "DRK/WAR OT":  "Holmgang/Nascent|on your co-tank",
+                                            "PLD/WAR MT":  "Kitchen Sink",
+                                            "WAR/PLD OT":  "Kitchen Sink",
+                                            "PLD/DRK MT":  "Kitchen Sink",
+                                            "DRK/PLD OT":  "Kitchen Sink"
+                                        }
+                          },
+                          {
+                              "Phase":  6,
+                              "Name":  "Heavenly Heel 1",
+                              "Hit":  71.3,
+                              "Cells":  {
+                                            "PLD/GNB MT":  "Hallowed Ground",
+                                            "GNB/PLD OT":  "Hallowed Ground",
+                                            "WAR/DRK MT":  "Holmgang",
+                                            "DRK/WAR OT":  "Holmgang",
+                                            "WAR/GNB MT":  "Holmgang",
+                                            "GNB/WAR OT":  "Holmgang",
+                                            "GNB/DRK MT":  "Bolide",
+                                            "DRK/GNB OT":  "Bolide",
+                                            "PLD/DRK MT":  "Hallowed Ground",
+                                            "DRK/PLD OT":  "Hallowed Ground",
+                                            "WAR/PLD MT":  "Holmgang",
+                                            "PLD/WAR OT":  "Holmgang"
+                                        }
+                          },
+                          {
+                              "Phase":  6,
+                              "Name":  "Heavenly Heel 2 / Ascalon\u0027s Might",
+                              "Hit":  154.6,
+                              "Cells":  {
+                                            "WAR/GNB MT":  "Vengeance/Bloodwhetting|take slashes",
+                                            "GNB/WAR OT":  "Vengeance/Bloodwhetting|take slashes",
+                                            "GNB/WAR MT":  "Nebula/HoC|take heel",
+                                            "WAR/GNB OT":  "Nebula/HoC|take heel",
+                                            "GNB/PLD MT":  "Bolide",
+                                            "PLD/GNB OT":  "Bolide",
+                                            "PLD/WAR MT":  "Sentinel/Sheltron|take heel/Intervention|on your co-tank",
+                                            "WAR/PLD OT":  "Sentinel/Sheltron|take heel/Intervention|on your co-tank",
+                                            "WAR/PLD MT":  "Vengeance/Bloodwhetting|take slashes",
+                                            "PLD/WAR OT":  "Vengeance/Bloodwhetting|take slashes",
+                                            "DRK/GNB MT":  "Living Dead",
+                                            "GNB/DRK OT":  "Living Dead",
+                                            "DRK/PLD MT":  "Living Dead",
+                                            "PLD/DRK OT":  "Living Dead",
+                                            "DRK/WAR MT":  "Living Dead",
+                                            "WAR/DRK OT":  "Living Dead"
+                                        }
+                          },
+                          {
+                              "Phase":  7,
+                              "Name":  "Wyrmsbreath 1",
+                              "Hit":  18.4,
+                              "Cells":  {
+                                            "GNB/DRK MT":  "Nebula/HoC/HoC|on your co-tank, if they take the buster alone",
+                                            "DRK/GNB OT":  "Nebula/HoC/HoC|on your co-tank, if they take the buster alone",
+                                            "GNB/PLD MT":  "Nebula/HoC/HoC|on your co-tank, if they take the buster alone",
+                                            "PLD/GNB OT":  "Nebula/HoC/HoC|on your co-tank, if they take the buster alone",
+                                            "DRK/GNB MT":  "Shadow Wall/Oblation/TBN/TBN|on your co-tank, if they take the buster alone",
+                                            "GNB/DRK OT":  "Shadow Wall/Oblation/TBN/TBN|on your co-tank, if they take the buster alone",
+                                            "DRK/PLD MT":  "Shadow Wall/Oblation/TBN/TBN|on your co-tank, if they take the buster alone",
+                                            "PLD/DRK OT":  "Shadow Wall/Oblation/TBN/TBN|on your co-tank, if they take the buster alone",
+                                            "PLD/GNB MT":  "Sentinel/Sheltron/Intervention|on your co-tank, if they take the buster alone",
+                                            "GNB/PLD OT":  "Sentinel/Sheltron/Intervention|on your co-tank, if they take the buster alone",
+                                            "GNB/WAR MT":  "HoC/HoC|on your co-tank, if they take the buster alone",
+                                            "WAR/GNB OT":  "HoC/HoC|on your co-tank, if they take the buster alone",
+                                            "DRK/WAR MT":  "Shadow Wall/Oblation/TBN/TBN|on your co-tank, if they take the buster alone",
+                                            "WAR/DRK OT":  "Shadow Wall/Oblation/TBN/TBN|on your co-tank, if they take the buster alone",
+                                            "WAR/GNB MT":  "Bloodwhetting/Nascent|on your co-tank, if they take the buster alone",
+                                            "GNB/WAR OT":  "Bloodwhetting/Nascent|on your co-tank, if they take the buster alone",
+                                            "WAR/PLD MT":  "Bloodwhetting/Nascent|on your co-tank, if they take the buster alone",
+                                            "PLD/WAR OT":  "Bloodwhetting/Nascent|on your co-tank, if they take the buster alone",
+                                            "WAR/DRK MT":  "Vengeance/Bloodwhetting/Nascent|on your co-tank, if they take the buster alone",
+                                            "DRK/WAR OT":  "Vengeance/Bloodwhetting/Nascent|on your co-tank, if they take the buster alone",
+                                            "PLD/WAR MT":  "Sheltron/Intervention|on your co-tank, if they take the buster alone",
+                                            "WAR/PLD OT":  "Sheltron/Intervention|on your co-tank, if they take the buster alone",
+                                            "PLD/DRK MT":  "Sentinel/Sheltron/Intervention|on your co-tank, if they take the buster alone",
+                                            "DRK/PLD OT":  "Sentinel/Sheltron/Intervention|on your co-tank, if they take the buster alone"
+                                        }
+                          },
+                          {
+                              "Phase":  7,
+                              "Name":  "Hallowed Wings 1",
+                              "Hit":  51.2,
+                              "Cells":  {
+                                            "GNB/DRK MT":  "Rampart/HoC",
+                                            "DRK/GNB OT":  "Rampart/HoC",
+                                            "GNB/PLD MT":  "Rampart/HoC",
+                                            "PLD/GNB OT":  "Rampart/HoC",
+                                            "DRK/GNB MT":  "Rampart/Dark Mind/Oblation/TBN",
+                                            "GNB/DRK OT":  "Rampart/Dark Mind/Oblation/TBN",
+                                            "DRK/PLD MT":  "Rampart/Dark Mind/Oblation/TBN",
+                                            "PLD/DRK OT":  "Rampart/Dark Mind/Oblation/TBN",
+                                            "PLD/GNB MT":  "Rampart/Sheltron",
+                                            "GNB/PLD OT":  "Rampart/Sheltron",
+                                            "GNB/WAR MT":  "Rampart/HoC",
+                                            "WAR/GNB OT":  "Rampart/HoC",
+                                            "DRK/WAR MT":  "Rampart/Dark Mind/Oblation/TBN",
+                                            "WAR/DRK OT":  "Rampart/Dark Mind/Oblation/TBN",
+                                            "WAR/GNB MT":  "Rampart/Bloodwhetting/Equilibrium",
+                                            "GNB/WAR OT":  "Rampart/Bloodwhetting/Equilibrium",
+                                            "WAR/PLD MT":  "Rampart/Bloodwhetting/Equilibrium",
+                                            "PLD/WAR OT":  "Rampart/Bloodwhetting/Equilibrium",
+                                            "WAR/DRK MT":  "Rampart/Bloodwhetting/Equilibrium",
+                                            "DRK/WAR OT":  "Rampart/Bloodwhetting/Equilibrium",
+                                            "PLD/WAR MT":  "Rampart/Sheltron",
+                                            "WAR/PLD OT":  "Rampart/Sheltron",
+                                            "PLD/DRK MT":  "Rampart/Sheltron",
+                                            "DRK/PLD OT":  "Rampart/Sheltron"
+                                        }
+                          },
+                          {
+                              "Phase":  7,
+                              "Name":  "Hallowed Wings 2",
+                              "Hit":  118.8,
+                              "Cells":  {
+                                            "GNB/DRK MT":  "Camo/HoC",
+                                            "DRK/GNB OT":  "Camo/HoC",
+                                            "GNB/PLD MT":  "Camo/HoC",
+                                            "PLD/GNB OT":  "Camo/HoC",
+                                            "DRK/GNB MT":  "Dark Mind/Oblation/TBN",
+                                            "GNB/DRK OT":  "Dark Mind/Oblation/TBN",
+                                            "DRK/PLD MT":  "Dark Mind/Oblation/TBN",
+                                            "PLD/DRK OT":  "Dark Mind/Oblation/TBN",
+                                            "PLD/GNB MT":  "Bulwark/Sheltron",
+                                            "GNB/PLD OT":  "Bulwark/Sheltron",
+                                            "GNB/WAR MT":  "Camo/HoC",
+                                            "WAR/GNB OT":  "Camo/HoC",
+                                            "DRK/WAR MT":  "Dark Mind/Oblation/TBN",
+                                            "WAR/DRK OT":  "Dark Mind/Oblation/TBN",
+                                            "WAR/GNB MT":  "Thrill/Bloodwhetting",
+                                            "GNB/WAR OT":  "Thrill/Bloodwhetting",
+                                            "WAR/PLD MT":  "Thrill/Bloodwhetting",
+                                            "PLD/WAR OT":  "Thrill/Bloodwhetting",
+                                            "WAR/DRK MT":  "Thrill/Bloodwhetting",
+                                            "DRK/WAR OT":  "Thrill/Bloodwhetting",
+                                            "PLD/WAR MT":  "Bulwark/Sheltron/Intervention|on your co-tank",
+                                            "WAR/PLD OT":  "Bulwark/Sheltron/Intervention|on your co-tank",
+                                            "PLD/DRK MT":  "Bulwark/Sheltron",
+                                            "DRK/PLD OT":  "Bulwark/Sheltron"
+                                        }
+                          },
+                          {
+                              "Phase":  7,
+                              "Name":  "Wyrmsbreath 2",
+                              "Hit":  138.7,
+                              "Cells":  {
+                                            "GNB/DRK MT":  "Rampart@131.6|at the start of the cast/Nebula@136.4|at 80% of the cast (the B in Wyrmsbreath)",
+                                            "DRK/GNB OT":  "Rampart@131.6|at the start of the cast/Nebula@136.4|at 80% of the cast (the B in Wyrmsbreath)",
+                                            "GNB/PLD MT":  "Rampart@131.6|at the start of the cast/Nebula@136.4|at 80% of the cast (the B in Wyrmsbreath)",
+                                            "PLD/GNB OT":  "Rampart@131.6|at the start of the cast/Nebula@136.4|at 80% of the cast (the B in Wyrmsbreath)",
+                                            "DRK/GNB MT":  "Rampart@131.6|at the start of the cast/Shadow Wall@136.4|at 80% of the cast (the B in Wyrmsbreath)",
+                                            "GNB/DRK OT":  "Rampart@131.6|at the start of the cast/Shadow Wall@136.4|at 80% of the cast (the B in Wyrmsbreath)",
+                                            "DRK/PLD MT":  "Rampart@131.6|at the start of the cast/Shadow Wall@136.4|at 80% of the cast (the B in Wyrmsbreath)",
+                                            "PLD/DRK OT":  "Rampart@131.6|at the start of the cast/Shadow Wall@136.4|at 80% of the cast (the B in Wyrmsbreath)",
+                                            "PLD/GNB MT":  "Rampart@131.6|at the start of the cast/Sentinel@136.4|at 80% of the cast (the B in Wyrmsbreath)",
+                                            "GNB/PLD OT":  "Rampart@131.6|at the start of the cast/Sentinel@136.4|at 80% of the cast (the B in Wyrmsbreath)",
+                                            "GNB/WAR MT":  "Rampart@131.6|at the start of the cast/Nebula@136.4|at 80% of the cast (the B in Wyrmsbreath)",
+                                            "WAR/GNB OT":  "Rampart@131.6|at the start of the cast/Nebula@136.4|at 80% of the cast (the B in Wyrmsbreath)",
+                                            "DRK/WAR MT":  "Rampart@131.6|at the start of the cast/Shadow Wall@136.4|at 80% of the cast (the B in Wyrmsbreath)",
+                                            "WAR/DRK OT":  "Rampart@131.6|at the start of the cast/Shadow Wall@136.4|at 80% of the cast (the B in Wyrmsbreath)",
+                                            "WAR/GNB MT":  "Vengeance/Rampart@131.6|at the start of the cast/Equilibrium",
+                                            "GNB/WAR OT":  "Vengeance/Rampart@131.6|at the start of the cast/Equilibrium",
+                                            "WAR/PLD MT":  "Vengeance/Rampart@131.6|at the start of the cast/Equilibrium",
+                                            "PLD/WAR OT":  "Vengeance/Rampart@131.6|at the start of the cast/Equilibrium",
+                                            "WAR/DRK MT":  "Vengeance/Rampart@131.6|at the start of the cast/Equilibrium",
+                                            "DRK/WAR OT":  "Vengeance/Rampart@131.6|at the start of the cast/Equilibrium",
+                                            "PLD/WAR MT":  "Rampart@131.6|at the start of the cast/Sentinel@136.4|at 80% of the cast (the B in Wyrmsbreath)",
+                                            "WAR/PLD OT":  "Rampart@131.6|at the start of the cast/Sentinel@136.4|at 80% of the cast (the B in Wyrmsbreath)",
+                                            "PLD/DRK MT":  "Rampart@131.6|at the start of the cast/Sentinel@136.4|at 80% of the cast (the B in Wyrmsbreath)",
+                                            "DRK/PLD OT":  "Rampart@131.6|at the start of the cast/Sentinel@136.4|at 80% of the cast (the B in Wyrmsbreath)"
+                                        }
+                          },
+                          {
+                              "Phase":  7,
+                              "Name":  "Cauterize",
+                              "Hit":  150.9,
+                              "Cells":  {
+                                            "GNB/DRK MT":  "Rampart/Nebula/HoC",
+                                            "DRK/GNB OT":  "Rampart/Nebula/HoC",
+                                            "GNB/PLD MT":  "Rampart/Nebula/HoC",
+                                            "PLD/GNB OT":  "Rampart/Nebula/HoC",
+                                            "DRK/GNB MT":  "Rampart/Shadow Wall/Oblation/TBN",
+                                            "GNB/DRK OT":  "Rampart/Shadow Wall/Oblation/TBN",
+                                            "DRK/PLD MT":  "Rampart/Shadow Wall/Oblation/TBN",
+                                            "PLD/DRK OT":  "Rampart/Shadow Wall/Oblation/TBN",
+                                            "PLD/GNB MT":  "Rampart/Sentinel/Sheltron/Intervention|on your co-tank",
+                                            "GNB/PLD OT":  "Rampart/Sentinel/Sheltron/Intervention|on your co-tank",
+                                            "GNB/WAR MT":  "Rampart/Nebula/HoC",
+                                            "WAR/GNB OT":  "Rampart/Nebula/HoC",
+                                            "DRK/WAR MT":  "Rampart/Shadow Wall/Oblation/TBN",
+                                            "WAR/DRK OT":  "Rampart/Shadow Wall/Oblation/TBN",
+                                            "WAR/GNB MT":  "Holmgang/Nascent|on your co-tank",
+                                            "GNB/WAR OT":  "Holmgang/Nascent|on your co-tank",
+                                            "WAR/PLD MT":  "Holmgang/Nascent|on your co-tank",
+                                            "PLD/WAR OT":  "Holmgang/Nascent|on your co-tank",
+                                            "WAR/DRK MT":  "Holmgang/Nascent|on your co-tank",
+                                            "DRK/WAR OT":  "Holmgang/Nascent|on your co-tank",
+                                            "PLD/WAR MT":  "Rampart/Sentinel/Sheltron",
+                                            "WAR/PLD OT":  "Rampart/Sentinel/Sheltron",
+                                            "PLD/DRK MT":  "Rampart/Sentinel/Sheltron/Intervention|on your co-tank",
+                                            "DRK/PLD OT":  "Rampart/Sentinel/Sheltron/Intervention|on your co-tank"
+                                        }
+                          },
+                          {
+                              "Phase":  8,
+                              "Name":  "Akh Morn 1",
+                              "Hit":  31.8,
+                              "Cells":  {
+                                            "GNB/DRK MT":  "Kitchen Sink",
+                                            "DRK/GNB OT":  "Kitchen Sink",
+                                            "GNB/PLD MT":  "Rampart/Camo/HoC",
+                                            "PLD/GNB OT":  "Rampart/Camo/HoC",
+                                            "DRK/GNB MT":  "Rampart/Dark Mind/Oblation/TBN",
+                                            "GNB/DRK OT":  "Rampart/Dark Mind/Oblation/TBN",
+                                            "DRK/PLD MT":  "Rampart/Dark Mind/Oblation/TBN",
+                                            "PLD/DRK OT":  "Rampart/Dark Mind/Oblation/TBN",
+                                            "PLD/GNB MT":  "Kitchen Sink",
+                                            "GNB/PLD OT":  "Kitchen Sink",
+                                            "GNB/WAR MT":  "Kitchen Sink",
+                                            "WAR/GNB OT":  "Kitchen Sink",
+                                            "DRK/WAR MT":  "Kitchen Sink",
+                                            "WAR/DRK OT":  "Kitchen Sink",
+                                            "WAR/GNB MT":  "Rampart@14|after the 3rd explosion of the first exaflares/Bloodwhetting",
+                                            "GNB/WAR OT":  "Rampart@14|after the 3rd explosion of the first exaflares/Bloodwhetting",
+                                            "WAR/PLD MT":  "Rampart@14|after the 3rd explosion of the first exaflares/Bloodwhetting",
+                                            "PLD/WAR OT":  "Rampart@14|after the 3rd explosion of the first exaflares/Bloodwhetting",
+                                            "WAR/DRK MT":  "Rampart@14|after the 3rd explosion of the first exaflares/Bloodwhetting",
+                                            "DRK/WAR OT":  "Rampart@14|after the 3rd explosion of the first exaflares/Bloodwhetting",
+                                            "PLD/WAR MT":  "Kitchen Sink",
+                                            "WAR/PLD OT":  "Kitchen Sink",
+                                            "PLD/DRK MT":  "Kitchen Sink",
+                                            "DRK/PLD OT":  "Kitchen Sink"
+                                        }
+                          },
+                          {
+                              "Phase":  8,
+                              "Name":  "Akh Morn 2",
+                              "Hit":  110.7,
+                              "Cells":  {
+                                            "GNB/DRK MT":  "Bolide/HoC|on your co-tank",
+                                            "DRK/GNB OT":  "Bolide/HoC|on your co-tank",
+                                            "GNB/PLD MT":  "Kitchen Sink",
+                                            "PLD/GNB OT":  "Kitchen Sink",
+                                            "DRK/GNB MT":  "Kitchen Sink",
+                                            "GNB/DRK OT":  "Kitchen Sink",
+                                            "DRK/PLD MT":  "Kitchen Sink",
+                                            "PLD/DRK OT":  "Kitchen Sink",
+                                            "PLD/GNB MT":  "Hallowed Ground/Intervention|on your co-tank",
+                                            "GNB/PLD OT":  "Hallowed Ground/Intervention|on your co-tank",
+                                            "GNB/WAR MT":  "Bolide/HoC|on your co-tank",
+                                            "WAR/GNB OT":  "Bolide/HoC|on your co-tank",
+                                            "DRK/WAR MT":  "Living Dead/TBN|on your co-tank/Oblation|on your co-tank",
+                                            "WAR/DRK OT":  "Living Dead/TBN|on your co-tank/Oblation|on your co-tank",
+                                            "WAR/GNB MT":  "Kitchen Sink",
+                                            "GNB/WAR OT":  "Kitchen Sink",
+                                            "WAR/PLD MT":  "Kitchen Sink",
+                                            "PLD/WAR OT":  "Kitchen Sink",
+                                            "WAR/DRK MT":  "Kitchen Sink",
+                                            "DRK/WAR OT":  "Kitchen Sink",
+                                            "PLD/WAR MT":  "Hallowed Ground/Intervention|on your co-tank",
+                                            "WAR/PLD OT":  "Hallowed Ground/Intervention|on your co-tank",
+                                            "PLD/DRK MT":  "Hallowed Ground/Intervention|on your co-tank",
+                                            "DRK/PLD OT":  "Hallowed Ground/Intervention|on your co-tank"
+                                        }
+                          },
+                          {
+                              "Phase":  8,
+                              "Name":  "Akh Morn 3",
+                              "Hit":  190.7,
+                              "Cells":  {
+                                            "GNB/DRK MT":  "Kitchen Sink",
+                                            "DRK/GNB OT":  "Kitchen Sink",
+                                            "GNB/PLD MT":  "Bolide/HoC|on your co-tank",
+                                            "PLD/GNB OT":  "Bolide/HoC|on your co-tank",
+                                            "DRK/GNB MT":  "Living Dead/TBN|on your co-tank/Oblation|on your co-tank",
+                                            "GNB/DRK OT":  "Living Dead/TBN|on your co-tank/Oblation|on your co-tank",
+                                            "DRK/PLD MT":  "Living Dead/TBN|on your co-tank/Oblation|on your co-tank",
+                                            "PLD/DRK OT":  "Living Dead/TBN|on your co-tank/Oblation|on your co-tank",
+                                            "PLD/GNB MT":  "Kitchen Sink",
+                                            "GNB/PLD OT":  "Kitchen Sink",
+                                            "GNB/WAR MT":  "Kitchen Sink",
+                                            "WAR/GNB OT":  "Kitchen Sink",
+                                            "DRK/WAR MT":  "Kitchen Sink",
+                                            "WAR/DRK OT":  "Kitchen Sink",
+                                            "WAR/GNB MT":  "Holmgang@190|at the end of the cast/Nascent|on your co-tank",
+                                            "GNB/WAR OT":  "Holmgang@190|at the end of the cast/Nascent|on your co-tank",
+                                            "WAR/PLD MT":  "Holmgang/Nascent|on your co-tank",
+                                            "PLD/WAR OT":  "Holmgang/Nascent|on your co-tank",
+                                            "WAR/DRK MT":  "Holmgang@190|at the end of the cast/Nascent|on your co-tank",
+                                            "DRK/WAR OT":  "Holmgang@190|at the end of the cast/Nascent|on your co-tank",
+                                            "PLD/WAR MT":  "Kitchen Sink",
+                                            "WAR/PLD OT":  "Kitchen Sink",
+                                            "PLD/DRK MT":  "Kitchen Sink",
+                                            "DRK/PLD OT":  "Kitchen Sink"
+                                        }
+                          }
+                      ],
+    "BossCasts":  [
+                      {
+                          "Phase":  1,
+                          "Start":  5.9,
+                          "Cast":  3.7,
+                          "Id":  25300,
+                          "Name":  "Holiest of Holy",
+                          "Hit":  8,
+                          "Big":  66000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  23.1,
+                          "Cast":  0,
+                          "Id":  25297,
+                          "Name":  "Holy Shield Bash",
+                          "Hit":  1,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  23.1,
+                          "Cast":  4.7,
+                          "Id":  25309,
+                          "Name":  "Heavensblaze",
+                          "Hit":  7,
+                          "Big":  65000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  26.1,
+                          "Cast":  0,
+                          "Id":  25299,
+                          "Name":  "Holy Bladedance",
+                          "Hit":  1,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  27,
+                          "Cast":  0,
+                          "Id":  25299,
+                          "Name":  "Holy Bladedance",
+                          "Hit":  1,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  28,
+                          "Cast":  0,
+                          "Id":  25299,
+                          "Name":  "Holy Bladedance",
+                          "Hit":  1,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  44.7,
+                          "Cast":  0,
+                          "Id":  25303,
+                          "Name":  "Hyperdimensional Slash",
+                          "Hit":  4,
+                          "Big":  50000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  44.7,
+                          "Cast":  0,
+                          "Id":  25582,
+                          "Name":  "Hyperdimensional Slash",
+                          "Hit":  4,
+                          "Big":  47000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  51.7,
+                          "Cast":  0,
+                          "Id":  25303,
+                          "Name":  "Hyperdimensional Slash",
+                          "Hit":  4,
+                          "Big":  55000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  51.7,
+                          "Cast":  0,
+                          "Id":  25582,
+                          "Name":  "Hyperdimensional Slash",
+                          "Hit":  4,
+                          "Big":  53000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  55.7,
+                          "Cast":  3.7,
+                          "Id":  25308,
+                          "Name":  "Faith Unmoving",
+                          "Hit":  8,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  56.7,
+                          "Cast":  3.7,
+                          "Id":  25300,
+                          "Name":  "Holiest of Holy",
+                          "Hit":  8,
+                          "Big":  70000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  68.6,
+                          "Cast":  0,
+                          "Id":  25301,
+                          "Name":  "Execution",
+                          "Hit":  1,
+                          "Big":  136000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  81.8,
+                          "Cast":  3.7,
+                          "Id":  25308,
+                          "Name":  "Faith Unmoving",
+                          "Hit":  8,
+                          "Big":  3000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  88.4,
+                          "Cast":  0,
+                          "Id":  25311,
+                          "Name":  "Heavensflame",
+                          "Hit":  8,
+                          "Big":  66000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  97.9,
+                          "Cast":  3.7,
+                          "Id":  25300,
+                          "Name":  "Holiest of Holy",
+                          "Hit":  8,
+                          "Big":  67000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  112.3,
+                          "Cast":  0,
+                          "Id":  25313,
+                          "Name":  "Planar Prison",
+                          "Hit":  8,
+                          "Big":  28000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  112.8,
+                          "Cast":  35.2,
+                          "Id":  25316,
+                          "Name":  "Pure of Heart",
+                          "Hit":  8,
+                          "Big":  63000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  124,
+                          "Cast":  0,
+                          "Id":  25315,
+                          "Name":  "Shockwave",
+                          "Hit":  9,
+                          "Big":  16000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  125.1,
+                          "Cast":  0,
+                          "Id":  25315,
+                          "Name":  "Shockwave",
+                          "Hit":  9,
+                          "Big":  16000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  126.2,
+                          "Cast":  0,
+                          "Id":  25315,
+                          "Name":  "Shockwave",
+                          "Hit":  9,
+                          "Big":  16000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  127.3,
+                          "Cast":  0,
+                          "Id":  25315,
+                          "Name":  "Shockwave",
+                          "Hit":  9,
+                          "Big":  16000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  128.1,
+                          "Cast":  0,
+                          "Id":  25369,
+                          "Name":  "Brightwing",
+                          "Hit":  2,
+                          "Big":  55000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  128.3,
+                          "Cast":  0,
+                          "Id":  25315,
+                          "Name":  "Shockwave",
+                          "Hit":  9,
+                          "Big":  16000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  129.4,
+                          "Cast":  0,
+                          "Id":  25315,
+                          "Name":  "Shockwave",
+                          "Hit":  9,
+                          "Big":  16000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  130.5,
+                          "Cast":  0,
+                          "Id":  25315,
+                          "Name":  "Shockwave",
+                          "Hit":  9,
+                          "Big":  16000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  133.1,
+                          "Cast":  0,
+                          "Id":  25369,
+                          "Name":  "Brightwing",
+                          "Hit":  2,
+                          "Big":  59000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  138.2,
+                          "Cast":  0,
+                          "Id":  25369,
+                          "Name":  "Brightwing",
+                          "Hit":  2,
+                          "Big":  56000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  143.2,
+                          "Cast":  0,
+                          "Id":  25369,
+                          "Name":  "Brightwing",
+                          "Hit":  2,
+                          "Big":  43000
+                      },
+                      {
+                          "Phase":  1,
+                          "Start":  148.3,
+                          "Cast":  0,
+                          "Id":  25316,
+                          "Name":  "Pure of Heart",
+                          "Hit":  8,
+                          "Big":  63000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  4.1,
+                          "Cast":  0,
+                          "Id":  25531,
+                          "Name":  "Attack",
+                          "Hit":  1,
+                          "Big":  38000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  7.3,
+                          "Cast":  0,
+                          "Id":  25531,
+                          "Name":  "Attack",
+                          "Hit":  1,
+                          "Big":  38000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  15.4,
+                          "Cast":  0,
+                          "Id":  25541,
+                          "Name":  "Ascalon\u0027s Might",
+                          "Hit":  1,
+                          "Big":  76000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  17.1,
+                          "Cast":  0,
+                          "Id":  25541,
+                          "Name":  "Ascalon\u0027s Might",
+                          "Hit":  1,
+                          "Big":  76000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  18.8,
+                          "Cast":  0,
+                          "Id":  25541,
+                          "Name":  "Ascalon\u0027s Might",
+                          "Hit":  1,
+                          "Big":  74000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  42.6,
+                          "Cast":  0,
+                          "Id":  25549,
+                          "Name":  "Lightning Storm",
+                          "Hit":  8,
+                          "Big":  44000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  51.3,
+                          "Cast":  10.7,
+                          "Id":  25567,
+                          "Name":  "Conviction",
+                          "Hit":  6,
+                          "Big":  5000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  58.6,
+                          "Cast":  0,
+                          "Id":  25565,
+                          "Name":  "Skyward Leap",
+                          "Hit":  3,
+                          "Big":  67000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  58.9,
+                          "Cast":  0,
+                          "Id":  25297,
+                          "Name":  "Holy Shield Bash",
+                          "Hit":  2,
+                          "Big":  81000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  59,
+                          "Cast":  0,
+                          "Id":  25551,
+                          "Name":  "The Dragon\u0027s Rage",
+                          "Hit":  5,
+                          "Big":  65000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  62,
+                          "Cast":  0,
+                          "Id":  25299,
+                          "Name":  "Holy Bladedance",
+                          "Hit":  2,
+                          "Big":  28000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  62.3,
+                          "Cast":  0,
+                          "Id":  25567,
+                          "Name":  "Conviction",
+                          "Hit":  6,
+                          "Big":  5000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  62.9,
+                          "Cast":  0,
+                          "Id":  25299,
+                          "Name":  "Holy Bladedance",
+                          "Hit":  2,
+                          "Big":  28000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  64.1,
+                          "Cast":  5.7,
+                          "Id":  25542,
+                          "Name":  "Ancient Quaga",
+                          "Hit":  8,
+                          "Big":  86000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  74.2,
+                          "Cast":  0,
+                          "Id":  25531,
+                          "Name":  "Attack",
+                          "Hit":  1,
+                          "Big":  32000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  76.2,
+                          "Cast":  3.7,
+                          "Id":  25543,
+                          "Name":  "Heavenly Heel",
+                          "Hit":  1,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  83.4,
+                          "Cast":  0,
+                          "Id":  25541,
+                          "Name":  "Ascalon\u0027s Might",
+                          "Hit":  1,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  85,
+                          "Cast":  0,
+                          "Id":  25541,
+                          "Name":  "Ascalon\u0027s Might",
+                          "Hit":  1,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  86.7,
+                          "Cast":  0,
+                          "Id":  25541,
+                          "Name":  "Ascalon\u0027s Might",
+                          "Hit":  1,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  111.3,
+                          "Cast":  0,
+                          "Id":  25571,
+                          "Name":  "Sacred Sever",
+                          "Hit":  8,
+                          "Big":  45000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  111.4,
+                          "Cast":  0,
+                          "Id":  25553,
+                          "Name":  "The Dragon\u0027s Gaze",
+                          "Hit":  8,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  111.4,
+                          "Cast":  0,
+                          "Id":  25554,
+                          "Name":  "The Dragon\u0027s Glory",
+                          "Hit":  8,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  113,
+                          "Cast":  0,
+                          "Id":  25571,
+                          "Name":  "Sacred Sever",
+                          "Hit":  8,
+                          "Big":  45000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  114.8,
+                          "Cast":  0,
+                          "Id":  25571,
+                          "Name":  "Sacred Sever",
+                          "Hit":  8,
+                          "Big":  58000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  116.6,
+                          "Cast":  0,
+                          "Id":  25571,
+                          "Name":  "Sacred Sever",
+                          "Hit":  4,
+                          "Big":  58000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  121.7,
+                          "Cast":  11.7,
+                          "Id":  29564,
+                          "Name":  "Conviction",
+                          "Hit":  8,
+                          "Big":  19000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  129.4,
+                          "Cast":  0,
+                          "Id":  25575,
+                          "Name":  "Hiemal Storm",
+                          "Hit":  8,
+                          "Big":  39000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  133.6,
+                          "Cast":  0,
+                          "Id":  29564,
+                          "Name":  "Conviction",
+                          "Hit":  8,
+                          "Big":  19000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  135.1,
+                          "Cast":  0,
+                          "Id":  25577,
+                          "Name":  "Holy Comet",
+                          "Hit":  7,
+                          "Big":  2000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  136,
+                          "Cast":  10.7,
+                          "Id":  28651,
+                          "Name":  "Conviction",
+                          "Hit":  8,
+                          "Big":  5000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  136.5,
+                          "Cast":  0,
+                          "Id":  25577,
+                          "Name":  "Holy Comet",
+                          "Hit":  7,
+                          "Big":  2000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  137.9,
+                          "Cast":  0,
+                          "Id":  25577,
+                          "Name":  "Holy Comet",
+                          "Hit":  8,
+                          "Big":  2000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  139.3,
+                          "Cast":  0,
+                          "Id":  25577,
+                          "Name":  "Holy Comet",
+                          "Hit":  8,
+                          "Big":  2000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  140,
+                          "Cast":  3.7,
+                          "Id":  25308,
+                          "Name":  "Faith Unmoving",
+                          "Hit":  8,
+                          "Big":  5000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  140.8,
+                          "Cast":  0,
+                          "Id":  25577,
+                          "Name":  "Holy Comet",
+                          "Hit":  8,
+                          "Big":  2000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  142.2,
+                          "Cast":  0,
+                          "Id":  25577,
+                          "Name":  "Holy Comet",
+                          "Hit":  8,
+                          "Big":  2000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  143.6,
+                          "Cast":  0,
+                          "Id":  25577,
+                          "Name":  "Holy Comet",
+                          "Hit":  7,
+                          "Big":  2000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  147,
+                          "Cast":  0,
+                          "Id":  28651,
+                          "Name":  "Conviction",
+                          "Hit":  8,
+                          "Big":  5000
+                      },
+                      {
+                          "Phase":  2,
+                          "Start":  165,
+                          "Cast":  0,
+                          "Id":  25534,
+                          "Name":  "Ultimate End",
+                          "Hit":  8,
+                          "Big":  100000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  2.3,
+                          "Cast":  0,
+                          "Id":  26377,
+                          "Name":  "Final Chorus",
+                          "Hit":  8,
+                          "Big":  102000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  7.1,
+                          "Cast":  0,
+                          "Id":  26416,
+                          "Name":  "Attack",
+                          "Hit":  1,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  10.2,
+                          "Cast":  0,
+                          "Id":  26416,
+                          "Name":  "Attack",
+                          "Hit":  1,
+                          "Big":  30000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  13.4,
+                          "Cast":  0,
+                          "Id":  26416,
+                          "Name":  "Attack",
+                          "Hit":  1,
+                          "Big":  30000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  30.3,
+                          "Cast":  0,
+                          "Id":  26383,
+                          "Name":  "Dark Spineshatter Dive",
+                          "Hit":  1,
+                          "Big":  22000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  30.3,
+                          "Cast":  0,
+                          "Id":  26382,
+                          "Name":  "Dark High Jump",
+                          "Hit":  1,
+                          "Big":  21000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  30.3,
+                          "Cast":  0,
+                          "Id":  26384,
+                          "Name":  "Dark Elusive Jump",
+                          "Hit":  1,
+                          "Big":  20000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  30.5,
+                          "Cast":  0,
+                          "Id":  26388,
+                          "Name":  "Eye of the Tyrant",
+                          "Hit":  5,
+                          "Big":  77000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  34.4,
+                          "Cast":  2.2,
+                          "Id":  26385,
+                          "Name":  "Darkdragon Dive",
+                          "Hit":  3,
+                          "Big":  16000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  36.9,
+                          "Cast":  0,
+                          "Id":  26385,
+                          "Name":  "Darkdragon Dive",
+                          "Hit":  3,
+                          "Big":  16000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  40.3,
+                          "Cast":  0,
+                          "Id":  26383,
+                          "Name":  "Dark Spineshatter Dive",
+                          "Hit":  1,
+                          "Big":  23000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  40.3,
+                          "Cast":  0,
+                          "Id":  26384,
+                          "Name":  "Dark Elusive Jump",
+                          "Hit":  1,
+                          "Big":  14000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  44.4,
+                          "Cast":  2.2,
+                          "Id":  26385,
+                          "Name":  "Darkdragon Dive",
+                          "Hit":  2,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  46.9,
+                          "Cast":  0,
+                          "Id":  26385,
+                          "Name":  "Darkdragon Dive",
+                          "Hit":  2,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  51.3,
+                          "Cast":  0,
+                          "Id":  26382,
+                          "Name":  "Dark High Jump",
+                          "Hit":  3,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  52,
+                          "Cast":  0,
+                          "Id":  26388,
+                          "Name":  "Eye of the Tyrant",
+                          "Hit":  5,
+                          "Big":  86000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  55.4,
+                          "Cast":  2.2,
+                          "Id":  26385,
+                          "Name":  "Darkdragon Dive",
+                          "Hit":  3,
+                          "Big":  15000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  57.9,
+                          "Cast":  0,
+                          "Id":  26385,
+                          "Name":  "Darkdragon Dive",
+                          "Hit":  3,
+                          "Big":  15000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  58.6,
+                          "Cast":  0,
+                          "Id":  26389,
+                          "Name":  "Gnashing Wheel",
+                          "Hit":  1,
+                          "Big":  25000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  62.7,
+                          "Cast":  0,
+                          "Id":  26416,
+                          "Name":  "Attack",
+                          "Hit":  1,
+                          "Big":  35000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  65.8,
+                          "Cast":  0,
+                          "Id":  26416,
+                          "Name":  "Attack",
+                          "Hit":  1,
+                          "Big":  29000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  72.1,
+                          "Cast":  4.7,
+                          "Id":  26392,
+                          "Name":  "Darkdragon Dive",
+                          "Hit":  8,
+                          "Big":  18000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  77.1,
+                          "Cast":  0,
+                          "Id":  26392,
+                          "Name":  "Darkdragon Dive",
+                          "Hit":  8,
+                          "Big":  18000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  84.2,
+                          "Cast":  0,
+                          "Id":  26396,
+                          "Name":  "Soul Tether",
+                          "Hit":  2,
+                          "Big":  252000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  89.3,
+                          "Cast":  0,
+                          "Id":  26416,
+                          "Name":  "Attack",
+                          "Hit":  1,
+                          "Big":  29000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  92.4,
+                          "Cast":  0,
+                          "Id":  26416,
+                          "Name":  "Attack",
+                          "Hit":  1,
+                          "Big":  29000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  95.5,
+                          "Cast":  0,
+                          "Id":  26416,
+                          "Name":  "Attack",
+                          "Hit":  1,
+                          "Big":  29000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  98.6,
+                          "Cast":  0,
+                          "Id":  26416,
+                          "Name":  "Attack",
+                          "Hit":  1,
+                          "Big":  30000
+                      },
+                      {
+                          "Phase":  3,
+                          "Start":  101.8,
+                          "Cast":  0,
+                          "Id":  26416,
+                          "Name":  "Attack",
+                          "Hit":  1,
+                          "Big":  30000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  7.2,
+                          "Cast":  0,
+                          "Id":  26811,
+                          "Name":  "Attack",
+                          "Hit":  2,
+                          "Big":  43000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  10.2,
+                          "Cast":  0,
+                          "Id":  26810,
+                          "Name":  "Resentment",
+                          "Hit":  8,
+                          "Big":  42000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  10.3,
+                          "Cast":  0,
+                          "Id":  26811,
+                          "Name":  "Attack",
+                          "Hit":  2,
+                          "Big":  43000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  12.5,
+                          "Cast":  0,
+                          "Id":  26811,
+                          "Name":  "Attack",
+                          "Hit":  2,
+                          "Big":  16000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  22.8,
+                          "Cast":  0,
+                          "Id":  26811,
+                          "Name":  "Attack",
+                          "Hit":  2,
+                          "Big":  17000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  26,
+                          "Cast":  0,
+                          "Id":  26811,
+                          "Name":  "Attack",
+                          "Hit":  2,
+                          "Big":  17000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  26.8,
+                          "Cast":  0,
+                          "Id":  26817,
+                          "Name":  "Flare Nova",
+                          "Hit":  4,
+                          "Big":  62000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  27.9,
+                          "Cast":  0,
+                          "Id":  26817,
+                          "Name":  "Flare Nova",
+                          "Hit":  4,
+                          "Big":  62000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  29.1,
+                          "Cast":  0,
+                          "Id":  26811,
+                          "Name":  "Attack",
+                          "Hit":  2,
+                          "Big":  17000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  32.2,
+                          "Cast":  0,
+                          "Id":  26811,
+                          "Name":  "Attack",
+                          "Hit":  2,
+                          "Big":  17000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  32.8,
+                          "Cast":  0,
+                          "Id":  26815,
+                          "Name":  "Flare Star",
+                          "Hit":  4,
+                          "Big":  62000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  35.4,
+                          "Cast":  0,
+                          "Id":  26811,
+                          "Name":  "Attack",
+                          "Hit":  2,
+                          "Big":  17000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  38.5,
+                          "Cast":  0,
+                          "Id":  26811,
+                          "Name":  "Attack",
+                          "Hit":  2,
+                          "Big":  17000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  45.5,
+                          "Cast":  0,
+                          "Id":  26820,
+                          "Name":  "Mirage Dive",
+                          "Hit":  2,
+                          "Big":  49000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  49,
+                          "Cast":  0,
+                          "Id":  26811,
+                          "Name":  "Attack",
+                          "Hit":  2,
+                          "Big":  17000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  50.6,
+                          "Cast":  0,
+                          "Id":  26820,
+                          "Name":  "Mirage Dive",
+                          "Hit":  2,
+                          "Big":  57000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  52.1,
+                          "Cast":  0,
+                          "Id":  26811,
+                          "Name":  "Attack",
+                          "Hit":  2,
+                          "Big":  17000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  55.3,
+                          "Cast":  0,
+                          "Id":  26811,
+                          "Name":  "Attack",
+                          "Hit":  2,
+                          "Big":  17000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  55.7,
+                          "Cast":  0,
+                          "Id":  26820,
+                          "Name":  "Mirage Dive",
+                          "Hit":  2,
+                          "Big":  57000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  58.4,
+                          "Cast":  0,
+                          "Id":  26811,
+                          "Name":  "Attack",
+                          "Hit":  2,
+                          "Big":  17000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  60.9,
+                          "Cast":  0,
+                          "Id":  26820,
+                          "Name":  "Mirage Dive",
+                          "Hit":  2,
+                          "Big":  58000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  61.5,
+                          "Cast":  0,
+                          "Id":  26811,
+                          "Name":  "Attack",
+                          "Hit":  2,
+                          "Big":  17000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  64.7,
+                          "Cast":  5.7,
+                          "Id":  26813,
+                          "Name":  "Steep in Rage",
+                          "Hit":  8,
+                          "Big":  64000
+                      },
+                      {
+                          "Phase":  4,
+                          "Start":  75,
+                          "Cast":  0,
+                          "Id":  26811,
+                          "Name":  "Attack",
+                          "Hit":  1,
+                          "Big":  16000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  17.7,
+                          "Cast":  0,
+                          "Id":  25313,
+                          "Name":  "Planar Prison",
+                          "Hit":  8,
+                          "Big":  28000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  18.2,
+                          "Cast":  35.2,
+                          "Id":  25316,
+                          "Name":  "Pure of Heart",
+                          "Hit":  9,
+                          "Big":  66000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  29.5,
+                          "Cast":  0,
+                          "Id":  25368,
+                          "Name":  "Shockwave",
+                          "Hit":  9,
+                          "Big":  1000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  30.6,
+                          "Cast":  0,
+                          "Id":  25368,
+                          "Name":  "Shockwave",
+                          "Hit":  9,
+                          "Big":  7000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  31.6,
+                          "Cast":  0,
+                          "Id":  25368,
+                          "Name":  "Shockwave",
+                          "Hit":  9,
+                          "Big":  7000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  32.7,
+                          "Cast":  0,
+                          "Id":  25368,
+                          "Name":  "Shockwave",
+                          "Hit":  9,
+                          "Big":  7000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  33.5,
+                          "Cast":  0,
+                          "Id":  25369,
+                          "Name":  "Brightwing",
+                          "Hit":  2,
+                          "Big":  55000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  33.8,
+                          "Cast":  0,
+                          "Id":  25368,
+                          "Name":  "Shockwave",
+                          "Hit":  9,
+                          "Big":  7000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  34.8,
+                          "Cast":  0,
+                          "Id":  25368,
+                          "Name":  "Shockwave",
+                          "Hit":  9,
+                          "Big":  7000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  35.9,
+                          "Cast":  0,
+                          "Id":  25368,
+                          "Name":  "Shockwave",
+                          "Hit":  9,
+                          "Big":  7000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  37,
+                          "Cast":  0,
+                          "Id":  25368,
+                          "Name":  "Shockwave",
+                          "Hit":  9,
+                          "Big":  7000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  38,
+                          "Cast":  0,
+                          "Id":  25368,
+                          "Name":  "Shockwave",
+                          "Hit":  9,
+                          "Big":  7000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  38.6,
+                          "Cast":  0,
+                          "Id":  25369,
+                          "Name":  "Brightwing",
+                          "Hit":  2,
+                          "Big":  67000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  39.1,
+                          "Cast":  0,
+                          "Id":  25368,
+                          "Name":  "Shockwave",
+                          "Hit":  9,
+                          "Big":  7000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  40.2,
+                          "Cast":  0,
+                          "Id":  25368,
+                          "Name":  "Shockwave",
+                          "Hit":  9,
+                          "Big":  7000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  41.2,
+                          "Cast":  0,
+                          "Id":  25368,
+                          "Name":  "Shockwave",
+                          "Hit":  9,
+                          "Big":  7000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  42.3,
+                          "Cast":  0,
+                          "Id":  25368,
+                          "Name":  "Shockwave",
+                          "Hit":  9,
+                          "Big":  8000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  43.4,
+                          "Cast":  0,
+                          "Id":  25368,
+                          "Name":  "Shockwave",
+                          "Hit":  9,
+                          "Big":  8000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  43.6,
+                          "Cast":  0,
+                          "Id":  25369,
+                          "Name":  "Brightwing",
+                          "Hit":  2,
+                          "Big":  59000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  44.4,
+                          "Cast":  0,
+                          "Id":  25368,
+                          "Name":  "Shockwave",
+                          "Hit":  9,
+                          "Big":  8000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  45.5,
+                          "Cast":  0,
+                          "Id":  25368,
+                          "Name":  "Shockwave",
+                          "Hit":  9,
+                          "Big":  8000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  46.6,
+                          "Cast":  0,
+                          "Id":  25368,
+                          "Name":  "Shockwave",
+                          "Hit":  9,
+                          "Big":  8000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  47.7,
+                          "Cast":  0,
+                          "Id":  25368,
+                          "Name":  "Shockwave",
+                          "Hit":  9,
+                          "Big":  7000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  48.6,
+                          "Cast":  0,
+                          "Id":  25369,
+                          "Name":  "Brightwing",
+                          "Hit":  2,
+                          "Big":  37000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  48.7,
+                          "Cast":  0,
+                          "Id":  25368,
+                          "Name":  "Shockwave",
+                          "Hit":  9,
+                          "Big":  7000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  49.8,
+                          "Cast":  0,
+                          "Id":  25368,
+                          "Name":  "Shockwave",
+                          "Hit":  9,
+                          "Big":  7000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  50.9,
+                          "Cast":  0,
+                          "Id":  25368,
+                          "Name":  "Shockwave",
+                          "Hit":  9,
+                          "Big":  7000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  51.9,
+                          "Cast":  0,
+                          "Id":  25368,
+                          "Name":  "Shockwave",
+                          "Hit":  9,
+                          "Big":  7000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  53,
+                          "Cast":  0,
+                          "Id":  25368,
+                          "Name":  "Shockwave",
+                          "Hit":  9,
+                          "Big":  7000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  53.7,
+                          "Cast":  0,
+                          "Id":  25316,
+                          "Name":  "Pure of Heart",
+                          "Hit":  9,
+                          "Big":  66000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  54.1,
+                          "Cast":  0,
+                          "Id":  25368,
+                          "Name":  "Shockwave",
+                          "Hit":  9,
+                          "Big":  7000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  55.1,
+                          "Cast":  0,
+                          "Id":  25368,
+                          "Name":  "Shockwave",
+                          "Hit":  9,
+                          "Big":  7000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  56.2,
+                          "Cast":  0,
+                          "Id":  25368,
+                          "Name":  "Shockwave",
+                          "Hit":  9,
+                          "Big":  7000
+                      },
+                      {
+                          "Phase":  5,
+                          "Start":  57.3,
+                          "Cast":  0,
+                          "Id":  25368,
+                          "Name":  "Shockwave",
+                          "Hit":  9,
+                          "Big":  7000
+                      },
+                      {
+                          "Phase":  6,
+                          "Start":  14.3,
+                          "Cast":  0,
+                          "Id":  25531,
+                          "Name":  "Attack",
+                          "Hit":  1,
+                          "Big":  33000
+                      },
+                      {
+                          "Phase":  6,
+                          "Start":  17.4,
+                          "Cast":  0,
+                          "Id":  25531,
+                          "Name":  "Attack",
+                          "Hit":  1,
+                          "Big":  33000
+                      },
+                      {
+                          "Phase":  6,
+                          "Start":  38.3,
+                          "Cast":  0,
+                          "Id":  27535,
+                          "Name":  "Chain Lightning",
+                          "Hit":  2,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  6,
+                          "Start":  40.8,
+                          "Cast":  0,
+                          "Id":  27530,
+                          "Name":  "Spiral Pierce",
+                          "Hit":  2,
+                          "Big":  69000
+                      },
+                      {
+                          "Phase":  6,
+                          "Start":  40.8,
+                          "Cast":  0,
+                          "Id":  29346,
+                          "Name":  "Skyward Leap",
+                          "Hit":  1,
+                          "Big":  66000
+                      },
+                      {
+                          "Phase":  6,
+                          "Start":  47,
+                          "Cast":  0,
+                          "Id":  25547,
+                          "Name":  "Ascalon\u0027s Mercy Revealed",
+                          "Hit":  8,
+                          "Big":  21000
+                      },
+                      {
+                          "Phase":  6,
+                          "Start":  47.1,
+                          "Cast":  0,
+                          "Id":  27537,
+                          "Name":  "Liquid Heaven",
+                          "Hit":  1,
+                          "Big":  13000
+                      },
+                      {
+                          "Phase":  6,
+                          "Start":  48.3,
+                          "Cast":  0,
+                          "Id":  27537,
+                          "Name":  "Liquid Heaven",
+                          "Hit":  2,
+                          "Big":  13000
+                      },
+                      {
+                          "Phase":  6,
+                          "Start":  49.4,
+                          "Cast":  0,
+                          "Id":  27537,
+                          "Name":  "Liquid Heaven",
+                          "Hit":  2,
+                          "Big":  13000
+                      },
+                      {
+                          "Phase":  6,
+                          "Start":  50.6,
+                          "Cast":  0,
+                          "Id":  27537,
+                          "Name":  "Liquid Heaven",
+                          "Hit":  2,
+                          "Big":  13000
+                      },
+                      {
+                          "Phase":  6,
+                          "Start":  51.7,
+                          "Cast":  0,
+                          "Id":  27537,
+                          "Name":  "Liquid Heaven",
+                          "Hit":  2,
+                          "Big":  12000
+                      },
+                      {
+                          "Phase":  6,
+                          "Start":  55.2,
+                          "Cast":  5.7,
+                          "Id":  25542,
+                          "Name":  "Ancient Quaga",
+                          "Hit":  8,
+                          "Big":  115000
+                      },
+                      {
+                          "Phase":  6,
+                          "Start":  65.6,
+                          "Cast":  0,
+                          "Id":  25531,
+                          "Name":  "Attack",
+                          "Hit":  1,
+                          "Big":  31000
+                      },
+                      {
+                          "Phase":  6,
+                          "Start":  67.6,
+                          "Cast":  3.7,
+                          "Id":  25543,
+                          "Name":  "Heavenly Heel",
+                          "Hit":  1,
+                          "Big":  167000
+                      },
+                      {
+                          "Phase":  6,
+                          "Start":  74.7,
+                          "Cast":  0,
+                          "Id":  25541,
+                          "Name":  "Ascalon\u0027s Might",
+                          "Hit":  1,
+                          "Big":  94000
+                      },
+                      {
+                          "Phase":  6,
+                          "Start":  76.4,
+                          "Cast":  0,
+                          "Id":  25541,
+                          "Name":  "Ascalon\u0027s Might",
+                          "Hit":  1,
+                          "Big":  94000
+                      },
+                      {
+                          "Phase":  6,
+                          "Start":  78,
+                          "Cast":  0,
+                          "Id":  25541,
+                          "Name":  "Ascalon\u0027s Might",
+                          "Hit":  1,
+                          "Big":  89000
+                      },
+                      {
+                          "Phase":  6,
+                          "Start":  106.3,
+                          "Cast":  0,
+                          "Id":  25549,
+                          "Name":  "Lightning Storm",
+                          "Hit":  8,
+                          "Big":  49000
+                      },
+                      {
+                          "Phase":  6,
+                          "Start":  115.4,
+                          "Cast":  3.7,
+                          "Id":  25308,
+                          "Name":  "Faith Unmoving",
+                          "Hit":  8,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  6,
+                          "Start":  119.4,
+                          "Cast":  0,
+                          "Id":  25553,
+                          "Name":  "The Dragon\u0027s Gaze",
+                          "Hit":  8,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  6,
+                          "Start":  119.4,
+                          "Cast":  0,
+                          "Id":  25554,
+                          "Name":  "The Dragon\u0027s Glory",
+                          "Hit":  8,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  6,
+                          "Start":  121.9,
+                          "Cast":  0,
+                          "Id":  25311,
+                          "Name":  "Heavensflame",
+                          "Hit":  8,
+                          "Big":  61000
+                      },
+                      {
+                          "Phase":  6,
+                          "Start":  138.8,
+                          "Cast":  5.7,
+                          "Id":  25542,
+                          "Name":  "Ancient Quaga",
+                          "Hit":  8,
+                          "Big":  93000
+                      },
+                      {
+                          "Phase":  6,
+                          "Start":  148.9,
+                          "Cast":  0,
+                          "Id":  25531,
+                          "Name":  "Attack",
+                          "Hit":  1,
+                          "Big":  32000
+                      },
+                      {
+                          "Phase":  6,
+                          "Start":  150.9,
+                          "Cast":  3.7,
+                          "Id":  25543,
+                          "Name":  "Heavenly Heel",
+                          "Hit":  1,
+                          "Big":  182000
+                      },
+                      {
+                          "Phase":  6,
+                          "Start":  158.1,
+                          "Cast":  0,
+                          "Id":  25541,
+                          "Name":  "Ascalon\u0027s Might",
+                          "Hit":  1,
+                          "Big":  170000
+                      },
+                      {
+                          "Phase":  6,
+                          "Start":  159.7,
+                          "Cast":  0,
+                          "Id":  25541,
+                          "Name":  "Ascalon\u0027s Might",
+                          "Hit":  1,
+                          "Big":  170000
+                      },
+                      {
+                          "Phase":  6,
+                          "Start":  161.4,
+                          "Cast":  0,
+                          "Id":  25541,
+                          "Name":  "Ascalon\u0027s Might",
+                          "Hit":  1,
+                          "Big":  170000
+                      },
+                      {
+                          "Phase":  6,
+                          "Start":  164.2,
+                          "Cast":  0,
+                          "Id":  25531,
+                          "Name":  "Attack",
+                          "Hit":  1,
+                          "Big":  65000
+                      },
+                      {
+                          "Phase":  7,
+                          "Start":  5,
+                          "Cast":  0,
+                          "Id":  27946,
+                          "Name":  "Wyrmclaw",
+                          "Hit":  1,
+                          "Big":  17000
+                      },
+                      {
+                          "Phase":  7,
+                          "Start":  5.1,
+                          "Cast":  0,
+                          "Id":  27938,
+                          "Name":  "Wyrmclaw",
+                          "Hit":  1,
+                          "Big":  18000
+                      },
+                      {
+                          "Phase":  7,
+                          "Start":  8.2,
+                          "Cast":  0,
+                          "Id":  27946,
+                          "Name":  "Wyrmclaw",
+                          "Hit":  1,
+                          "Big":  17000
+                      },
+                      {
+                          "Phase":  7,
+                          "Start":  8.2,
+                          "Cast":  0,
+                          "Id":  27938,
+                          "Name":  "Wyrmclaw",
+                          "Hit":  1,
+                          "Big":  18000
+                      },
+                      {
+                          "Phase":  7,
+                          "Start":  18.4,
+                          "Cast":  0,
+                          "Id":  27959,
+                          "Name":  "Ice Breath",
+                          "Hit":  6,
+                          "Big":  32000
+                      },
+                      {
+                          "Phase":  7,
+                          "Start":  18.4,
+                          "Cast":  0,
+                          "Id":  27965,
+                          "Name":  "Staggering Breath",
+                          "Hit":  1,
+                          "Big":  134000
+                      },
+                      {
+                          "Phase":  7,
+                          "Start":  18.4,
+                          "Cast":  0,
+                          "Id":  27958,
+                          "Name":  "Flame Breath",
+                          "Hit":  6,
+                          "Big":  34000
+                      },
+                      {
+                          "Phase":  7,
+                          "Start":  21.4,
+                          "Cast":  0,
+                          "Id":  27946,
+                          "Name":  "Wyrmclaw",
+                          "Hit":  1,
+                          "Big":  17000
+                      },
+                      {
+                          "Phase":  7,
+                          "Start":  21.4,
+                          "Cast":  0,
+                          "Id":  27938,
+                          "Name":  "Wyrmclaw",
+                          "Hit":  1,
+                          "Big":  19000
+                      },
+                      {
+                          "Phase":  7,
+                          "Start":  24.5,
+                          "Cast":  0,
+                          "Id":  27938,
+                          "Name":  "Wyrmclaw",
+                          "Hit":  1,
+                          "Big":  18000
+                      },
+                      {
+                          "Phase":  7,
+                          "Start":  25.5,
+                          "Cast":  0,
+                          "Id":  27952,
+                          "Name":  "Mortal Vow",
+                          "Hit":  1,
+                          "Big":  15000
+                      },
+                      {
+                          "Phase":  7,
+                          "Start":  36.9,
+                          "Cast":  0,
+                          "Id":  27970,
+                          "Name":  "Akh Afah",
+                          "Hit":  4,
+                          "Big":  72000
+                      },
+                      {
+                          "Phase":  7,
+                          "Start":  36.9,
+                          "Cast":  0,
+                          "Id":  27972,
+                          "Name":  "Akh Afah",
+                          "Hit":  4,
+                          "Big":  72000
+                      },
+                      {
+                          "Phase":  7,
+                          "Start":  51.2,
+                          "Cast":  0,
+                          "Id":  27945,
+                          "Name":  "Hallowed Plume",
+                          "Hit":  2,
+                          "Big":  132000
+                      },
+                      {
+                          "Phase":  7,
+                          "Start":  56.3,
+                          "Cast":  0,
+                          "Id":  27946,
+                          "Name":  "Wyrmclaw",
+                          "Hit":  1,
+                          "Big":  18000
+                      },
+                      {
+                          "Phase":  7,
+                          "Start":  56.4,
+                          "Cast":  0,
+                          "Id":  27938,
+                          "Name":  "Wyrmclaw",
+                          "Hit":  1,
+                          "Big":  19000
+                      },
+                      {
+                          "Phase":  7,
+                          "Start":  59.4,
+                          "Cast":  0,
+                          "Id":  27946,
+                          "Name":  "Wyrmclaw",
+                          "Hit":  1,
+                          "Big":  17000
+                      },
+                      {
+                          "Phase":  7,
+                          "Start":  59.5,
+                          "Cast":  0,
+                          "Id":  27938,
+                          "Name":  "Wyrmclaw",
+                          "Hit":  1,
+                          "Big":  19000
+                      },
+                      {
+                          "Phase":  7,
+                          "Start":  59.6,
+                          "Cast":  0,
+                          "Id":  27953,
+                          "Name":  "Mortal Vow",
+                          "Hit":  1,
+                          "Big":  15000
+                      },
+                      {
+                          "Phase":  7,
+                          "Start":  62.5,
+                          "Cast":  0,
+                          "Id":  27938,
+                          "Name":  "Wyrmclaw",
+                          "Hit":  1,
+                          "Big":  19000
+                      },
+                      {
+                          "Phase":  7,
+                          "Start":  67.9,
+                          "Cast":  7.7,
+                          "Id":  27974,
+                          "Name":  "Akh Morn",
+                          "Hit":  8,
+                          "Big":  60000
+                      },
+                      {
+                          "Phase":  7,
+                          "Start":  77.5,
+                          "Cast":  0,
+                          "Id":  27975,
+                          "Name":  "Akh Morn",
+                          "Hit":  8,
+                          "Big":  125000
+                      },
+                      {
+                          "Phase":  7,
+                          "Start":  79.1,
+                          "Cast":  0,
+                          "Id":  27975,
+                          "Name":  "Akh Morn",
+                          "Hit":  8,
+                          "Big":  125000
+                      },
+                      {
+                          "Phase":  7,
+                          "Start":  80.6,
+                          "Cast":  0,
+                          "Id":  27975,
+                          "Name":  "Akh Morn",
+                          "Hit":  8,
+                          "Big":  84000
+                      },
+                      {
+                          "Phase":  7,
+                          "Start":  82.4,
+                          "Cast":  0,
+                          "Id":  27938,
+                          "Name":  "Wyrmclaw",
+                          "Hit":  1,
+                          "Big":  15000
+                      },
+                      {
+                          "Phase":  7,
+                          "Start":  85.5,
+                          "Cast":  0,
+                          "Id":  27938,
+                          "Name":  "Wyrmclaw",
+                          "Hit":  1,
+                          "Big":  18000
+                      },
+                      {
+                          "Phase":  7,
+                          "Start":  88.5,
+                          "Cast":  0,
+                          "Id":  27938,
+                          "Name":  "Wyrmclaw",
+                          "Hit":  1,
+                          "Big":  19000
+                      },
+                      {
+                          "Phase":  7,
+                          "Start":  89.6,
+                          "Cast":  0,
+                          "Id":  29740,
+                          "Name":  "Entangled Flames",
+                          "Hit":  4,
+                          "Big":  46000
+                      },
+                      {
+                          "Phase":  7,
+                          "Start":  91.6,
+                          "Cast":  0,
+                          "Id":  27946,
+                          "Name":  "Wyrmclaw",
+                          "Hit":  1,
+                          "Big":  18000
+                      },
+                      {
+                          "Phase":  7,
+                          "Start":  91.7,
+                          "Cast":  0,
+                          "Id":  27938,
+                          "Name":  "Wyrmclaw",
+                          "Hit":  1,
+                          "Big":  19000
+                      },
+                      {
+                          "Phase":  7,
+                          "Start":  93.7,
+                          "Cast":  0,
+                          "Id":  27953,
+                          "Name":  "Mortal Vow",
+                          "Hit":  1,
+                          "Big":  9000
+                      },
+                      {
+                          "Phase":  7,
+                          "Start":  94.7,
+                          "Cast":  0,
+                          "Id":  27946,
+                          "Name":  "Wyrmclaw",
+                          "Hit":  1,
+                          "Big":  18000
+                      },
+                      {
+                          "Phase":  7,
+                          "Start":  94.8,
+                          "Cast":  0,
+                          "Id":  27938,
+                          "Name":  "Wyrmclaw",
+                          "Hit":  1,
+                          "Big":  18000
+                      },
+                      {
+                          "Phase":  7,
+                          "Start":  106.1,
+                          "Cast":  0,
+                          "Id":  27970,
+                          "Name":  "Akh Afah",
+                          "Hit":  4,
+                          "Big":  72000
+                      },
+                      {
+                          "Phase":  7,
+                          "Start":  106.1,
+                          "Cast":  0,
+                          "Id":  27972,
+                          "Name":  "Akh Afah",
+                          "Hit":  4,
+                          "Big":  74000
+                      },
+                      {
+                          "Phase":  7,
+                          "Start":  118.8,
+                          "Cast":  0,
+                          "Id":  27945,
+                          "Name":  "Hallowed Plume",
+                          "Hit":  2,
+                          "Big":  133000
+                      },
+                      {
+                          "Phase":  7,
+                          "Start":  123.2,
+                          "Cast":  0,
+                          "Id":  27946,
+                          "Name":  "Wyrmclaw",
+                          "Hit":  1,
+                          "Big":  18000
+                      },
+                      {
+                          "Phase":  7,
+                          "Start":  123.2,
+                          "Cast":  0,
+                          "Id":  27938,
+                          "Name":  "Wyrmclaw",
+                          "Hit":  1,
+                          "Big":  19000
+                      },
+                      {
+                          "Phase":  7,
+                          "Start":  126.3,
+                          "Cast":  0,
+                          "Id":  27946,
+                          "Name":  "Wyrmclaw",
+                          "Hit":  1,
+                          "Big":  18000
+                      },
+                      {
+                          "Phase":  7,
+                          "Start":  126.3,
+                          "Cast":  0,
+                          "Id":  27938,
+                          "Name":  "Wyrmclaw",
+                          "Hit":  1,
+                          "Big":  19000
+                      },
+                      {
+                          "Phase":  7,
+                          "Start":  127.7,
+                          "Cast":  0,
+                          "Id":  27953,
+                          "Name":  "Mortal Vow",
+                          "Hit":  1,
+                          "Big":  9000
+                      },
+                      {
+                          "Phase":  7,
+                          "Start":  129.4,
+                          "Cast":  0,
+                          "Id":  27946,
+                          "Name":  "Wyrmclaw",
+                          "Hit":  1,
+                          "Big":  17000
+                      },
+                      {
+                          "Phase":  7,
+                          "Start":  129.4,
+                          "Cast":  0,
+                          "Id":  27938,
+                          "Name":  "Wyrmclaw",
+                          "Hit":  1,
+                          "Big":  19000
+                      },
+                      {
+                          "Phase":  7,
+                          "Start":  138.7,
+                          "Cast":  0,
+                          "Id":  27959,
+                          "Name":  "Ice Breath",
+                          "Hit":  3,
+                          "Big":  62000
+                      },
+                      {
+                          "Phase":  7,
+                          "Start":  138.7,
+                          "Cast":  0,
+                          "Id":  27958,
+                          "Name":  "Flame Breath",
+                          "Hit":  3,
+                          "Big":  32000
+                      },
+                      {
+                          "Phase":  7,
+                          "Start":  138.7,
+                          "Cast":  0,
+                          "Id":  27965,
+                          "Name":  "Staggering Breath",
+                          "Hit":  1,
+                          "Big":  126000
+                      },
+                      {
+                          "Phase":  7,
+                          "Start":  141.6,
+                          "Cast":  0,
+                          "Id":  27946,
+                          "Name":  "Wyrmclaw",
+                          "Hit":  1,
+                          "Big":  14000
+                      },
+                      {
+                          "Phase":  7,
+                          "Start":  141.7,
+                          "Cast":  0,
+                          "Id":  27938,
+                          "Name":  "Wyrmclaw",
+                          "Hit":  1,
+                          "Big":  19000
+                      },
+                      {
+                          "Phase":  7,
+                          "Start":  146.2,
+                          "Cast":  4.7,
+                          "Id":  27967,
+                          "Name":  "Cauterize",
+                          "Hit":  4,
+                          "Big":  58000
+                      },
+                      {
+                          "Phase":  7,
+                          "Start":  146.2,
+                          "Cast":  4.7,
+                          "Id":  27966,
+                          "Name":  "Cauterize",
+                          "Hit":  4,
+                          "Big":  57000
+                      },
+                      {
+                          "Phase":  7,
+                          "Start":  158.2,
+                          "Cast":  0,
+                          "Id":  28903,
+                          "Name":  "Touchdown",
+                          "Hit":  8,
+                          "Big":  28000
+                      },
+                      {
+                          "Phase":  7,
+                          "Start":  161.8,
+                          "Cast":  0,
+                          "Id":  27953,
+                          "Name":  "Mortal Vow",
+                          "Hit":  1,
+                          "Big":  14000
+                      },
+                      {
+                          "Phase":  7,
+                          "Start":  193.3,
+                          "Cast":  0,
+                          "Id":  26810,
+                          "Name":  "Resentment",
+                          "Hit":  8,
+                          "Big":  41000
+                      },
+                      {
+                          "Phase":  7,
+                          "Start":  210.3,
+                          "Cast":  0,
+                          "Id":  29156,
+                          "Name":  "Shockwave",
+                          "Hit":  8,
+                          "Big":  36000
+                      },
+                      {
+                          "Phase":  7,
+                          "Start":  226.1,
+                          "Cast":  0,
+                          "Id":  29752,
+                          "Name":  "Alternative End",
+                          "Hit":  8,
+                          "Big":  123000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  12.9,
+                          "Cast":  0,
+                          "Id":  28061,
+                          "Name":  "Exaflare\u0027s Edge",
+                          "Hit":  1,
+                          "Big":  342000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  19.3,
+                          "Cast":  0,
+                          "Id":  28065,
+                          "Name":  "Trinity",
+                          "Hit":  1,
+                          "Big":  41000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  19.3,
+                          "Cast":  0,
+                          "Id":  28064,
+                          "Name":  "Trinity",
+                          "Hit":  1,
+                          "Big":  40000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  19.3,
+                          "Cast":  0,
+                          "Id":  28063,
+                          "Name":  "Trinity",
+                          "Hit":  1,
+                          "Big":  37000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  23.4,
+                          "Cast":  0,
+                          "Id":  28065,
+                          "Name":  "Trinity",
+                          "Hit":  1,
+                          "Big":  45000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  23.4,
+                          "Cast":  0,
+                          "Id":  28064,
+                          "Name":  "Trinity",
+                          "Hit":  1,
+                          "Big":  50000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  23.4,
+                          "Cast":  0,
+                          "Id":  28063,
+                          "Name":  "Trinity",
+                          "Hit":  1,
+                          "Big":  45000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  25.4,
+                          "Cast":  6.4,
+                          "Id":  29453,
+                          "Name":  "Akh Morn\u0027s Edge",
+                          "Hit":  3,
+                          "Big":  38000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  25.4,
+                          "Cast":  6.4,
+                          "Id":  29452,
+                          "Name":  "Akh Morn\u0027s Edge",
+                          "Hit":  3,
+                          "Big":  36000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  25.4,
+                          "Cast":  6.4,
+                          "Id":  29454,
+                          "Name":  "Akh Morn\u0027s Edge",
+                          "Hit":  2,
+                          "Big":  67000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  34.2,
+                          "Cast":  0,
+                          "Id":  28054,
+                          "Name":  "Akh Morn\u0027s Edge",
+                          "Hit":  6,
+                          "Big":  38000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  34.2,
+                          "Cast":  0,
+                          "Id":  28055,
+                          "Name":  "Akh Morn\u0027s Edge",
+                          "Hit":  2,
+                          "Big":  69000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  35.3,
+                          "Cast":  0,
+                          "Id":  28054,
+                          "Name":  "Akh Morn\u0027s Edge",
+                          "Hit":  6,
+                          "Big":  38000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  35.3,
+                          "Cast":  0,
+                          "Id":  28055,
+                          "Name":  "Akh Morn\u0027s Edge",
+                          "Hit":  2,
+                          "Big":  69000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  36.4,
+                          "Cast":  0,
+                          "Id":  28054,
+                          "Name":  "Akh Morn\u0027s Edge",
+                          "Hit":  6,
+                          "Big":  38000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  36.4,
+                          "Cast":  0,
+                          "Id":  28055,
+                          "Name":  "Akh Morn\u0027s Edge",
+                          "Hit":  2,
+                          "Big":  69000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  37.4,
+                          "Cast":  0,
+                          "Id":  28054,
+                          "Name":  "Akh Morn\u0027s Edge",
+                          "Hit":  6,
+                          "Big":  38000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  37.4,
+                          "Cast":  0,
+                          "Id":  28055,
+                          "Name":  "Akh Morn\u0027s Edge",
+                          "Hit":  2,
+                          "Big":  69000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  43.8,
+                          "Cast":  0,
+                          "Id":  28065,
+                          "Name":  "Trinity",
+                          "Hit":  1,
+                          "Big":  38000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  43.8,
+                          "Cast":  0,
+                          "Id":  28064,
+                          "Name":  "Trinity",
+                          "Hit":  1,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  43.8,
+                          "Cast":  0,
+                          "Id":  28063,
+                          "Name":  "Trinity",
+                          "Hit":  1,
+                          "Big":  39000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  47.9,
+                          "Cast":  0,
+                          "Id":  28065,
+                          "Name":  "Trinity",
+                          "Hit":  1,
+                          "Big":  37000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  47.9,
+                          "Cast":  0,
+                          "Id":  28064,
+                          "Name":  "Trinity",
+                          "Hit":  1,
+                          "Big":  46000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  47.9,
+                          "Cast":  0,
+                          "Id":  28063,
+                          "Name":  "Trinity",
+                          "Hit":  1,
+                          "Big":  50000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  49.8,
+                          "Cast":  8.7,
+                          "Id":  28058,
+                          "Name":  "Gigaflare\u0027s Edge",
+                          "Hit":  8,
+                          "Big":  61000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  49.8,
+                          "Cast":  12.7,
+                          "Id":  28114,
+                          "Name":  "Gigaflare\u0027s Edge",
+                          "Hit":  8,
+                          "Big":  65000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  49.8,
+                          "Cast":  16.7,
+                          "Id":  28115,
+                          "Name":  "Gigaflare\u0027s Edge",
+                          "Hit":  8,
+                          "Big":  62000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  66.8,
+                          "Cast":  0,
+                          "Id":  28115,
+                          "Name":  "Gigaflare\u0027s Edge",
+                          "Hit":  8,
+                          "Big":  62000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  77.1,
+                          "Cast":  0,
+                          "Id":  28065,
+                          "Name":  "Trinity",
+                          "Hit":  1,
+                          "Big":  42000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  77.1,
+                          "Cast":  0,
+                          "Id":  28064,
+                          "Name":  "Trinity",
+                          "Hit":  1,
+                          "Big":  38000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  77.1,
+                          "Cast":  0,
+                          "Id":  28063,
+                          "Name":  "Trinity",
+                          "Hit":  1,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  81.1,
+                          "Cast":  0,
+                          "Id":  28065,
+                          "Name":  "Trinity",
+                          "Hit":  1,
+                          "Big":  42000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  81.1,
+                          "Cast":  0,
+                          "Id":  28064,
+                          "Name":  "Trinity",
+                          "Hit":  1,
+                          "Big":  50000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  81.1,
+                          "Cast":  0,
+                          "Id":  28063,
+                          "Name":  "Trinity",
+                          "Hit":  1,
+                          "Big":  41000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  98.3,
+                          "Cast":  0,
+                          "Id":  28065,
+                          "Name":  "Trinity",
+                          "Hit":  1,
+                          "Big":  43000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  98.3,
+                          "Cast":  0,
+                          "Id":  28064,
+                          "Name":  "Trinity",
+                          "Hit":  1,
+                          "Big":  35000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  98.3,
+                          "Cast":  0,
+                          "Id":  28063,
+                          "Name":  "Trinity",
+                          "Hit":  1,
+                          "Big":  39000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  102.3,
+                          "Cast":  0,
+                          "Id":  28065,
+                          "Name":  "Trinity",
+                          "Hit":  1,
+                          "Big":  44000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  102.3,
+                          "Cast":  0,
+                          "Id":  28064,
+                          "Name":  "Trinity",
+                          "Hit":  1,
+                          "Big":  49000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  102.3,
+                          "Cast":  0,
+                          "Id":  28063,
+                          "Name":  "Trinity",
+                          "Hit":  1,
+                          "Big":  49000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  104.3,
+                          "Cast":  6.4,
+                          "Id":  29453,
+                          "Name":  "Akh Morn\u0027s Edge",
+                          "Hit":  3,
+                          "Big":  36000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  104.3,
+                          "Cast":  6.4,
+                          "Id":  29452,
+                          "Name":  "Akh Morn\u0027s Edge",
+                          "Hit":  3,
+                          "Big":  39000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  104.3,
+                          "Cast":  6.4,
+                          "Id":  29454,
+                          "Name":  "Akh Morn\u0027s Edge",
+                          "Hit":  2,
+                          "Big":  65000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  113.2,
+                          "Cast":  0,
+                          "Id":  28054,
+                          "Name":  "Akh Morn\u0027s Edge",
+                          "Hit":  6,
+                          "Big":  43000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  113.2,
+                          "Cast":  0,
+                          "Id":  28055,
+                          "Name":  "Akh Morn\u0027s Edge",
+                          "Hit":  2,
+                          "Big":  69000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  114.2,
+                          "Cast":  0,
+                          "Id":  28054,
+                          "Name":  "Akh Morn\u0027s Edge",
+                          "Hit":  6,
+                          "Big":  43000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  114.2,
+                          "Cast":  0,
+                          "Id":  28055,
+                          "Name":  "Akh Morn\u0027s Edge",
+                          "Hit":  2,
+                          "Big":  69000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  115.3,
+                          "Cast":  0,
+                          "Id":  28054,
+                          "Name":  "Akh Morn\u0027s Edge",
+                          "Hit":  6,
+                          "Big":  43000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  115.3,
+                          "Cast":  0,
+                          "Id":  28055,
+                          "Name":  "Akh Morn\u0027s Edge",
+                          "Hit":  2,
+                          "Big":  69000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  116.4,
+                          "Cast":  0,
+                          "Id":  28054,
+                          "Name":  "Akh Morn\u0027s Edge",
+                          "Hit":  6,
+                          "Big":  43000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  116.4,
+                          "Cast":  0,
+                          "Id":  28055,
+                          "Name":  "Akh Morn\u0027s Edge",
+                          "Hit":  2,
+                          "Big":  69000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  117.4,
+                          "Cast":  0,
+                          "Id":  28054,
+                          "Name":  "Akh Morn\u0027s Edge",
+                          "Hit":  6,
+                          "Big":  43000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  117.4,
+                          "Cast":  0,
+                          "Id":  28055,
+                          "Name":  "Akh Morn\u0027s Edge",
+                          "Hit":  2,
+                          "Big":  67000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  123.8,
+                          "Cast":  0,
+                          "Id":  28065,
+                          "Name":  "Trinity",
+                          "Hit":  1,
+                          "Big":  38000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  123.8,
+                          "Cast":  0,
+                          "Id":  28064,
+                          "Name":  "Trinity",
+                          "Hit":  1,
+                          "Big":  40000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  123.8,
+                          "Cast":  0,
+                          "Id":  28063,
+                          "Name":  "Trinity",
+                          "Hit":  1,
+                          "Big":  38000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  127.9,
+                          "Cast":  0,
+                          "Id":  28065,
+                          "Name":  "Trinity",
+                          "Hit":  1,
+                          "Big":  37000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  127.9,
+                          "Cast":  0,
+                          "Id":  28064,
+                          "Name":  "Trinity",
+                          "Hit":  1,
+                          "Big":  51000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  127.9,
+                          "Cast":  0,
+                          "Id":  28063,
+                          "Name":  "Trinity",
+                          "Hit":  1,
+                          "Big":  46000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  129.8,
+                          "Cast":  12.7,
+                          "Id":  28114,
+                          "Name":  "Gigaflare\u0027s Edge",
+                          "Hit":  8,
+                          "Big":  63000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  129.8,
+                          "Cast":  8.7,
+                          "Id":  28058,
+                          "Name":  "Gigaflare\u0027s Edge",
+                          "Hit":  8,
+                          "Big":  64000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  129.8,
+                          "Cast":  16.7,
+                          "Id":  28115,
+                          "Name":  "Gigaflare\u0027s Edge",
+                          "Hit":  8,
+                          "Big":  63000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  146.8,
+                          "Cast":  0,
+                          "Id":  28115,
+                          "Name":  "Gigaflare\u0027s Edge",
+                          "Hit":  8,
+                          "Big":  63000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  157.1,
+                          "Cast":  0,
+                          "Id":  28065,
+                          "Name":  "Trinity",
+                          "Hit":  1,
+                          "Big":  39000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  157.1,
+                          "Cast":  0,
+                          "Id":  28064,
+                          "Name":  "Trinity",
+                          "Hit":  1,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  157.1,
+                          "Cast":  0,
+                          "Id":  28063,
+                          "Name":  "Trinity",
+                          "Hit":  1,
+                          "Big":  40000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  161.1,
+                          "Cast":  0,
+                          "Id":  28065,
+                          "Name":  "Trinity",
+                          "Hit":  1,
+                          "Big":  42000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  161.1,
+                          "Cast":  0,
+                          "Id":  28064,
+                          "Name":  "Trinity",
+                          "Hit":  1,
+                          "Big":  43000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  161.1,
+                          "Cast":  0,
+                          "Id":  28063,
+                          "Name":  "Trinity",
+                          "Hit":  1,
+                          "Big":  50000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  178.3,
+                          "Cast":  0,
+                          "Id":  28065,
+                          "Name":  "Trinity",
+                          "Hit":  1,
+                          "Big":  42000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  178.3,
+                          "Cast":  0,
+                          "Id":  28064,
+                          "Name":  "Trinity",
+                          "Hit":  1,
+                          "Big":  37000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  178.3,
+                          "Cast":  0,
+                          "Id":  28063,
+                          "Name":  "Trinity",
+                          "Hit":  1,
+                          "Big":  38000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  182.4,
+                          "Cast":  0,
+                          "Id":  28065,
+                          "Name":  "Trinity",
+                          "Hit":  1,
+                          "Big":  42000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  182.4,
+                          "Cast":  0,
+                          "Id":  28064,
+                          "Name":  "Trinity",
+                          "Hit":  1,
+                          "Big":  48000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  182.4,
+                          "Cast":  0,
+                          "Id":  28063,
+                          "Name":  "Trinity",
+                          "Hit":  1,
+                          "Big":  49000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  184.3,
+                          "Cast":  6.4,
+                          "Id":  29453,
+                          "Name":  "Akh Morn\u0027s Edge",
+                          "Hit":  3,
+                          "Big":  23000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  184.3,
+                          "Cast":  6.4,
+                          "Id":  29452,
+                          "Name":  "Akh Morn\u0027s Edge",
+                          "Hit":  4,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  184.3,
+                          "Cast":  6.4,
+                          "Id":  29454,
+                          "Name":  "Akh Morn\u0027s Edge",
+                          "Hit":  1,
+                          "Big":  118000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  193.2,
+                          "Cast":  0,
+                          "Id":  28054,
+                          "Name":  "Akh Morn\u0027s Edge",
+                          "Hit":  7,
+                          "Big":  38000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  193.2,
+                          "Cast":  0,
+                          "Id":  28055,
+                          "Name":  "Akh Morn\u0027s Edge",
+                          "Hit":  1,
+                          "Big":  128000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  194.3,
+                          "Cast":  0,
+                          "Id":  28054,
+                          "Name":  "Akh Morn\u0027s Edge",
+                          "Hit":  7,
+                          "Big":  38000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  194.3,
+                          "Cast":  0,
+                          "Id":  28055,
+                          "Name":  "Akh Morn\u0027s Edge",
+                          "Hit":  1,
+                          "Big":  132000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  195.4,
+                          "Cast":  0,
+                          "Id":  28054,
+                          "Name":  "Akh Morn\u0027s Edge",
+                          "Hit":  7,
+                          "Big":  38000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  195.4,
+                          "Cast":  0,
+                          "Id":  28055,
+                          "Name":  "Akh Morn\u0027s Edge",
+                          "Hit":  1,
+                          "Big":  132000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  196.4,
+                          "Cast":  0,
+                          "Id":  28054,
+                          "Name":  "Akh Morn\u0027s Edge",
+                          "Hit":  7,
+                          "Big":  38000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  196.4,
+                          "Cast":  0,
+                          "Id":  28055,
+                          "Name":  "Akh Morn\u0027s Edge",
+                          "Hit":  1,
+                          "Big":  132000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  197.5,
+                          "Cast":  0,
+                          "Id":  28054,
+                          "Name":  "Akh Morn\u0027s Edge",
+                          "Hit":  7,
+                          "Big":  38000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  197.5,
+                          "Cast":  0,
+                          "Id":  28055,
+                          "Name":  "Akh Morn\u0027s Edge",
+                          "Hit":  1,
+                          "Big":  132000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  198.6,
+                          "Cast":  0,
+                          "Id":  28054,
+                          "Name":  "Akh Morn\u0027s Edge",
+                          "Hit":  7,
+                          "Big":  38000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  198.6,
+                          "Cast":  0,
+                          "Id":  28055,
+                          "Name":  "Akh Morn\u0027s Edge",
+                          "Hit":  1,
+                          "Big":  132000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  205,
+                          "Cast":  0,
+                          "Id":  28065,
+                          "Name":  "Trinity",
+                          "Hit":  1,
+                          "Big":  37000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  205,
+                          "Cast":  0,
+                          "Id":  28064,
+                          "Name":  "Trinity",
+                          "Hit":  1,
+                          "Big":  0
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  205,
+                          "Cast":  0,
+                          "Id":  28063,
+                          "Name":  "Trinity",
+                          "Hit":  1,
+                          "Big":  37000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  209,
+                          "Cast":  0,
+                          "Id":  28065,
+                          "Name":  "Trinity",
+                          "Hit":  1,
+                          "Big":  37000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  209,
+                          "Cast":  0,
+                          "Id":  28064,
+                          "Name":  "Trinity",
+                          "Hit":  1,
+                          "Big":  41000
+                      },
+                      {
+                          "Phase":  8,
+                          "Start":  209,
+                          "Cast":  0,
+                          "Id":  28063,
+                          "Name":  "Trinity",
+                          "Hit":  1,
+                          "Big":  48000
+                      }
+                  ]
+}

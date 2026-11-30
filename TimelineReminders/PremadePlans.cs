@@ -74,8 +74,18 @@ public static class PremadePlans
     public static readonly (string Key, string Label)[] Slots =
     {
         ("T1", "Tank 1"), ("T2", "Tank 2"), ("SCH", "Scholar"), ("SGE", "Sage"), ("WHM", "White Mage"),
-        ("AST", "Astrologian"), ("M1", "Melee 1"), ("M2", "Melee 2"), ("PR", "Physical ranged"), ("CA", "Caster"),
+        ("AST", "Astrologian"), ("M1", "Melee 1"), ("M2", "Melee 2"), ("PR", "Physical ranged"),
+        ("PR2", "Second physical ranged"), ("CA", "Caster"), ("CA2", "Second caster"),
     };
+
+    // The slots a plan has columns for
+    public static IEnumerable<(string Key, string Label)> SlotsIn(Plan plan)
+    {
+        var used = plan.Mechanics.SelectMany(m => m.Cells.Keys).ToHashSet();
+        if (plan.TankMechanics.Count > 0)
+            used.UnionWith(new[] { "T1", "T2" });
+        return Slots.Where(s => used.Contains(s.Key));
+    }
 
     private static readonly string[] Tanks = { "PLD", "WAR", "DRK", "GNB" };
     private static readonly string[] Melee = { "MNK", "DRG", "NIN", "SAM", "RPR", "VPR" };
@@ -87,8 +97,8 @@ public static class PremadePlans
     {
         "T1" or "T2" => Tanks,
         "M1" or "M2" => Melee,
-        "PR" => Ranged,
-        "CA" => Casters,
+        "PR" or "PR2" => Ranged,
+        "CA" or "CA2" => Casters,
         _ => new[] { slot },
     };
 
@@ -171,12 +181,15 @@ public static class PremadePlans
         ["Sentinel"] = Any("Sentinel"),
         ["Star"] = Any("Earthly Star"),
         ["Whispering Dawn"] = Any("Whispering Dawn"),
+        ["Horo"] = Any("Horoscope"),
+        ["Physis"] = Any("Physis"),
+        ["Equilibrium"] = Any("Equilibrium"),
     };
 
     // Codes that are only a note (no ability), shown as text
     private static readonly HashSet<string> TextOnly = new(StringComparer.OrdinalIgnoreCase)
     {
-        "Tank LB", "Healer LB", "Kitchen Sink", "Everything", "Buddy Mit",
+        "Tank LB", "Healer LB", "Kitchen Sink", "Everything", "Buddy Mit", "Personals M1", "Personals M2",
     };
 
     // Short labels for codes whose ability name doesn't say what to do
@@ -188,6 +201,8 @@ public static class PremadePlans
         ["Kitchen Sink"] = "Kitchen sink (every personal mit)",
         ["Everything"] = "Everything (all your healing cooldowns)",
         ["Buddy Mit"] = "Buddy mit on your co-tank",
+        ["Personals M1"] = "Personal mits on Melee 1",
+        ["Personals M2"] = "Personal mits on Melee 2",
     };
 
     // Does the plan have tank rows with this option? ("alt", "71")
