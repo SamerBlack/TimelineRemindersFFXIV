@@ -69,6 +69,11 @@ public sealed class Plugin : IDalamudPlugin
 
         foreach (var preset in Configuration.Presets)
         {
+            // Undo the doubled reminders older versions saved (see Preset.ShownEntries)
+            var removed = BossCast.RemoveDuplicates(preset);
+            if (removed > 0)
+                Log.Information($"Removed {removed} duplicate reminders from \"{preset.FightName}\"");
+
             // Presets made before duties were tracked: if only one duty uses the zone, it's that one,
             // and it gets the duty's name instead of the zone's. (Zones shared by several duties,
             // like Normal and Savage, stay as "any duty here" until you pick the duty yourself.)

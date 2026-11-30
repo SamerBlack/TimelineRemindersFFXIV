@@ -95,7 +95,19 @@ public class BossCast
     // The phase's enrage: the hit that wipes the party when time runs out
     public bool IsEnrage { get; set; }
 
+    [Newtonsoft.Json.JsonIgnore]
     public double HitSeconds => TimeSeconds + CastSeconds;
+
+    // Reminders saved more than once by the old ShownEntries bug: keep one of each
+    public static int RemoveDuplicates(Preset preset)
+    {
+        var seen = new HashSet<string>();
+        var before = preset.Entries.Count;
+        preset.Entries = preset.Entries
+            .Where(e => seen.Add(Newtonsoft.Json.JsonConvert.SerializeObject(e)))
+            .ToList();
+        return before - preset.Entries.Count;
+    }
 }
 
 [Serializable]
@@ -183,6 +195,8 @@ public class Preset
 
     // The reminders to show and play. An "Any job" preset only shows the ones for abilities the job
     // you're on can use; the others stay saved and come back when you switch back to their job.
+    // Not saved: it's worked out from Entries. (Saving it made loading add every reminder a second time.)
+    [Newtonsoft.Json.JsonIgnore]
     public IEnumerable<MitigationEntry> ShownEntries =>
         JobId != 0 ? Entries : Entries.Where(e => Windows.GameData.CurrentJobCanUse(e.ActionId));
 
