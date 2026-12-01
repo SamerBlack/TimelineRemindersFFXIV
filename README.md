@@ -36,6 +36,3 @@ A Dalamud plugin for FINAL FANTASY XIV that lets you plan your mitigation on a t
 1. `/xlsettings` → Experimental → add the full path to `TimelineReminders.dll` to Dev Plugin Locations.
 2. `/xlplugins` → Dev Tools → Installed Dev Plugins → enable Timeline Reminders.
 
-## Development
-
-Built from the Dalamud [SamplePlugin](https://github.com/goatcorp/SamplePlugin) template, with substantial help from an AI coding assistant (Claude). If you submit this to the official Dalamud repository, review their [AI Usage Policy](https://dalamud.dev/plugin-publishing/ai-policy) and disclose AI use as it requires.
